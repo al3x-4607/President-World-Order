@@ -4,85 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>President: World Order</title>
+<meta name="theme-color" content="#922f38">
+<title>President: World Order – Version 4</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-
 *{box-sizing:border-box}
 :root{
- --red:#922f38;
- --dark-red:#68212a;
- --beige:#eee5d5;
- --light:#faf7f0;
- --white:#fffdf8;
- --text:#382c29;
- --muted:#81736b;
- --border:#d8cabb;
- --panel:#fffdf8;
- --soft:#f3ebdf;
- --gold:#b18a4d;
+--red:#922f38;--dark:#68212a;--beige:#eee5d5;
+--light:#faf7f0;--white:#fffdf8;--text:#382c29;
+--muted:#81736b;--border:#d8cabb;--soft:#f3ebdf;--gold:#b18a4d
 }
 body{margin:0;background:var(--beige);color:var(--text);font-family:Arial,sans-serif}
 button,input,select{font:inherit}
-button{border:1px solid var(--red);border-radius:9px;padding:12px;background:var(--soft);color:var(--dark-red);font-weight:bold;cursor:pointer}
+button{border:1px solid var(--red);border-radius:9px;padding:12px;background:var(--soft);color:var(--dark);font-weight:bold;cursor:pointer}
 button:active{opacity:.7}
-button.primary{background:var(--red);color:white;border-color:var(--red)}
-button.good{background:#55775b;color:white;border-color:#55775b}
-button.danger{background:#8c3038;color:white;border-color:#8c3038}
-button:disabled{opacity:.4}
+button.primary{background:var(--red);color:white}
+button.good{background:#55775b;color:white}
+button.danger{background:#8c3038;color:white}
 input,select{width:100%;padding:12px;background:var(--white);color:var(--text);border:1px solid var(--border);border-radius:9px;margin:7px 0 14px}
 label{font-size:13px;color:var(--muted)}
-header{padding:19px 16px;background:var(--red);color:white;border-bottom:4px solid var(--gold)}
-header h1{font-size:22px;margin:0 0 5px}
+header{padding:17px;background:var(--red);color:white;border-bottom:4px solid var(--gold)}
+header h1{font-size:21px;margin:0 0 5px}
 header p{margin:0;color:#f1ded5;font-size:12px}
-main{max-width:850px;margin:auto;padding:14px}
+main{max-width:1000px;margin:auto;padding:13px}
 .hidden{display:none!important}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 7px #563b3010}
-h2{font-size:18px;margin:0 0 12px;color:var(--dark-red)}
-h3{font-size:15px;margin:0 0 7px;color:var(--dark-red)}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 7px #563b3010}
+h2{font-size:18px;margin:0 0 12px;color:var(--dark)}
+h3{font-size:15px;color:var(--dark)}
 p{line-height:1.5}
 .muted{color:var(--muted);font-size:13px}
 .center{text-align:center}
-.hero{padding:45px 20px 28px;text-align:center;background:var(--red);color:white;border-bottom:5px solid var(--gold)}
+.hero{padding:42px 20px 28px;text-align:center;background:var(--red);color:white;border-bottom:5px solid var(--gold)}
 .hero h1{font-size:36px;letter-spacing:2px;margin:0}
 .hero h2{font-size:16px;letter-spacing:5px;color:#f1d9c8;margin-top:8px}
 .hero p{color:#f1ded5;font-size:13px}
-.menuButtons{display:grid;gap:12px;max-width:380px;margin:28px auto}
+.menuButtons{display:grid;gap:12px;max-width:390px;margin:28px auto}
 .menuButtons button{padding:17px;font-size:16px}
-.flag{width:68px;height:44px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #0003;border-radius:4px;margin:auto}
-.flag.horizontal{flex-direction:column}
-.flag.vertical{flex-direction:row}
+.flag{width:68px;height:44px;display:flex;overflow:hidden;border:1px solid #0003;border-radius:4px}
 .flag span{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px}
-.flag.large{width:125px;height:80px}
+.flag.vertical{flex-direction:row}.flag.horizontal{flex-direction:column}
+.flag.large{width:125px;height:80px;margin:auto}
+.preview{padding:15px;background:var(--soft);border-radius:10px;margin:10px 0}
 .creator{max-width:520px;margin:auto}
-.colours{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.colours input{height:43px;padding:3px}
-.preview{padding:15px;text-align:center;background:var(--soft);border-radius:10px;margin:10px 0 16px}
-nav{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px}
-nav button{white-space:nowrap;font-size:12px;background:var(--white)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:5px}
+nav button{white-space:nowrap;font-size:12px;padding:11px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .stat{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12px}
 .stat strong{display:block;font-size:21px;margin-top:5px;color:var(--red)}
 .stat small{color:var(--muted)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .actions button{min-height:55px;text-align:left;font-size:12px}
-.country{padding:12px;background:var(--soft);border-radius:10px;margin:8px 0}
+.country{padding:12px;background:var(--soft);border-radius:10px;margin:8px 0;border:1px solid var(--border)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .green{background:#38a56d}.yellow{background:#d7a83e}.red{background:#c44850}
 .tag{font-size:11px;color:var(--muted)}
-#map{background:var(--soft);border-radius:12px;padding:13px}
-.mapgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.mapcountry{padding:15px 8px;text-align:center;border:1px solid var(--border);border-radius:12px;background:var(--white)}
-.mapcountry strong{display:block;margin-bottom:7px;color:var(--dark-red)}
-#advance{width:100%;padding:16px;font-size:16px;margin-bottom:15px}
-.opinion{border-left:3px solid var(--red);padding:8px 12px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0;font-size:13px}
+#worldMap{height:430px;width:100%;border-radius:12px;border:1px solid var(--border);z-index:1}
+.mapLegend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;margin:12px 0}
+.opinion{border-left:3px solid var(--red);padding:9px 12px;margin:9px 0;background:var(--soft);border-radius:0 8px 8px 0;font-size:13px}
 .opinion small{display:block;color:var(--muted);margin-bottom:4px}
-.event{position:fixed;inset:0;background:#382c29aa;display:none;align-items:center;justify-content:center;padding:17px;z-index:5}
-.eventbox{background:var(--light);border:2px solid var(--gold);border-radius:16px;padding:21px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
-.choice{display:block;width:100%;text-align:left;margin-top:9px;background:var(--soft);color:var(--dark-red);padding:13px}
+.bar{height:9px;background:#e4d9c9;border-radius:10px;overflow:hidden;margin:5px 0 12px}
+.bar span{height:100%;display:block;background:var(--red);border-radius:10px}
+.chartWrap{position:relative;width:100%;height:250px}
+canvas{width:100%;height:100%}
+.report{border-left:4px solid var(--gold);padding:12px;background:var(--soft);margin:10px 0;border-radius:0 9px 9px 0}
+.paper{border:1px solid var(--border);padding:13px;margin:10px 0;background:#faf4e9;border-radius:7px}
+.paper h3{font-family:Georgia,serif;font-size:19px;margin:4px 0}
+.paper .paperName{font-family:Georgia,serif;font-weight:bold;color:var(--red);letter-spacing:2px}
+.event{position:fixed;inset:0;background:#382c29aa;display:none;align-items:center;justify-content:center;padding:17px;z-index:1000}
+.eventbox{background:var(--light);border:2px solid var(--gold);border-radius:16px;padding:21px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.choice{display:block;width:100%;text-align:left;margin-top:9px;background:var(--soft);color:var(--dark);padding:13px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}.mapgrid{grid-template-columns:repeat(4,1fr)}}
-
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -92,6 +84,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <h1>🌍 PRESIDENT</h1>
   <h2>WORLD ORDER</h2>
   <p>YOUR COUNTRY. YOUR RULES. YOUR LEGACY.</p>
+  <p>VERSION 4</p>
  </div>
  <div class="menuButtons">
   <button class="primary" onclick="showCreator()">NEW GAME</button>
@@ -106,146 +99,166 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <div class="panel">
    <h2>National identity</h2>
    <label>Country name</label>
-   <input id="countryName" maxlength="32" placeholder="Enter your country's name">
+   <input id="countryName" maxlength="32" placeholder="Your country">
    <label>Capital city</label>
-   <input id="capitalName" maxlength="32" placeholder="Name your capital">
-   <label>Your presidential title</label>
+   <input id="capitalName" maxlength="32" placeholder="Your capital">
+   <label>Presidential title</label>
    <select id="leaderTitle">
-    <option>President</option>
-    <option>Prime Minister</option>
-    <option>Chancellor</option>
-    <option>Supreme Leader</option>
+    <option>President</option><option>Prime Minister</option>
+    <option>Chancellor</option><option>Supreme Leader</option>
     <option>Head of State</option>
+   </select>
+   <label>Where is your country located?</label>
+   <select id="region">
+    <option value="Europe">Europe</option><option value="Africa">Africa</option>
+    <option value="Asia">Asia</option><option value="North America">North America</option>
+    <option value="South America">South America</option><option value="Oceania">Oceania</option>
    </select>
   </div>
   <div class="panel">
    <h2>Create your national flag</h2>
-   <p class="muted">Choose three colours and a design. You can change the flag in a future update.</p>
-   <label>Flag design</label>
+   <label>Design</label>
    <select id="flagDesign" onchange="previewFlag()">
     <option value="horizontal">Horizontal stripes</option>
     <option value="vertical">Vertical stripes</option>
    </select>
-   <label>Choose your colours</label>
-   <div class="colours">
-    <input type="color" id="colour1" value="#2455a4" oninput="previewFlag()">
-    <input type="color" id="colour2" value="#ffffff" oninput="previewFlag()">
-    <input type="color" id="colour3" value="#c83f4b" oninput="previewFlag()">
+   <label>Three colours</label>
+   <div class="stats">
+    <input type="color" id="colour1" value="#922f38" oninput="previewFlag()">
+    <input type="color" id="colour2" value="#eee5d5" oninput="previewFlag()">
+    <input type="color" id="colour3" value="#b18a4d" oninput="previewFlag()">
    </div>
-   <label>National emblem</label>
+   <label>Emblem</label>
    <select id="emblem" onchange="previewFlag()">
-    <option value="★">Star ★</option>
-    <option value="☀">Sun ☀</option>
-    <option value="⚜">Fleur-de-lis ⚜</option>
-    <option value="🦅">Eagle 🦅</option>
-    <option value="🌿">Branch 🌿</option>
-    <option value="◆">Diamond ◆</option>
+    <option value="★">Star ★</option><option value="☀">Sun ☀</option>
+    <option value="⚜">Fleur-de-lis ⚜</option><option value="🦅">Eagle 🦅</option>
+    <option value="🌿">Branch 🌿</option><option value="◆">Diamond ◆</option>
     <option value="">No emblem</option>
    </select>
-   <div class="preview">
-    <div id="flagPreview" class="flag large"></div>
-    <p class="muted">Your national flag</p>
-   </div>
+   <div class="preview"><div id="flagPreview" class="flag large"></div><p class="muted center">Your national flag</p></div>
   </div>
   <div class="panel">
    <h2>Save slot</h2>
-   <label>Choose where to save this presidency</label>
-   <select id="newSlot">
-    <option value="1">Save slot 1</option>
-    <option value="2">Save slot 2</option>
-    <option value="3">Save slot 3</option>
-   </select>
+   <select id="newSlot"><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option></select>
   </div>
-  <button class="primary" style="width:100%;padding:16px" onclick="startNewGame()">ESTABLISH YOUR GOVERNMENT →</button>
-  <button style="width:100%;margin-top:9px" onclick="showHome()">Back to main menu</button>
+  <button class="primary" style="width:100%" onclick="startNewGame()">ESTABLISH YOUR GOVERNMENT →</button>
+  <button style="width:100%;margin-top:9px" onclick="showScreen('home')">Back</button>
  </main>
 </section>
 
 <section id="loadScreen" class="hidden">
- <header><h1>LOAD SAVED GAME</h1><p>Continue one of your presidencies.</p></header>
- <main>
-  <div id="saveSlots"></div>
-  <button onclick="showHome()">Back to main menu</button>
- </main>
+ <header><h1>LOAD SAVED GAME</h1><p>Continue your presidency.</p></header>
+ <main><div id="saveSlots"></div><button onclick="showScreen('home')">Back</button></main>
 </section>
 
 <section id="game" class="hidden">
  <header>
   <div style="display:flex;align-items:center;gap:12px">
    <div id="headerFlag"></div>
-   <div><h1 id="headerName">PRESIDENT: WORLD ORDER</h1><p id="date"></p></div>
+   <div><h1 id="headerName">PRESIDENT</h1><p id="date"></p></div>
   </div>
  </header>
  <main>
   <nav>
    <button onclick="showTab('overview')">Overview</button>
    <button onclick="showTab('government')">Government</button>
-   <button onclick="showTab('world')">World</button>
-   <button onclick="showTab('news')">News & history</button>
+   <button onclick="showTab('world')">World map</button>
+   <button onclick="showTab('opinion')">Public opinion</button>
+   <button onclick="showTab('reports')">Reports</button>
+   <button onclick="showTab('news')">Newspapers</button>
    <button onclick="showHome()">Main menu</button>
   </nav>
 
   <section id="overview">
-   <div class="panel">
-    <h2>National dashboard</h2>
-    <div class="stats" id="stats"></div>
-   </div>
-   <div class="panel">
-    <h2>Presidential briefing</h2>
-    <p id="briefing" class="muted"></p>
-   </div>
-   <button class="primary" id="advance" onclick="nextMonth()">📅 ADVANCE MONTH →</button>
-   <div class="panel">
-    <h2>Current priorities</h2>
-    <div id="priorities" class="muted"></div>
-   </div>
-   <div class="panel">
-    <h2>🗣️ What people think of you</h2>
-    <p class="muted">Different groups have different experiences of your government.</p>
-    <div id="opinions"></div>
-   </div>
-   <div class="panel">
-    <h2>👤 What sort of leader are you?</h2>
-    <p id="leaderIdentity" class="muted"></p>
-   </div>
+   <div class="panel"><h2>National dashboard</h2><div class="stats" id="stats"></div></div>
+   <div class="panel"><h2>Presidential briefing</h2><p id="briefing" class="muted"></p></div>
+   <button class="primary" id="advance" style="width:100%;padding:17px;margin-bottom:14px" onclick="nextMonth()">📅 ADVANCE MONTH →</button>
+   <div class="panel"><h2>Current priorities</h2><p id="priorities" class="muted"></p></div>
+   <div class="panel"><h2>🗣️ Public mood</h2><div id="opinions"></div></div>
+   <div class="panel"><h2>👤 Your political identity</h2><p id="leaderIdentity" class="muted"></p></div>
+   <div class="panel"><h2>Latest headlines</h2><div id="latestHeadlines"></div></div>
   </section>
 
   <section id="government" class="hidden">
    <div class="panel">
     <h2>Government decisions</h2>
-    <p class="muted">Your political identity develops through your decisions. There is no ideology selection at the beginning.</p>
+    <p class="muted">There are no permanently good or bad decisions. Every policy has consequences.</p>
     <div class="actions">
      <button onclick="decision('health')">🏥 Invest in healthcare</button>
-     <button onclick="decision('cuthealth')">✂️ Cut healthcare spending</button>
+     <button onclick="decision('cuthealth')">✂️ Cut healthcare</button>
      <button onclick="decision('education')">🎓 Invest in education</button>
      <button onclick="decision('tax')">💷 Tax the wealthy</button>
-     <button onclick="decision('military')">🪖 Expand the military</button>
-     <button onclick="decision('press')">📰 Restrict the media</button>
-     <button onclick="decision('election')">🗳️ Call an early election</button>
-     <button onclick="decision('industry')">🏭 Support national industry</button>
+     <button onclick="decision('military')">🪖 Expand military</button>
+     <button onclick="decision('press')">📰 Restrict media</button>
+     <button onclick="decision('election')">🗳️ Call election</button>
+     <button onclick="decision('industry')">🏭 Support industry</button>
+     <button onclick="decision('welfare')">🤝 Expand welfare</button>
+     <button onclick="decision('privatise')">🏢 Privatise services</button>
+     <button onclick="decision('police')">🚔 Expand police powers</button>
+     <button onclick="decision('corruption')">💰 Secretly enrich yourself</button>
     </div>
    </div>
-   <div class="panel">
-    <h2>National situation</h2>
-    <div id="governmentInfo" class="muted"></div>
-   </div>
+   <div class="panel"><h2>Government situation</h2><p id="governmentInfo" class="muted"></p></div>
   </section>
 
   <section id="world" class="hidden">
    <div class="panel">
-    <h2>🌐 International relations</h2>
-    <p class="muted">Green means friendly, yellow means neutral and red means hostile. This is our first world interface; a geographical interactive map is planned for a later upgrade.</p>
-    <div id="map"><div class="mapgrid" id="countries"></div></div>
+    <h2>🌍 Global political map</h2>
+    <p class="muted">Explore the world, zoom in, move around and select countries to inspect their leaders and diplomatic relationships.</p>
+    <div id="worldMap"></div>
+    <div class="mapLegend">
+     <span><i class="dot green"></i>Friendly</span>
+     <span><i class="dot yellow"></i>Neutral</span>
+     <span><i class="dot red"></i>Hostile</span>
+     <span>★ Your country</span>
+    </div>
+    <p class="muted">Map markers represent the fictional countries in your game world. The geographical map provides the global setting.</p>
+   </div>
+   <div class="panel"><h2>International relationships</h2><div id="countries"></div></div>
+  </section>
+
+  <section id="opinion" class="hidden">
+   <div class="panel">
+    <h2>📊 Public Opinion & Legacy</h2>
+    <p class="muted">A historical record of how your citizens have felt about your leadership.</p>
+    <div class="stats" id="opinionStats"></div>
+   </div>
+   <div class="panel">
+    <h2>Approval over time</h2>
+    <div class="chartWrap"><canvas id="approvalChart"></canvas></div>
+    <p class="muted">Public approval and government trust, recorded each month.</p>
+   </div>
+   <div class="panel">
+    <h2>How different groups feel</h2>
+    <div id="groupStats"></div>
+   </div>
+   <div class="panel">
+    <h2>Historical legacy</h2>
+    <p id="legacyText" class="muted"></p>
+    <div id="legacyStats"></div>
+   </div>
+   <div class="panel">
+    <h2>Previous polling records</h2>
+    <div id="historyTable"></div>
+   </div>
+  </section>
+
+  <section id="reports" class="hidden">
+   <div class="panel">
+    <h2>📑 Presidential monthly reports</h2>
+    <p class="muted">Your administration's official record. Every month is saved here.</p>
+    <div id="reportList"></div>
    </div>
   </section>
 
   <section id="news" class="hidden">
    <div class="panel">
-    <h2>🗞️ National news & history</h2>
-    <div id="newsItems"></div>
+    <h2>🗞️ The national press</h2>
+    <p class="muted">Different publications interpret your presidency differently.</p>
+    <div id="newspapers"></div>
    </div>
   </section>
-  <footer>President: World Order · Your decisions shape the world</footer>
+  <footer>President: World Order · Version 4 · Your decisions shape the world</footer>
  </main>
 </section>
 
@@ -258,303 +271,369 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const SAVE_KEY="pwo_saves_v3";
-let s=null,currentSlot=null;
+const SAVE_KEY="pwo_saves_v4";
+let s=null,currentSlot=null,map=null,mapMarkers=[];
+
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 function slots(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch(e){return {}}}
 function storeSlots(x){localStorage.setItem(SAVE_KEY,JSON.stringify(x))}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function showScreen(id){
- ["home","creator","loadScreen","game"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
-}
+function showScreen(id){["home","creator","loadScreen","game"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
 function showHome(){save();showScreen("home")}
-function showCreator(){
- showScreen("creator");
- previewFlag();
-}
-function showLoad(){
- showScreen("loadScreen");
- let box=document.getElementById("saveSlots"),data=slots();
- box.innerHTML="";
- for(let i=1;i<=3;i++){
-  let item=data[i];
-  let div=document.createElement("div");
-  div.className="panel";
-  div.innerHTML="<h2>Save slot "+i+"</h2>";
-  if(item){
-   div.innerHTML+="<p><strong>"+esc(item.country)+"</strong><br><span class='muted'>"+esc(item.capital)+" · "+esc(item.date)+" · "+item.turn+" months played</span></p>";
-   let b=document.createElement("button");b.className="primary";b.textContent="LOAD GAME";b.onclick=()=>loadGame(i);div.appendChild(b);
-   let d=document.createElement("button");d.className="danger";d.style.marginLeft="7px";d.textContent="DELETE";d.onclick=()=>deleteSave(i);div.appendChild(d);
-  }else{
-   div.innerHTML+="<p class='muted'>This slot is empty.</p>";
-  }
-  box.appendChild(div);
- }
-}
-function deleteSave(i){
- if(confirm("Delete this saved presidency? This cannot be undone.")){
-  let d=slots();delete d[i];storeSlots(d);showLoad();
- }
-}
+function showCreator(){showScreen("creator");previewFlag()}
+function dateText(){return months[s.month]+" "+s.year}
 function previewFlag(){
  let a=document.getElementById("colour1").value,b=document.getElementById("colour2").value,c=document.getElementById("colour3").value;
  let design=document.getElementById("flagDesign").value,em=document.getElementById("emblem").value;
  document.getElementById("flagPreview").className="flag large "+design;
  document.getElementById("flagPreview").innerHTML=[a,b,c].map((x,i)=>"<span style='background:"+x+"'>"+(i===1?esc(em):"")+"</span>").join("");
 }
-function flagHTML(f,large=false){
- return "<div class='flag "+(large?"large ":"")+f.design+"'>"+f.colours.map((c,i)=>"<span style='background:"+c+"'>"+(i===1?esc(f.emblem):"")+"</span>").join("")+"</div>";
-}
-function freshState(name,capital,title,flag){
+function flagHTML(f,large=false){return "<div class='flag "+(large?"large ":"")+f.design+"'>"+f.colours.map((c,i)=>"<span style='background:"+c+"'>"+(i===1?esc(f.emblem):"")+"</span>").join("")+"</div>"}
+
+function regionPosition(region){
  return {
-  country:name,capital:capital,title:title,flag:flag,
-  turn:0,year:2030,month:0,
+ Europe:[50,12],Africa:[2,20],Asia:[35,105],
+ "North America":[42,-100],"South America":[-15,-60],Oceania:[-25,135]
+ }[region]||[50,12];
+}
+function freshState(name,capital,title,flag,region){
+ let pos=regionPosition(region);
+ let state={
+  version:4,country:name,capital:capital,title:title,flag:flag,region:region,
+  homeLat:pos[0],homeLng:pos[1],turn:0,year:2030,month:0,
   money:50,economy:55,unemployment:35,inflation:25,
   services:55,approval:60,stability:65,military:45,influence:40,
-  flags:{},seen:[],policyDecisions:0,
+  trust:60,legacy:50,
+  groups:{working:60,services:58,business:55,youth:62,wealthy:55},
   politics:{economic:0,social:0,authority:0,nationalism:0},
+  policyDecisions:0,flags:{},seen:[],news:[],reports:[],history:[],
   countries:[
-   {id:"northland",name:"Northland",leader:"President Arven",ideology:"Nationalist",relation:35,military:60},
-   {id:"eastmark",name:"Eastmark",leader:"Chancellor Voss",ideology:"Authoritarian",relation:-25,military:75},
-   {id:"southoria",name:"Southoria",leader:"President Maren",ideology:"Democratic",relation:55,military:35},
-   {id:"westhaven",name:"Westhaven",leader:"Prime Minister Vale",ideology:"Capitalist",relation:5,military:50}
-  ],
-  news:["You have established the "+name+" government. Your presidency has begun."]
+   {id:"northland",name:"Northland",leader:"President Arven",ideology:"Nationalist",relation:35,military:60,lat:62,lng:15,money:65,ambition:"Regional influence"},
+   {id:"eastmark",name:"Eastmark",leader:"Chancellor Voss",ideology:"Authoritarian",relation:-25,military:75,lat:51,lng:38,money:50,ambition:"Military expansion"},
+   {id:"southoria",name:"Southoria",leader:"President Maren",ideology:"Democratic",relation:55,military:35,lat:-18,lng:25,money:70,ambition:"Trade and cooperation"},
+   {id:"westhaven",name:"Westhaven",leader:"Prime Minister Vale",ideology:"Capitalist",relation:5,military:50,lat:38,lng:-85,money:90,ambition:"Economic growth"}
+  ]
  };
+ snapshot(state);
+ return state;
 }
 function startNewGame(){
- let name=document.getElementById("countryName").value.trim();
- let capital=document.getElementById("capitalName").value.trim();
- if(!name||!capital){alert("Please enter both a country name and a capital city.");return}
+ let name=document.getElementById("countryName").value.trim(),capital=document.getElementById("capitalName").value.trim();
+ if(!name||!capital){alert("Please enter a country name and capital.");return}
  let slot=Number(document.getElementById("newSlot").value),d=slots();
- if(d[slot]&&!confirm("This will replace the existing save in slot "+slot+". Continue?"))return;
- let flag={
-  design:document.getElementById("flagDesign").value,
-  colours:[document.getElementById("colour1").value,document.getElementById("colour2").value,document.getElementById("colour3").value],
-  emblem:document.getElementById("emblem").value
- };
- s=freshState(name,capital,document.getElementById("leaderTitle").value,flag);
+ if(d[slot]&&!confirm("Replace the existing save in slot "+slot+"?"))return;
+ let flag={design:document.getElementById("flagDesign").value,colours:[document.getElementById("colour1").value,document.getElementById("colour2").value,document.getElementById("colour3").value],emblem:document.getElementById("emblem").value};
+ s=freshState(name,capital,document.getElementById("leaderTitle").value,flag,document.getElementById("region").value);
  currentSlot=slot;save();showScreen("game");showTab("overview");
+ log("The "+name+" government has been established. A new political era begins.");
+ render();
 }
 function save(){
  if(!s||!currentSlot)return;
- let d=slots();
- d[currentSlot]={...s,date:dateText()};
- storeSlots(d);
+ let d=slots();d[currentSlot]=s;storeSlots(d);
+}
+function showLoad(){
+ showScreen("loadScreen");let box=document.getElementById("saveSlots"),d=slots();box.innerHTML="";
+ for(let i=1;i<=3;i++){
+  let item=d[i],div=document.createElement("div");div.className="panel";
+  div.innerHTML="<h2>Save slot "+i+"</h2>";
+  if(item){
+   div.innerHTML+="<p><strong>"+esc(item.country)+"</strong><br><span class='muted'>"+esc(months[item.month]+" "+item.year)+" · "+item.turn+" months played</span></p>";
+   let b=document.createElement("button");b.className="primary";b.textContent="LOAD GAME";b.onclick=()=>loadGame(i);div.appendChild(b);
+   let del=document.createElement("button");del.className="danger";del.style.marginLeft="7px";del.textContent="DELETE";del.onclick=()=>{if(confirm("Delete this save?")){let x=slots();delete x[i];storeSlots(x);showLoad()}};div.appendChild(del);
+  }else div.innerHTML+="<p class='muted'>Empty slot</p>";
+  box.appendChild(div);
+ }
 }
 function loadGame(i){
- let d=slots();
- if(!d[i])return;
- s=d[i];currentSlot=i;
+ let d=slots();if(!d[i])return;s=d[i];currentSlot=i;
+ if(!s.history)s.history=[];if(!s.reports)s.reports=[];if(!s.groups)s.groups={working:60,services:58,business:55,youth:62,wealthy:55};
+ if(!s.countries)s.countries=[];
  showScreen("game");showTab("overview");
 }
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
 function relationClamp(n){return Math.max(-100,Math.min(100,Math.round(n)))}
-function change(k,n){
- if(k==="money")s.money=Math.max(0,Math.round(s.money+n));
- else s[k]=clamp(s[k]+n);
+function change(k,n){if(k==="money")s.money=Math.max(0,Math.round(s.money+n));else s[k]=clamp(s[k]+n)}
+function log(message){s.news.unshift(dateText()+": "+message);s.news=s.news.slice(0,100)}
+function snapshot(state=s){
+ state.history.push({
+  date:months[state.month]+" "+state.year,turn:state.turn,
+  approval:state.approval,trust:state.trust,economy:state.economy,
+  stability:state.stability,services:state.services,
+  groups:{...state.groups},legacy:state.legacy
+ });
+ if(state.history.length>120)state.history.shift();
 }
-function dateText(){
- return ["January","February","March","April","May","June","July","August","September","October","November","December"][s.month]+" "+s.year;
-}
-function log(message){
- s.news.unshift(dateText()+": "+message);
- s.news=s.news.slice(0,80);
-}
-function showTab(tab){
- ["overview","government","world","news"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==tab));
- render();
-}
-function relationColour(n){return n>=30?"green":n<=-20?"red":"yellow"}
 function politicalIdentity(){
- if(s.policyDecisions<2)return "Your leadership identity is still taking shape. The country is watching your first decisions.";
+ if(s.policyDecisions<2)return "Your leadership identity is still taking shape. Your first decisions will define your political direction.";
  let p=s.politics;
- let economy=p.economic<-35?"Socialist":p.economic<-12?"Social-democratic":p.economic>35?"Free-market":p.economic>12?"Market-oriented":"Economically mixed";
- let society=p.social<-20?"Socially progressive":p.social>20?"Socially conservative":"Socially moderate";
- let power=p.authority>30?"Centralising and authority-focused":p.authority<-20?"Civil-liberties focused":"Institutionally balanced";
- let nation=p.nationalism>30?"with a strong nationalist outlook":"";
- return economy+", "+society.toLowerCase()+", and "+power.toLowerCase()+(nation?" "+nation:"")+".";
+ let econ=p.economic<-30?"Socialist":p.economic<-10?"Social-democratic":p.economic>30?"Free-market":p.economic>10?"Market-oriented":"Economically mixed";
+ let society=p.social<-20?"socially progressive":p.social>20?"socially conservative":"socially moderate";
+ let power=p.authority>25?"authority-focused":p.authority<-20?"civil-liberties focused":"institutionally balanced";
+ return econ+", "+society+", and "+power+".";
 }
-function opinions(){
- let a=[];
- a.push(["WORKING PEOPLE",s.unemployment<25?"Employment opportunities are improving.":"Many households are concerned about jobs and the cost of living."]);
- a.push(["PUBLIC SERVICE WORKERS",s.services>65?"Investment is making a noticeable difference.":s.services<40?"Staff are worried about pressure on public services.":"They are waiting to see whether government promises become reality."]);
- a.push(["BUSINESS COMMUNITY",s.economy>65?"Confidence is growing and investment is increasing.":s.economy<40?"Businesses are concerned about economic uncertainty.":"Businesses are watching your economic policies closely."]);
- a.push(["YOUNGER CITIZENS",s.approval>70?"There is growing optimism about the country's direction.":s.approval<40?"Many feel the government is not listening to them.":"Opinions are mixed about your leadership."]);
- return a.map(x=>"<div class='opinion'><small>"+x[0]+"</small>“"+x[1]+"”</div>").join("");
+function updateGroups(){
+ let g=s.groups;
+ g.working=clamp(g.working+(s.unemployment<30?2:s.unemployment>55?-3:0)+(s.approval>65?1:0));
+ g.services=clamp(g.services+(s.services>65?2:s.services<40?-3:0));
+ g.business=clamp(g.business+(s.economy>65?2:s.economy<40?-3:0)+(s.inflation>65?-2:0));
+ g.youth=clamp(g.youth+(s.approval>70?2:s.approval<35?-3:0));
+ g.wealthy=clamp(g.wealthy+(s.politics.economic<-15?-2:s.politics.economic>15?2:0));
+ s.trust=clamp(Math.round((s.approval+s.stability+s.services)/3));
+ s.legacy=clamp(Math.round((s.legacy*0.8)+(s.approval*0.1)+(s.stability*0.1)));
 }
 function render(){
  if(!s)return;
  document.getElementById("date").textContent=s.title+" of "+s.country+" · "+dateText()+" · Month "+(s.turn+1);
  document.getElementById("headerName").textContent=s.country.toUpperCase();
  document.getElementById("headerFlag").innerHTML=flagHTML(s.flag);
- let items=[
-  ["National funds","£"+s.money+"bn"],["Economic health",s.economy+"/100"],
-  ["Unemployment",s.unemployment+"/100"],["Inflation",s.inflation+"/100"],
-  ["Public services",s.services+"/100"],["Public approval",s.approval+"%"],
-  ["Political stability",s.stability+"/100"],["Military strength",s.military+"/100"],
-  ["International influence",s.influence+"/100"]
- ];
+ let items=[["National funds","£"+s.money+"bn"],["Economic health",s.economy+"/100"],["Unemployment",s.unemployment+"/100"],["Inflation",s.inflation+"/100"],["Public services",s.services+"/100"],["Public approval",s.approval+"%"],["Political stability",s.stability+"/100"],["Military strength",s.military+"/100"],["International influence",s.influence+"/100"]];
  document.getElementById("stats").innerHTML=items.map(x=>"<div class='stat'><small>"+x[0]+"</small><strong>"+x[1]+"</strong></div>").join("");
- document.getElementById("briefing").textContent=s.approval<30?"Your government is facing a serious legitimacy crisis.":s.stability<30?"Political stability is dangerously low.":s.money<10?"Government funds are running low.":s.approval>75?"Your government is enjoying a period of strong public support.":"Your administration continues. The decisions you make today will shape tomorrow.";
+ document.getElementById("briefing").textContent=s.approval<30?"Your government faces a serious legitimacy crisis.":s.stability<30?"Political stability is dangerously low.":s.money<10?"Government funds are running low.":s.approval>75?"Your government enjoys strong public support.":"Your administration continues. The decisions you make today will shape tomorrow.";
  document.getElementById("priorities").textContent=s.money<15?"Government finances are under pressure.":s.services<35?"Public services need urgent attention.":s.stability<40?"Political tensions are rising.":s.approval<40?"Public confidence is weakening.":"Your country is relatively stable. You decide what comes next.";
- document.getElementById("opinions").innerHTML=opinions();
+ document.getElementById("opinions").innerHTML=groupOpinionHTML();
  document.getElementById("leaderIdentity").textContent=politicalIdentity();
  document.getElementById("governmentInfo").textContent="Your government has "+s.approval+"% approval, "+s.stability+" stability and £"+s.money+"bn available. Your capital is "+s.capital+".";
- document.getElementById("countries").innerHTML=s.countries.map(c=>"<div class='mapcountry'><strong><span class='dot "+relationColour(c.relation)+"'></span>"+esc(c.name)+"</strong><div class='tag'>"+(c.relation>=30?"Friendly":c.relation<=-20?"Hostile":"Neutral")+"</div><button onclick=\"countryDetails('"+c.id+"')\">View country</button></div>").join("");
- document.getElementById("newsItems").innerHTML=s.news.map(n=>"<p>"+esc(n)+"</p>").join("");
- save();
+ document.getElementById("latestHeadlines").innerHTML=s.news.slice(0,3).map(n=>"<p>"+esc(n)+"</p>").join("");
+ renderCountries();renderOpinion();renderReports();renderPapers();save();
 }
-function decision(id){
- const choices={
- health:{name:"Healthcare investment",description:"You invest in hospitals, staff and medical services.",cost:5,changes:{services:9,approval:4},flag:"healthInvestment",politics:{economic:-5}},
- cuthealth:{name:"Healthcare cuts",description:"You reduce healthcare spending to free up government funds.",cost:-5,changes:{services:-9,approval:-4},flag:"healthCuts",politics:{economic:5}},
- education:{name:"Education investment",description:"You invest in schools, colleges and universities.",cost:4,changes:{services:5,approval:3,economy:2},flag:"educationInvestment",politics:{economic:-2,social:-2}},
- tax:{name:"Higher taxes on the wealthy",description:"You introduce higher taxes on wealthy individuals.",cost:-4,changes:{approval:-2,stability:-1},flag:"taxIncrease",politics:{economic:-6}},
- military:{name:"Military expansion",description:"You increase defence spending and expand the armed forces.",cost:5,changes:{military:10,stability:2},flag:"militaryExpansion",politics:{authority:2,nationalism:5}},
- press:{name:"Media restrictions",description:"You introduce restrictions on independent media.",cost:0,changes:{approval:-5,stability:3,influence:2},flag:"mediaCrackdown",politics:{authority:12}},
- election:{name:"Early general election",description:"You call an early election. Your popularity and stability will influence the outcome.",cost:1,changes:{},flag:"earlyElection",politics:{authority:-8}},
- industry:{name:"Support national industry",description:"You provide support to domestic businesses and manufacturers.",cost:4,changes:{economy:5,unemployment:-3},flag:"industrySupport",politics:{economic:-3,nationalism:2}}
- };
- let d=choices[id];if(!d)return;
- if(s.money<d.cost){popup("Insufficient funds","You don't have enough money to carry out this decision.",[{label:"Understood",effect:()=>{}}]);return}
- popup(d.name,d.description+" This will cost £"+Math.max(0,d.cost)+"bn.",[
- {label:"Proceed",effect:()=>{
-  change("money",-d.cost);
-  Object.entries(d.changes).forEach(([k,v])=>change(k,v));
-  Object.entries(d.politics).forEach(([k,v])=>s.politics[k]=Math.max(-100,Math.min(100,s.politics[k]+v)));
-  s.policyDecisions++;
-  s.flags[d.flag]=s.turn;
-  if(id==="election"){
-   let result=s.approval+s.stability/2+Math.random()*30;
-   if(result>85){change("approval",5);log("You win the early general election.");}
-   else{change("approval",-12);change("stability",-8);log("Your early election ends in a political setback.");}
-  }
-  log("Government decision: "+d.name+".");render();
- }},
- {label:"Cancel",effect:()=>{}}
- ]);
+function groupOpinionHTML(){
+ let g=s.groups;
+ return [["Working people",g.working],["Public service workers",g.services],["Business community",g.business],["Younger citizens",g.youth],["Wealthy citizens",g.wealthy]].map(x=>"<div class='opinion'><small>"+x[0]+"</small><strong>"+x[1]+"% support</strong><div class='bar'><span style='width:"+x[1]+"%'></span></div></div>").join("");
 }
-function countryDetails(id){
- let c=s.countries.find(x=>x.id===id);if(!c)return;
- popup(c.name,"Leader: "+c.leader+". Political system: "+c.ideology+". Military strength: "+c.military+"/100. Your diplomatic relationship: "+c.relation+".",[
- {label:"Offer diplomatic talks",effect:()=>{c.relation=relationClamp(c.relation+12);change("influence",2);log("You opened diplomatic talks with "+c.name+".");render();}},
- {label:"Offer economic assistance (£3bn)",effect:()=>{if(s.money<3){log("You could not afford foreign assistance.");}else{change("money",-3);c.relation=relationClamp(c.relation+20);change("influence",4);log("You sent economic assistance to "+c.name+".");}render();}},
- {label:"Issue a public warning",effect:()=>{c.relation=relationClamp(c.relation-15);change("influence",1);log("You issued a public warning to "+c.name+".");render();}},
- {label:"Close",effect:()=>{}}
- ]);
+function renderCountries(){
+ document.getElementById("countries").innerHTML=s.countries.map(c=>"<div class='country'><strong><i class='dot "+relationColour(c.relation)+"'></i>"+esc(c.name)+"</strong><p class='muted'>"+esc(c.leader)+" · "+esc(c.ideology)+" · Relationship: "+c.relation+"</p><button onclick=\"countryDetails('"+c.id+"')\">Inspect country</button></div>").join("");
+}
+function relationColour(n){return n>=30?"green":n<=-20?"red":"yellow"}
+function showTab(tab){
+ ["overview","government","world","opinion","reports","news"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==tab));
+ render();
+ if(tab==="world")setTimeout(initMap,150);
+ if(tab==="opinion")setTimeout(drawChart,100);
+}
+function initMap(){
+ if(!window.L)return;
+ if(!map){
+  map=L.map("worldMap").setView([20,0],2);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:8,attribution:"&copy; OpenStreetMap"}).addTo(map);
+ }else map.invalidateSize();
+ mapMarkers.forEach(m=>map.removeLayer(m));mapMarkers=[];
+ let home=L.circleMarker([s.homeLat,s.homeLng],{radius:11,color:"#922f38",fillColor:"#922f38",fillOpacity:1,weight:3}).addTo(map);
+ home.bindPopup("<strong>"+esc(s.country)+"</strong><br>Capital: "+esc(s.capital)+"<br>Your country");
+ mapMarkers.push(home);
+ s.countries.forEach(c=>{
+  let colour=c.relation>=30?"#38a56d":c.relation<=-20?"#c44850":"#d7a83e";
+  let marker=L.circleMarker([c.lat,c.lng],{radius:9,color:colour,fillColor:colour,fillOpacity:.9,weight:2}).addTo(map);
+  marker.bindPopup("<strong>"+esc(c.name)+"</strong><br>"+esc(c.leader)+"<br>"+esc(c.ideology)+"<br>Relationship: "+c.relation+"<br><button onclick=\"countryDetails('"+c.id+"')\">Inspect country</button>");
+  mapMarkers.push(marker);
+ });
+}
+function renderOpinion(){
+ let g=s.groups;
+ let vals=[["Public approval",s.approval],["Government trust",s.trust],["Working people",g.working],["Public services workers",g.services],["Business community",g.business],["Younger citizens",g.youth],["Wealthy citizens",g.wealthy]];
+ document.getElementById("opinionStats").innerHTML=vals.slice(0,3).map(x=>"<div class='stat'><small>"+x[0]+"</small><strong>"+x[1]+"%</strong></div>").join("");
+ document.getElementById("groupStats").innerHTML=vals.slice(2).map(x=>"<p><strong>"+x[0]+": "+x[1]+"%</strong></p><div class='bar'><span style='width:"+x[1]+"%'></span></div>").join("");
+ document.getElementById("legacyText").textContent=s.legacy>75?"Your presidency is currently remembered favourably. Your record suggests a period of strong public confidence.":s.legacy>45?"Your legacy remains mixed. Some achievements are recognised, but criticism remains.":"Your presidency is currently facing a difficult historical judgement. Public trust and stability are major concerns.";
+ document.getElementById("legacyStats").innerHTML="<div class='stat'><small>Current legacy score</small><strong>"+s.legacy+"/100</strong></div>";
+ document.getElementById("historyTable").innerHTML=s.history.slice(-12).reverse().map(h=>"<div class='country'><strong>"+esc(h.date)+"</strong><br><span class='muted'>Approval: "+h.approval+"% · Trust: "+h.trust+"% · Economy: "+h.economy+"</span></div>").join("")||"No historical data yet.";
+}
+function drawChart(){
+ let canvas=document.getElementById("approvalChart");if(!canvas||!s)return;
+ let rect=canvas.getBoundingClientRect(),w=Math.max(280,rect.width),h=rect.height||250,ratio=window.devicePixelRatio||1;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ let ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);
+ ctx.clearRect(0,0,w,h);
+ let data=s.history;if(!data.length)return;
+ let pad=35,innerW=w-pad-12,innerH=h-45;
+ ctx.strokeStyle="#d8cabb";ctx.lineWidth=1;ctx.font="11px Arial";ctx.fillStyle="#81736b";
+ for(let v=0;v<=100;v+=25){let y=pad+innerH-(v/100)*innerH;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(v+"%",3,y+4)}
+ function line(key,color){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.5;
+  data.forEach((d,i)=>{let x=pad+(data.length===1?innerW/2:i/(data.length-1)*innerW),y=pad+innerH-(d[key]/100)*innerH;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+  ctx.stroke();
+ }
+ line("approval","#922f38");line("trust","#b18a4d");
+ ctx.fillStyle="#922f38";ctx.fillText("Approval",pad,h-8);
+ ctx.fillStyle="#b18a4d";ctx.fillText("Trust",pad+75,h-8);
+}
+function renderReports(){
+ document.getElementById("reportList").innerHTML=s.reports.slice().reverse().map(r=>"<div class='report'><h3>"+esc(r.date)+" — Presidential report</h3><p>"+esc(r.summary)+"</p><p class='muted'>Approval: "+r.approval+"% · Economy: "+r.economy+" · Stability: "+r.stability+"</p><p><strong>Public mood:</strong> "+esc(r.mood)+"</p><p><strong>International situation:</strong> "+esc(r.world)+"</p></div>").join("")||"<p class='muted'>Your first report will be produced when you advance the month.</p>";
+}
+function renderPapers(){
+ let headline=s.news[0]||"A new political era begins.";
+ let tone=s.approval>65?"The government appears to be enjoying a period of public confidence.":s.approval<40?"The administration is facing growing criticism and public dissatisfaction.":"The public remains divided over the government's direction.";
+ let stories=[
+ ["THE NATIONAL HERALD","Government supporters point to national progress",tone],
+ ["THE INDEPENDENT VOICE","Questions raised over the direction of the country","Critics argue that the government must do more to address the country's underlying problems."],
+ ["THE BUSINESS JOURNAL","Markets assess the government's economic direction",s.economy>60?"Business confidence is improving, with new opportunities emerging.":"Investors remain cautious as economic uncertainty continues."]
+ ];
+ document.getElementById("newspapers").innerHTML=stories.map(p=>"<div class='paper'><div class='paperName'>"+p[0]+"</div><h3>"+p[1]+"</h3><p>"+esc(p[2])+"</p><p class='muted'>Latest story: "+esc(headline)+"</p></div>").join("");
 }
 function popup(title,description,choices,type="PRESIDENTIAL BRIEFING"){
  document.getElementById("eventType").textContent=type;
  document.getElementById("eventTitle").textContent=title;
  document.getElementById("eventDescription").textContent=description;
  let box=document.getElementById("eventChoices");box.innerHTML="";
- choices.forEach(c=>{
-  let b=document.createElement("button");b.className="choice";b.textContent=c.label;
-  b.onclick=()=>{document.getElementById("eventModal").style.display="none";c.effect();render()};
-  box.appendChild(b);
- });
+ choices.forEach(c=>{let b=document.createElement("button");b.className="choice";b.textContent=c.label;b.onclick=()=>{document.getElementById("eventModal").style.display="none";c.effect();render()};box.appendChild(b)});
  document.getElementById("eventModal").style.display="flex";
 }
-function triggerEvent(id,title,description,choices,type){
- if(s.seen.includes(id))return false;
- s.seen.push(id);popup(title,description,choices,type);return true;
+function decision(id){
+ const options={
+ health:{name:"Healthcare investment",desc:"You can improve hospitals and medical services.",cost:5,changes:{services:9,approval:4},pol:{economic:-5}},
+ cuthealth:{name:"Healthcare cuts",desc:"You can reduce spending and free up government funds.",cost:-5,changes:{services:-9,approval:-4},pol:{economic:5}},
+ education:{name:"Education investment",desc:"You invest in schools and universities.",cost:4,changes:{services:5,approval:3,economy:2},pol:{economic:-2,social:-2}},
+ tax:{name:"Tax the wealthy",desc:"You introduce higher taxes on wealthy individuals.",cost:-4,changes:{approval:-2,stability:-1},pol:{economic:-6}},
+ military:{name:"Military expansion",desc:"You increase defence spending.",cost:5,changes:{military:10,stability:2},pol:{authority:2,nationalism:5}},
+ press:{name:"Restrict independent media",desc:"You introduce restrictions on independent reporting.",cost:0,changes:{approval:-5,stability:3,influence:2},pol:{authority:12}},
+ election:{name:"Call an early election",desc:"Your popularity and stability will influence the outcome.",cost:1,changes:{},pol:{authority:-8}},
+ industry:{name:"Support national industry",desc:"You support domestic businesses and manufacturers.",cost:4,changes:{economy:5,unemployment:-3},pol:{economic:-3,nationalism:2}},
+ welfare:{name:"Expand welfare",desc:"You increase support for unemployed and low-income citizens.",cost:6,changes:{approval:6,services:4,unemployment:-1},pol:{economic:-7,social:-3}},
+ privatise:{name:"Privatise public services",desc:"You invite private companies to take over parts of public services.",cost:-5,changes:{money:0,economy:4,services:-4,approval:-2},pol:{economic:8}},
+ police:{name:"Expand police powers",desc:"You grant police broader powers and increase enforcement.",cost:4,changes:{stability:5,approval:-3},pol:{authority:9}},
+ corruption:{name:"Secretly enrich yourself",desc:"You divert public money into private accounts. There may be consequences if this is discovered.",cost:-8,changes:{approval:-2,stability:-2},pol:{authority:4}}
+ };
+ let d=options[id];if(!d)return;
+ if(s.money<d.cost){popup("Insufficient funds","You cannot afford this policy.",[{label:"Understood",effect:()=>{}}]);return}
+ let choices=[
+  {label:"Proceed",effect:()=>{
+   change("money",-d.cost);
+   Object.entries(d.changes).forEach(([k,v])=>change(k,v));
+   Object.entries(d.pol).forEach(([k,v])=>s.politics[k]=Math.max(-100,Math.min(100,s.politics[k]+v)));
+   s.policyDecisions++;s.flags[id]=s.turn;
+   if(id==="corruption"){s.flags.corruption=s.turn;log("Rumours of financial misconduct begin circulating.");}
+   if(id==="election"){
+    let result=s.approval+s.stability/2+Math.random()*30;
+    if(result>85){change("approval",5);log("You win the early general election.");}
+    else{change("approval",-12);change("stability",-8);log("Your early election ends in a political setback.");}
+   }
+   if(id==="press")s.trust=clamp(s.trust-7);
+   if(id==="tax")s.groups.wealthy=clamp(s.groups.wealthy-12);
+   if(id==="welfare")s.groups.working=clamp(s.groups.working+8);
+   log("Government decision: "+d.name+".");
+  }},
+  {label:"Cancel",effect:()=>{}}
+ ];
+ if(id==="industry"||id==="tax"||id==="privatise"||id==="corruption"){
+  choices.splice(1,0,{label:"Negotiate different terms",effect:()=>{
+   change("money",id==="corruption"?-2:1);
+   change("influence",2);
+   log("You negotiated alternative terms for "+d.name+".");
+  }});
+ }
+ popup(d.name,d.desc+" Estimated government cost: £"+Math.max(0,d.cost)+"bn. Your decision may have consequences beyond this month.",choices);
 }
-function checkEvents(){
- let f=s.flags;
- if(f.healthCuts!==undefined&&s.turn-f.healthCuts>=2&&!s.seen.includes("healthWarning")){
-  return triggerEvent("healthWarning","HOSPITALS UNDER PRESSURE","Healthcare cuts are beginning to bite. Waiting lists are rising and medical staff are threatening industrial action.",[
-   {label:"Restore some funding",effect:()=>{change("money",-3);change("services",6);change("approval",3);f.healthResponse="restored";log("You restored healthcare funding.");}},
-   {label:"Ignore the warnings",effect:()=>{f.healthIgnored=s.turn;change("approval",-3);log("You ignored warnings about healthcare.");}},
-   {label:"Blame the previous government",effect:()=>{change("approval",-1);f.healthIgnored=s.turn;log("You blamed the previous administration.");}}
-  ],"DOMESTIC CRISIS");
+function countryDetails(id){
+ let c=s.countries.find(x=>x.id===id);if(!c)return;
+ popup(c.name,"Leader: "+c.leader+". Political system: "+c.ideology+". Military strength: "+c.military+"/100. Economy: "+c.money+"/100. Relationship with your government: "+c.relation+". Ambition: "+c.ambition+".",[
+ {label:"Offer diplomatic talks",effect:()=>{c.relation=relationClamp(c.relation+12);change("influence",2);log("You opened diplomatic talks with "+c.name+".");}},
+ {label:"Offer economic assistance (£3bn)",effect:()=>{if(s.money<3){log("You could not afford assistance.");}else{change("money",-3);c.relation=relationClamp(c.relation+20);change("influence",4);log("You sent economic assistance to "+c.name+".");}}},
+ {label:"Issue a public warning",effect:()=>{c.relation=relationClamp(c.relation-15);change("influence",1);log("You issued a warning to "+c.name+".");}},
+ {label:"Impose trade sanctions",effect:()=>{c.relation=relationClamp(c.relation-20);change("influence",2);change("economy",-2);log("You imposed trade sanctions on "+c.name+".");}},
+ {label:"Close",effect:()=>{}}
+ ]);
+}
+function aiWorld(){
+ let events=[];
+ s.countries.forEach(c=>{
+  let roll=Math.random();
+  if(roll<.12){
+   c.relation=relationClamp(c.relation+(Math.random()<.5?-8:7));
+   events.push(c.name+" changed its diplomatic position.");
+  }else if(roll<.20){
+   c.military=clamp(c.military+3);
+   events.push(c.name+" expanded its military.");
+  }else if(roll<.26){
+   c.money=clamp(c.money+5);
+   events.push(c.name+" reported economic growth.");
+  }else if(roll<.29){
+   c.ideology=c.ideology==="Democratic"?"Reformist":c.ideology==="Authoritarian"?"Nationalist":c.ideology;
+   events.push("Political changes are underway in "+c.name+".");
+  }
+ });
+ if(Math.random()<.08){
+  let c=s.countries[Math.floor(Math.random()*s.countries.length)];
+  events.push("A political crisis has erupted in "+c.name+". Its government is facing pressure.");
+  c.relation=relationClamp(c.relation-5);
  }
- if(f.healthIgnored!==undefined&&s.turn-f.healthIgnored>=2&&!s.seen.includes("hospitalCrisis")){
-  return triggerEvent("hospitalCrisis","NATIONAL HEALTHCARE CRISIS","Hospital waiting lists have reached a critical level. Opposition parties are demanding urgent action.",[
-   {label:"Declare a healthcare emergency",effect:()=>{change("money",-5);change("services",10);change("approval",4);log("You declared a healthcare emergency.");}},
-   {label:"Refuse to change course",effect:()=>{change("approval",-9);change("stability",-5);log("You refused to reverse your healthcare policy.");}},
-   {label:"Bring in private providers",effect:()=>{change("money",2);change("services",2);change("approval",-3);log("Private providers were brought in.");}}
-  ],"MAJOR CRISIS");
- }
- if(f.educationInvestment!==undefined&&s.turn-f.educationInvestment>=2){
-  if(triggerEvent("educationSuccess","EDUCATION BREAKTHROUGH","Universities report a surge in applications and a growing skilled workforce. Your investment is beginning to pay off.",[
-   {label:"Expand university funding",effect:()=>{change("money",-2);change("economy",5);change("approval",3);log("You expanded university funding.");}},
-   {label:"Celebrate the achievement",effect:()=>{change("approval",4);change("influence",2);log("You celebrated the education breakthrough.");}},
-   {label:"Make no further changes",effect:()=>{log("You kept education spending at its current level.");}}
-  ],"NATIONAL SUCCESS"))return true;
- }
- if(f.mediaCrackdown!==undefined&&s.turn-f.mediaCrackdown>=2){
-  if(triggerEvent("mediaLeak","LEAKED GOVERNMENT DOCUMENTS","Journalists have obtained documents suggesting your government has restricted independent reporting.",[
-   {label:"Allow an independent investigation",effect:()=>{change("approval",3);change("stability",-2);log("You allowed an independent investigation.");}},
-   {label:"Double down on restrictions",effect:()=>{change("approval",-7);change("stability",3);change("influence",-3);log("You increased media restrictions.");}},
-   {label:"Make a public apology",effect:()=>{change("approval",2);change("influence",2);log("You apologised for media restrictions.");}}
-  ],"POLITICAL SCANDAL"))return true;
- }
- let hostile=s.countries.find(c=>c.relation<=-35);
- if(hostile&&s.turn>0&&!s.seen.includes("foreignThreat")){
-  return triggerEvent("foreignThreat","DIPLOMATIC WARNING",hostile.name+" has increased military activity near its borders.",[
-   {label:"Open emergency diplomatic talks",effect:()=>{hostile.relation=relationClamp(hostile.relation+12);change("influence",2);log("You opened emergency talks with "+hostile.name+".");}},
-   {label:"Increase military readiness",effect:()=>{change("money",-3);change("military",5);log("You increased military readiness.");}},
-   {label:"Issue a strong public warning",effect:()=>{hostile.relation=relationClamp(hostile.relation-10);change("stability",-2);log("You issued a warning to "+hostile.name+".");}}
-  ],"INTERNATIONAL CRISIS");
- }
- return false;
+ return events;
+}
+function monthlyReport(worldEvents){
+ let previous=s.history.length>0?s.history[s.history.length-1]:null;
+ let changes=previous?"Approval "+(s.approval-previous.approval>=0?"+":"")+(s.approval-previous.approval)+" points.":"Your first month has established a baseline.";
+ let summary="Your government completed "+dateText()+". "+changes+" National funds stand at £"+s.money+"bn. Economic health is "+s.economy+"/100.";
+ let mood=s.approval>70?"Public sentiment is broadly positive.":s.approval<40?"Public anger and dissatisfaction are becoming serious concerns.":"Public opinion remains mixed.";
+ let world=worldEvents.length?worldEvents.join(" "):"No major international changes were reported.";
+ s.reports.push({date:dateText(),summary:summary,approval:s.approval,economy:s.economy,stability:s.stability,mood:mood,world:world});
+ if(s.reports.length>120)s.reports.shift();
 }
 function randomEvent(){
  let events=[
- ["A major strike has disrupted production.","Workers across several industries have walked out.",[
-  {label:"Negotiate with unions",effect:()=>{change("money",-2);change("stability",4);change("approval",2);}},
-  {label:"Refuse to negotiate",effect:()=>{change("economy",-4);change("stability",-5);}},
-  {label:"Offer a temporary pay deal",effect:()=>{change("money",-3);change("approval",3);}}
- ]],
- ["A new technology sector has attracted investment.","A new industry is creating jobs and attracting international attention.",[
-  {label:"Support further investment",effect:()=>{change("money",-2);change("economy",5);change("unemployment",-3);}},
-  {label:"Let the market develop",effect:()=>{change("economy",2);}},
-  {label:"Tax the new industry",effect:()=>{change("money",3);change("approval",-2);}}
- ]],
- ["A corruption scandal has emerged.","Questions have been raised about the conduct of senior officials.",[
-  {label:"Launch an investigation",effect:()=>{change("approval",3);change("stability",-2);}},
-  {label:"Dismiss the officials",effect:()=>{change("approval",2);change("influence",-2);}},
-  {label:"Suppress the story",effect:()=>{change("approval",-5);change("stability",2);}}
- ]],
- ["A neighbouring country has increased military activity.","Regional tensions are rising.",[
-  {label:"Seek diplomatic talks",effect:()=>{change("influence",2);change("stability",2);}},
-  {label:"Increase defence spending",effect:()=>{change("money",-3);change("military",4);}},
-  {label:"Ignore the situation",effect:()=>{change("stability",-3);}}
- ]],
- ["A popular cultural festival has boosted national morale.","Celebrations across the country have brought communities together.",[
-  {label:"Fund future festivals",effect:()=>{change("money",-1);change("approval",4);}},
-  {label:"Praise the organisers",effect:()=>{change("approval",2);}},
-  {label:"Make no changes",effect:()=>{}}
- ]],
- ["A banking crisis has hit consumer confidence.","Financial uncertainty is spreading.",[
-  {label:"Support struggling banks",effect:()=>{change("money",-4);change("economy",4);}},
-  {label:"Let banks deal with the crisis",effect:()=>{change("economy",-4);change("approval",-2);}},
-  {label:"Introduce emergency safeguards",effect:()=>{change("money",-2);change("stability",3);}}
- ]]
+  {title:"A national cultural festival",desc:"A major festival has brought communities together and boosted national morale.",choices:[
+   {label:"Fund future celebrations",effect:()=>{change("money",-1);change("approval",4);log("You funded future national celebrations.");}},
+   {label:"Praise the organisers",effect:()=>{change("approval",2);log("You praised the festival organisers.");}},
+   {label:"Make no changes",effect:()=>{log("The festival passed without further government action.");}}
+  ]},
+  {title:"A corruption investigation",desc:"Investigative journalists are examining allegations involving senior officials.",choices:[
+   {label:"Launch an independent investigation",effect:()=>{change("approval",4);change("stability",-2);log("You authorised an independent investigation.");}},
+   {label:"Dismiss the officials",effect:()=>{change("approval",2);change("influence",-2);log("You dismissed the officials involved.");}},
+   {label:"Suppress the story",effect:()=>{change("approval",-6);change("stability",2);log("Your government attempted to suppress the story.");}}
+  ]},
+  {title:"A scientific breakthrough",desc:"Researchers at a national university have announced an important discovery.",choices:[
+   {label:"Fund further research",effect:()=>{change("money",-3);change("economy",5);change("approval",3);log("You funded further research.");}},
+   {label:"Celebrate the achievement",effect:()=>{change("approval",3);change("influence",2);log("You celebrated the scientific achievement.");}},
+   {label:"Leave the university to continue",effect:()=>{change("economy",2);log("The university continued its work independently.");}}
+  ]},
+  {title:"A wave of industrial strikes",desc:"Workers in several industries have walked out over pay and working conditions.",choices:[
+   {label:"Negotiate with unions",effect:()=>{change("money",-2);change("stability",4);change("approval",2);log("You negotiated with unions.");}},
+   {label:"Refuse to negotiate",effect:()=>{change("economy",-4);change("stability",-5);log("You refused to negotiate with striking workers.");}},
+   {label:"Offer a temporary pay deal",effect:()=>{change("money",-3);change("approval",3);log("You offered a temporary pay deal.");}}
+  ]},
+  {title:"A banking crisis",desc:"Financial uncertainty is spreading and consumer confidence is weakening.",choices:[
+   {label:"Support struggling banks",effect:()=>{change("money",-4);change("economy",4);log("You supported struggling banks.");}},
+   {label:"Let the market respond",effect:()=>{change("economy",-4);change("approval",-2);log("You allowed the market to respond.");}},
+   {label:"Introduce emergency safeguards",effect:()=>{change("money",-2);change("stability",3);log("You introduced emergency financial safeguards.");}}
+  ]}
  ];
  let e=events[Math.floor(Math.random()*events.length)];
- popup(e[0],e[1],e[2].map(c=>({label:c.label,effect:()=>{c.effect();log(e[0]);}})),"MONTHLY EVENT");
+ popup(e.title,e.desc,e.choices,"MONTHLY EVENT");
 }
 function nextMonth(){
- s.turn++;s.month++;
- if(s.month>=12){s.month=0;s.year++}
+ s.turn++;s.month++;if(s.month>=12){s.month=0;s.year++}
  let growth=(s.economy-50)/25;
  change("money",growth);
  change("unemployment",s.economy>60?-1:s.economy<35?2:0);
  change("inflation",s.money<10?2:s.money>60?-1:0);
  change("stability",s.approval>60?1:s.approval<35?-2:0);
  change("approval",s.services>70?1:0);
- s.countries.forEach(c=>{
-  if(Math.random()<.18)c.relation=relationClamp(c.relation+(Math.random()<.5?-6:5));
-  if(Math.random()<.12)c.military=clamp(c.military+2);
- });
+ updateGroups();
+ let worldEvents=aiWorld();
+ if(s.flags.health&&s.turn-s.flags.health>=2&&!s.seen.includes("healthWarning")){
+  s.seen.push("healthWarning");
+  popup("Hospital pressure","Healthcare cuts are beginning to affect waiting lists and staff morale.",[
+   {label:"Restore funding",effect:()=>{change("money",-3);change("services",6);change("approval",3);log("You restored healthcare funding.");}},
+   {label:"Ignore the warnings",effect:()=>{change("approval",-4);change("stability",-2);log("You ignored healthcare warnings.");}},
+   {label:"Bring in private providers",effect:()=>{change("money",2);change("services",2);change("approval",-3);log("You brought in private healthcare providers.");}}
+  ],"DOMESTIC CRISIS");
+ }else if(s.flags.corruption!==undefined&&s.turn-s.flags.corruption>=2&&!s.seen.includes("corruptionScandal")){
+  s.seen.push("corruptionScandal");
+  popup("Corruption scandal","Documents have emerged suggesting public money was diverted for private benefit.",[
+   {label:"Resign and face an inquiry",effect:()=>{change("approval",-5);change("stability",-4);log("You agreed to face a corruption inquiry.");}},
+   {label:"Deny everything",effect:()=>{change("approval",-10);change("stability",-5);log("You denied the allegations.");}},
+   {label:"Blame senior officials",effect:()=>{change("approval",-4);change("influence",-3);log("You blamed senior officials.");}}
+  ],"POLITICAL SCANDAL");
+ }else{
+  monthlyReport(worldEvents);
+  snapshot();
+  render();
+  if(Math.random()<.35)randomEvent();
+ }
+ monthlyReport(worldEvents);
+ snapshot();
  log("The month has ended. Your administration continues.");
- render();
- if(!checkEvents()&&Math.random()<.25)randomEvent();
- save();
+ render();save();
 }
 previewFlag();
 </script>
