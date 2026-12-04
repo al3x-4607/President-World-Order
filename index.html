@@ -89,31 +89,103 @@ function dateText(){return new Date(state.date.year,state.date.month-1).toLocale
 function clampStats(){['money','approval','sentiment','stability','economy','employment','services','freedom','corruption','military','inequality'].forEach(k=>state[k]=clamp(state[k],0,100));Object.keys(state.groups).forEach(k=>state.groups[k]=clamp(state.groups[k],0,100));}
 
 function recordHistory(){
-if(!state.leaderTraits)state.leaderTraits={authoritarianism:20,diplomacy:50,compassion:50,ambition:50,populism:50,corruption:22,militarism:30,democracy:65,nationalism:30,pragmatism:50};
-if(!state.leadershipHistory)state.leadershipHistory=[];
-const traits={...state.leaderTraits};
-const dominantTraits=Object.entries(traits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([name])=>name);
-state.history.push({
-date:dateText(),
-approval:Math.round(state.approval),
-sentiment:Math.round(state.sentiment),
-stability:Math.round(state.stability),
-economy:Math.round(state.economy),
-groups:{...state.groups},
-traits,
-leadership:dominantTraits
-});
-state.leadershipHistory.push({
-date:dateText(),
-turn:state.turn,
-traits,
-ideology:{...state.ideology},
-approval:Math.round(state.approval),
-sentiment:Math.round(state.sentiment)
-});
-if(state.history.length>48)state.history.shift();
-if(state.leadershipHistory.length>120)state.leadershipHistory.shift();
+  if(!state.leaderTraits)state.leaderTraits={
+    authoritarianism:20,diplomacy:50,compassion:50,
+    ambition:50,populism:50,corruption:22,
+    militarism:30,democracy:65,nationalism:30,pragmatism:50
+  };
+
+  if(!state.leadershipHistory)state.leadershipHistory=[];
+  if(!state.monthlyReports)state.monthlyReports=[];
+
+  const traits={...state.leaderTraits};
+  const dominantTraits=Object.entries(traits)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,3)
+    .map(([name])=>name);
+
+  state.history.push({
+    date:dateText(),
+    approval:Math.round(state.approval),
+    sentiment:Math.round(state.sentiment),
+    stability:Math.round(state.stability),
+    economy:Math.round(state.economy),
+    groups:{...state.groups},
+    traits,
+    leadership:dominantTraits
+  });
+
+  state.leadershipHistory.push({
+    date:dateText(),
+    turn:state.turn,
+    traits,
+    ideology:{...state.ideology},
+    approval:Math.round(state.approval),
+    sentiment:Math.round(state.sentiment)
+  });
+
+  if(state.history.length>48)state.history.shift();
+  if(state.leadershipHistory.length>120)state.leadershipHistory.shift();
+
+  // Generate a report only after an actual game month.
+  if(state.turn>0){
+    const previous=state.monthlyReports[state.monthlyReports.length-1];
+    const oldDecisionCount=previous?.decisionCount||0;
+    const oldNewsCount=previous?.newsCount||0;
+
+    const newDecisions=(state.decisionHistory||[]).slice(oldDecisionCount);
+    const newNews=(state.news||[]).slice(oldNewsCount);
+
+    const groups=Object.entries(state.groups||{})
+      .sort((a,b)=>b[1]-a[1]);
+
+    const assessment=buildAnalystAssessment();
+    state.currentAnalystAssessment=assessment;
+
+    const sections={
+      happened:newDecisions.length
+        ?newDecisions.map(d=>d.policy+(d.target?' involving '+d.target:''))
+        :['No government decisions were recorded this month.'],
+
+      changed:[
+        'Approval: '+Math.round(state.approval)+'%',
+        'Public mood: '+Math.round(state.sentiment)+'%',
+        'Economy: '+Math.round(state.economy)+'%',
+        'Stability: '+Math.round(state.stability)+'%'
+      ],
+
+      benefited:groups.slice(0,2).map(g=>g[0]+' ('+Math.round(g[1])+'%)'),
+
+      lost:groups.slice(-2).reverse().map(g=>g[0]+' ('+Math.round(g[1])+'%)'),
+
+      unexpected:newNews.length
+        ?newNews.map(n=>n.title+': '+n.body)
+        :['No unexpected news was recorded this month.'],
+
+      analyst:[
+        'Leadership classification: '+assessment.leader,
+        assessment.evolution,
+        assessment.outlook
+      ],
+
+      outstanding:state.outstandingIssues.length
+        ?state.outstandingIssues.map(x=>typeof x==='string'?x:x.title||'Unresolved issue')
+        :['No formally recorded outstanding issues.']
+    };
+
+    state.monthlyReports.push({
+      date:dateText(),
+      turn:state.turn,
+      sections,
+      assessment,
+      decisionCount:(state.decisionHistory||[]).length,
+      newsCount:(state.news||[]).length
+    });
+
+    if(state.monthlyReports.length>120)state.monthlyReports.shift();
+  }
 }
+
 
 function log(title,body,type='normal'){state.news.unshift({date:dateText(),title,body,type});state.news=state.news.slice(0,50)}
 function opinionEffects(group,amount){state.groups[group]=clamp(state.groups[group]+amount,0,100);const weights={workers:.2,business:.17,youth:.13,elderly:.13,opposition:.17,military:.2};state.sentiment=clamp(state.sentiment+amount*weights[group],0,100)}
@@ -471,57 +543,39 @@ if(tab==='reports') {
 
   body=`
   <h3>Intelligence & Leadership Reports</h3>
-
-  <div class="panel" style="border:2px solid var(--accent);margin-bottom:18px">
-    <h2>AI Leadership Analyst</h2>
-    <p class="muted">MONTHLY LEADERSHIP ASSESSMENT · ${dateText()}</p>
-    <h2>${esc(leader)}</h2>
+<CodeBlock language="javascript" editable>
+<h3>Intelligence & Leadership Reports</h3>
+<div class="panel" style="border:2px solid var(--accent);margin-bottom:18px">
+<h2>AI Leadership Analyst</h2>
+<p class="muted">MONTHLY LEADERSHIP ASSESSMENT · ${dateText()}</p>
+<h2>${esc(leader)}</h2>
 <button onclick="refreshAnalyst()">Refresh analyst assessment</button>
 <p class="muted">Last assessment: ${esc(assessment.date)} · Refreshes: ${state.analystRefreshCount || 0}</p>
+<h4>Leadership development</h4>
 <p>${esc(assessment.evolution)}</p>
-<p><b>Outlook:</b> ${esc(assessment.outlook)}</p>
-
-    <p>The analyst currently identifies your government as a ${esc(leader.toLowerCase())}. This classification is based on your recorded leadership traits and decisions, not a title you selected.</p>
-    <h4>Strongest leadership characteristics</h4>
-    ${traitText(strongest)}
-    <h4>Weakest leadership characteristics</h4>
-    ${traitText(weakest)}
-    <h4>Leadership development</h4>
-    <p>${esc(changeText)}</p>
-    <h4>Analyst's assessment</h4>
-    <p>Your current approval is ${Math.round(state.approval)}%, public mood is ${Math.round(state.sentiment)}%, and stability is ${Math.round(state.stability)}%. These figures provide the context for assessing your leadership.</p>
-    <p><b>Potential concern:</b> Your decisions and leadership traits may create tensions between public support, political freedom, stability and international relations. Future reports will examine these developments.</p>
-  </div>
-
-  <h3>Monthly Government Report</h3>
-
-  <div class="panel">
-    <h4>1. What happened</h4>
-    ${decisions.length ? decisions.map(d=>`<p>• ${esc(d.policy)}${d.target ? ' — involving '+esc(d.target) : ''}</p>`).join('') : '<p>No recorded government decisions yet.</p>'}
-
-    <h4>2. What changed</h4>
-    <p>Approval: ${Math.round(state.approval)}% · Public mood: ${Math.round(state.sentiment)}% · Economy: ${Math.round(state.economy)}% · Stability: ${Math.round(state.stability)}%</p>
-
-    <h4>3. Who benefited</h4>
-    <p>${groups.length ? esc(groups.slice(0,2).map(g=>g[0]+' ('+Math.round(g[1])+'%)').join(', ')) : 'No population data available.'}</p>
-
-    <h4>4. Who lost out</h4>
-    <p>${groups.length ? esc(groups.slice(-2).reverse().map(g=>g[0]+' ('+Math.round(g[1])+'%)').join(', ')) : 'No population data available.'}</p>
-
-    <h4>5. Unexpected developments</h4>
-    <p>${state.news.length ? esc(state.news[state.news.length-1].title)+': '+esc(state.news[state.news.length-1].body) : 'No unexpected developments have been recorded.'}</p>
-
-    <h4>6. AI analyst overview</h4>
-    <p>Your current leadership classification is <b>${esc(leader)}</b>. ${esc(changeText)}</p>
-
-    <h4>7. Outstanding issues</h4>
-    ${issues.length ? issues.map(x=>`<p>• ${esc(typeof x==='string'?x:x.title || 'Unresolved issue')}</p>`).join('') : '<p>No outstanding issues have been formally recorded yet.</p>'}
-  </div>
-
-  <h3>National reports & news archive</h3>
-  <div class="panel">
-    ${state.news.length ? state.news.slice().reverse().map(n=>`<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small class="muted">${n.date}</small></div>`).join('') : 'No reports yet. Advance to the next month to receive your first report.'}
-  </div>`;
+<h4>Analyst's outlook</h4>
+<p>${esc(assessment.outlook)}</p>
+<h4>Strongest leadership characteristics</h4>
+${traitText(strongest)}
+<h4>Weakest leadership characteristics</h4>
+${traitText(weakest)}
+<h4>Political identity</h4>
+<p>${esc(ideology())}</p>
+<h4>Current public standing</h4>
+<p>Approval: ${Math.round(state.approval)}% · Public mood: ${Math.round(state.sentiment)}% · Stability: ${Math.round(state.stability)}%</p>
+</div>
+<h3>Monthly Government Reports Archive</h3>
+${(state.monthlyReports || []).length
+? state.monthlyReports.slice().reverse().map(report => `
+`).join('')
+: '<div class="panel">No monthly reports have been generated yet. Advance the game by one month to receive your first report.</div>'}
+<h3>National Reports & News Archive</h3>
+<div class="panel">
+${state.news.length
+? state.news.slice().reverse().map(n => `
+`).join('')
+: 'No national news has been recorded yet.'}
+</div>`;
 }
 
 app.innerHTML=`<header class="top"><div><div class="brand">President: World Order</div><h2>${esc(state.flag)} ${esc(state.name)}</h2><div class="muted small">${esc(state.capital)} · ${dateText()}</div></div><div class="row" style="flex:0 0 auto"><button onclick="tick()">Next month →</button><button class="secondary" onclick="save()">Save</button></div></header><nav class="tabs">${[['overview','Overview'],['government','Government'],['world','World map'],['statistics','Statistics'],['reports','Reports']].map(([id,l])=>`<button class="${tab===id?'active':''}" onclick="tab='${id}';render()">${l}</button>`).join('')}</nav><section class="stack">${body}</section><footer class="small muted" style="padding:22px 0">President: World Order · Your decisions shape the story.</footer>`;
