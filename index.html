@@ -82,30 +82,146 @@ if(found.delay)state.pending.push({...found.delay,due:state.turn+found.delay.mon
 log(found.policy,`You chose: ${found.policy}. The immediate effects are being felt across the country.`, 'decision');
 recomputeApproval();clampStats();save();render();
 }
-function tick(){state.turn++;state.date.month++;if(state.date.month>12){state.date.month=1;state.date.year++}
-let effects=[];
-state.pending=state.pending.filter(p=>{if(p.due<=state.turn){Object.entries(p.effects||{}).forEach(([k,v])=>{if(k==='relations')state.countries.forEach(c=>state.relations[c.id]=clamp((state.relations[c.id]||0)+v,-100,100));else if(k in state)state[k]+=v});log(p.title,p.body,'consequence');effects.push(p.title);return false}return true});
-const taxBase=state.money/100;state.money+=rnd(-2,3)+taxBase;state.economy+=(state.services-55)*.025+(state.stability-55)*.02+(state.corruption-20)*-.03+rnd(-1,1)*.4;
-state.employment+= (state.economy-60)*.025+rnd(-1,1)*.25;
-state.inflation=clamp(state.inflation+(state.money>70?.12:-.05)+rnd(-2,2)*.08,0,30);
-state.stability+=(state.approval-50)*.025+(state.corruption-25)*-.025+rnd(-1,1)*.5;
-state.sentiment+=(state.services-55)*.025+(state.employment-90)*.025-(state.inflation-3)*.12+rnd(-1,1)*.6;
-Object.keys(state.groups).forEach(k=>{state.groups[k]+=(state.sentiment-state.groups[k])*.035+rnd(-1,1)*.4});
-state.countries.forEach(c=>{let rel=state.relations[c.id]??rnd(-8,8);if(state.turn%4===0){rel+=rnd(-3,3);state.relations[c.id]=clamp(rel,-100,100)}});
-if(state.turn%3===0){const c=state.countries[rnd(0,state.countries.length-1)];log('Diplomatic development',`${c.name} has announced a new regional initiative. Its leader, ${c.leader}, is seeking support from neighbouring governments.`)}
-if(state.turn%5===0&&state.economy>68){state.money-=2;log('National celebration',`A major cultural festival has drawn visitors and boosted pride in ${state.name}.`);state.sentiment+=2}
-recomputeApproval();clampStats();recordHistory();
-if(!effects.length&&Math.random()<.18)log('A quiet month',`No major crisis has emerged, but the government continues to face pressure to deliver on its promises.`);
-log('Monthly report',`Approval ${Math.round(state.approval)}%; public mood ${Math.round(state.sentiment)}%; economy ${Math.round(state.economy)}; stability ${Math.round(state.stability)}. ${effects.length?`Consequences resolved: ${effects.join(', ')}.`:'The country moves into a new month.'}`);
-save();render();
+
+function choose(id) {
+  let found = null;
+
+  for (const group of Object.values(choices)) {
+    const item = group.items.find(x => x.id === id);
+    if (item) {
+      found = item;
+      break;
+    }
+  }
+
+  if (!found) return;
+
+  const target = state.countries.find(
+    c => c.id === state.selected
+  );
+
+  Object.entries(found.effects || {}).forEach(([key, value]) => {
+    if (key in state) state[key] += value;
+  });
+
+  Object.entries(found.groups || {}).forEach(([group, value]) => {
+    opinionEffects(group, value);
+  });
+
+  // Foreign policy now targets the selected country.
+  if (found.foreign && target) {
+    state.relations[target.id] = clamp(
+      (state.relations[target.id] ?? 0) + found.foreign + rnd(-2, 2),
+      -100,
+      100
+    );
+
+    log(
+      'International reaction',
+      `${target.name} has registered your government's foreign policy decision.`
+    );
+  }
+
+  state.policies.push(found.policy);
+
+  Object.entries(found.ideology || {}).forEach(([key, value]) => {
+    state.ideology[key] += value;
+  });
+
+  if (found.delay) {
+    state.pending.push({
+      ...found.delay,
+      due: state.turn + found.delay.months,
+      targetCountryId: found.foreign && target ? target.id : null
+    });
+  }
+
+  log(
+    found.policy,
+    `Your government enacted ${found.policy}. Its consequences will continue to develop.`,
+    'decision'
+  );
+
+  recomputeApproval();
+  clampStats();
+  save();
+  render();
 }
+
 function ideology(){let i=state.ideology;return `${i.market>4?'Free-market':i.market< -4?'State-interventionist':'Mixed-economy'} · ${i.authority>4?'Authoritarian':i.authority< -4?'Civil-libertarian':'Balanced authority'} · ${i.nationalism>4?'Nationalist':i.nationalism< -4?'Internationalist':'Pragmatic internationalist'} · ${i.social>4?'Social reformist':i.social< -4?'Social traditionalist':'Socially mixed'}`}
 function stat(name,val,unit='%'){return `<div class="stat"><small>${name}</small><strong>${Math.round(val)}${unit}</strong><div class="bar"><i style="width:${clamp(val,0,100)}%"></i></div></div>`}
 function mapSVG(){let dots=state.countries.map(c=>{let r=state.relations[c.id]??0,cls=r>25?'friendly':r< -25?'hostile':'neutral';return `<g onclick="selectCountry('${c.id}')" style="cursor:pointer"><circle class="land ${cls} ${state.selected===c.id?'selected':''}" cx="${c.x}" cy="${c.y}" r="${state.selected===c.id?13:9}"/><title>${esc(c.name)}</title></g>`}).join('');
 return `<div class="map-wrap"><svg viewBox="0 0 1000 430" role="img" aria-label="Stylised interactive world map"><rect width="1000" height="430" fill="#e8e2d6"/><g opacity=".55" fill="#cbbba8" stroke="#f8f2e9" stroke-width="2"><path d="M80 65 L160 35 255 55 290 100 260 145 230 170 220 220 180 215 150 170 110 150 70 110Z"/><path d="M245 230 L300 245 335 295 315 370 285 400 260 350 250 300Z"/><path d="M430 65 L500 45 550 65 570 100 540 130 510 150 475 130 450 105Z"/><path d="M470 160 L540 150 580 200 560 290 520 350 480 285 455 220Z"/><path d="M555 55 L700 35 830 65 920 120 880 170 810 180 760 150 700 165 640 130 580 120Z"/><path d="M650 180 L720 175 755 225 720 280 675 255 640 215Z"/><path d="M790 285 L880 280 925 330 890 380 820 370 780 330Z"/></g><g>${dots}</g></svg><div class="map-legend"><span><i class="dot" style="background:#80aa87"></i>Friendly</span><span><i class="dot" style="background:#d7bd79"></i>Neutral</span><span><i class="dot" style="background:#c47c7c"></i>Hostile</span><span>Tap a marker to inspect a country</span></div></div>`}
 function selectCountry(id){state.selected=id;save();render()}
 function countryPanel(){let c=state.countries.find(c=>c.id===state.selected);if(!c)return'';let r=state.relations[c.id]??0;return `<div class="panel"><div class="top"><h3>${esc(c.name)}</h3><span class="pill">${esc(c.region)}</span></div><p class="muted">${esc(c.gov)} · ${esc(c.leader)}</p><div class="grid">${stat('Economy',c.econ)}${stat('Military',c.mil)}<div class="stat"><small>Population</small><strong>${c.pop.toLocaleString()}m</strong></div></div><p><b>National objective:</b> ${esc(c.goal)}</p><p><b>Relationship:</b> ${r>25?'Friendly':r< -25?'Hostile':'Neutral'} (${r>0?'+':''}${r})</p><div class="row"><button class="secondary" onclick="diplomacy('${c.id}','talk')">Open talks</button><button class="secondary" onclick="diplomacy('${c.id}','trade')">Propose trade</button><button class="secondary" onclick="diplomacy('${c.id}','pressure')">Apply pressure</button></div></div>`}
-function diplomacy(id,kind){let c=state.countries.find(x=>x.id===id);let r=state.relations[id]||0;if(kind==='talk'){state.relations[id]=clamp(r+5,-100,100);state.money-=1;log('Diplomatic talks',`You opened talks with ${c.name}. Relations improved slightly.`)}if(kind==='trade'){state.relations[id]=clamp(r+8,-100,100);state.economy+=2;state.money+=2;log('Trade proposal',`${c.name} has received a trade proposal. Relations and economic prospects improve.`);state.pending.push({due:state.turn+2,title:'Trade agreement response',body:`${c.name} has responded to your trade proposal. Further negotiations are possible.`,effects:{economy:3,money:2}})}if(kind==='pressure'){state.relations[id]=clamp(r-12,-100,100);state.stability+=1;log('Diplomatic pressure',`You publicly criticised ${c.name}. Relations have deteriorated.`);state.pending.push({due:state.turn+1,title:'Diplomatic retaliation',body:`${c.name} has summoned your ambassador and threatened reciprocal measures.`,effects:{economy:-2,relations:-3}})}clampStats();save();render()}
+
+function diplomacy(id, kind) {
+  let c = state.countries.find(x => x.id === id);
+  if (!c) return;
+
+  let r = state.relations[id] || 0;
+
+  if (kind === 'talk') {
+    state.relations[id] = clamp(r + 5, -100, 100);
+    state.money -= 1;
+
+    log('Diplomatic talks',
+      `You opened talks with ${c.name}. Their response will depend on your existing relationship.`);
+
+    state.pending.push({
+      due: state.turn + 1,
+      targetCountryId: id,
+      title: 'Diplomatic response',
+      body: `${c.name} has considered your request for talks.`,
+      effects: { relations: r < -30 ? -2 : 3 }
+    });
+  }
+
+  if (kind === 'trade') {
+    state.relations[id] = clamp(r + 8, -100, 100);
+    state.economy += 2;
+    state.money += 2;
+
+    log('Trade proposal',
+      `${c.name} has received your trade proposal.`);
+
+    state.pending.push({
+      due: state.turn + 2,
+      targetCountryId: id,
+      title: 'Trade agreement response',
+      body: `${c.name} has responded to your trade proposal.`,
+      effects: {
+        economy: r < -30 ? -1 : 3,
+        money: r < -30 ? -1 : 2,
+        relations: r < -30 ? -5 : 4
+      }
+    });
+  }
+
+  if (kind === 'pressure') {
+    state.relations[id] = clamp(r - 12, -100, 100);
+    state.stability += 1;
+
+    log('Diplomatic pressure',
+      `You publicly criticised ${c.name}. Its government is considering retaliation.`);
+
+    state.pending.push({
+      due: state.turn + 1,
+      targetCountryId: id,
+      title: 'Diplomatic retaliation',
+      body: `${c.name} has responded to your criticism.`,
+      effects: {
+        economy: -2,
+        relations: -3
+      }
+    });
+  }
+
+  clampStats();
+  save();
+  render();
+}
+
 function chart(key,label){let vals=state.history.slice(-18),w=600,h=180,p=24;if(!vals.length)return'<p class="muted">Your first historical data point will appear after the next monthly report.</p>';let max=100,min=0,points=vals.map((v,i)=>`${p+i*(w-2*p)/Math.max(1,vals.length-1)},${h-p-(v[key]-min)*(h-2*p)/(max-min)}`).join(' ');return `<div class="chart"><svg viewBox="0 0 ${w} ${h}"><path d="M${p} ${p}V${h-p}H${w-p}" stroke="#d8cabc" fill="none"/><polyline points="${points}" fill="none" stroke="#a52d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${p+i*(w-2*p)/Math.max(1,vals.length-1)}" cy="${h-p-(v[key]-min)*(h-2*p)/(max-min)}" r="3.5" fill="#a52d32"><title>${v.date}: ${v[key]}%</title></circle>`).join('')}</svg></div>`}
 function opinions(){return Object.entries(state.groups).map(([k,v])=>`<div class="feed"><b>${k[0].toUpperCase()+k.slice(1)}</b><div class="bar"><i style="width:${v}%"></i></div><p class="small muted">${v>70?'Generally supportive of the government.':v>48?'Mixed, with support depending on the issue.':v>30?'Growing dissatisfaction and criticism.':'Deeply unhappy with the government.'}</p></div>`).join('')}
 function render(){const app=$('#app');if(!state){app.innerHTML=`<section class="hero"><div class="brand">A political sandbox</div><h1>President:<br><span style="color:var(--red)">World Order</span></h1><p>Build a country. Shape its politics. Make choices that echo through history.</p></section><div class="panel stack"><h2>Begin your presidency</h2><label>Country name<input id="newname" placeholder="e.g. The Republic of..." maxlength="32"></label><label>Capital city<input id="capital" placeholder="Your capital" maxlength="32"></label><label>Flag emoji<input id="flag" value="🏳️" maxlength="8"></label><button onclick="newGame()">Create country</button><button class="secondary" onclick="if(load()){render()}else alert('No saved game found on this device.')">Load saved game</button><p class="small muted">Saves are stored on this device and browser.</p></div>`;return}
