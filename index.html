@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,474 +6,569 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>President: World Order</title>
 <style>
-  :root {
-    --paper: #f4efe6;
-    --card: #fffaf3;
-    --ink: #1c1916;
-    --muted: #6f645c;
-    --line: #e3d5c4;
-    --seal: #9d2b2f;
-    --good: #2f6b4f;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 16px/1.45 "Segoe UI", sans-serif;
-  }
-  button, input, select { font: inherit; }
-  button { cursor: pointer; }
-  button:disabled { opacity: 0.45; cursor: default; }
-  #app { max-width: 980px; margin: 0 auto; padding: 28px 16px 72px; }
-  h1, h2, h3 { font-family: Georgia, serif; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-  h1 { font-size: clamp(40px, 7vw, 64px); line-height: 0.95; }
-  h1 span { display: block; color: var(--seal); }
-  h2 { font-size: 28px; margin-bottom: 8px; }
-  h3 { font-size: 20px; }
-  .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--seal); }
-  .muted { color: var(--muted); }
-  .panel, .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-  }
-  .stack { display: grid; gap: 12px; }
-  label.field { display: grid; gap: 6px; font-weight: 650; }
-  input[type="text"] {
-    min-height: 44px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: white;
-  }
-  .btn {
-    min-height: 44px;
-    border: 0;
-    border-radius: 12px;
-    padding: 10px 14px;
-    background: var(--seal);
-    color: white;
-    font-weight: 700;
-  }
-  .btn.quiet { background: #efe4d4; color: var(--ink); }
-  .btn.block { width: 100%; }
-  .err { color: var(--seal); font-weight: 700; margin: 0; }
-  .mast { display: flex; justify-content: space-between; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
-  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
-  .tab {
-    min-height: 44px;
-    border: 0;
-    border-radius: 999px;
-    padding: 8px 14px;
-    background: #efe4d4;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .tab.on { background: var(--seal); color: white; }
-  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-  .stat b { display: block; font-family: Georgia, serif; font-size: 26px; }
-  .bar { height: 8px; border-radius: 99px; background: #e7dccb; overflow: hidden; margin-top: 6px; }
-  .bar i { display: block; height: 100%; background: var(--seal); }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .swatch { width: 44px; height: 44px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1px var(--line); padding: 0; }
-  .swatch.on { box-shadow: 0 0 0 2px var(--seal); }
-  .map { background: #e7dfd2; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
-  .map svg { width: 100%; height: auto; display: block; }
-  .notice { border-left: 3px solid #8a6232; background: #f3ead8; padding: 10px 12px; border-radius: 0 10px 10px 0; }
-  .feed { border-left: 3px solid var(--seal); padding-left: 12px; margin: 12px 0; }
-  .flag { width: 120px; height: auto; border-radius: 4px; border: 1px solid #b9aa99; display: block; }
-  .flag.lg { width: min(100%, 320px); }
+:root {
+  --paper:#ffffff;
+  --card:#ffffff;
+  --ink:#171717;
+  --muted:#707070;
+  --line:#e5e5e5;
+  --seal:#c82032;
+  --good:#26734d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+#app{max-width:1100px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,7vw,64px);line-height:.95}
+h1 span{display:block;color:var(--seal)}
+h2{font-size:26px;margin-bottom:8px}
+h3{font-size:19px}
+.eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
+.muted{color:var(--muted)}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stack{display:grid;gap:12px}
+label.field{display:grid;gap:6px;font-weight:650}
+input[type=text]{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.btn{min-height:44px;border:0;border-radius:8px;padding:10px 14px;background:var(--seal);color:white;font-weight:700}
+.btn.quiet{background:#f1f1f1;color:#222;border:1px solid #e4e4e4}
+.btn.block{width:100%}
+.err{color:var(--seal);font-weight:700;margin:0}
+.mast{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.tab{min-height:42px;border:1px solid #e5e5e5;border-radius:8px;padding:8px 14px;background:#f5f5f5;font-weight:700;white-space:nowrap}
+.tab.on{background:var(--seal);color:white;border-color:var(--seal)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stat b{display:block;font-family:Georgia,serif;font-size:26px}
+.bar{height:8px;border-radius:99px;background:#ededed;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--seal)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--line);padding:0}
+.swatch.on{box-shadow:0 0 0 2px var(--seal)}
+.map{background:#f5f5f5;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map svg{width:100%;height:auto;display:block}
+.notice{border-left:3px solid var(--seal);background:#fff1f2;padding:10px 12px;border-radius:0 8px 8px 0}
+.feed{border-left:3px solid var(--seal);padding-left:12px;margin:12px 0}
+.flag{width:120px;height:auto;border-radius:4px;border:1px solid #bbb;display:block}
+.flag.lg{width:min(100%,320px)}
+.graph-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;min-width:0}
+.graph-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.graph-value{font-family:Georgia,serif;font-size:27px;font-weight:700;color:var(--seal)}
+.graph{width:100%;height:auto;display:block;overflow:visible;margin-top:10px}
+.graph-label{font-size:11px;fill:#777}
+.graph-grid{stroke:#ededed;stroke-width:1}
+.graph-line{fill:none;stroke:var(--seal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.graph-area{fill:#c82032;opacity:.07}
+.graph-dot{fill:var(--seal);stroke:white;stroke-width:2}
+.graph-empty{height:130px;display:grid;place-items:center;color:#888;text-align:center}
+.statistics-intro{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:550px){
+ #app{padding:18px 12px 55px}
+ .mast{align-items:flex-start}
+ .flag{width:90px}
+ .graph-card{padding:12px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
+
 <script>
-const SAVE_KEY = "president_world_order_standalone_v1";
-const COLOURS = ["#173b70","#9d2b2f","#2f6b4f","#1c1916","#c6a15b","#fffaf3","#6b3b8f","#c46a2b","#1f7a86","#d9d0c4"];
-const PATTERNS = ["cross","stripes","tricolor","nordic","saltire","chevron","quarters","diagonal","solid"];
-const SYMBOLS = ["star","sun","diamond","crescent","none"];
-const COUNTRIES = [
-  {id:"us",name:"United States",x:190,y:115,pop:335,econ:92,mil:95,gov:"Federal republic",leader:"President Eleanor Hayes",goal:"Maintain global influence",region:"North America"},
-  {id:"ca",name:"Canada",x:205,y:65,pop:40,econ:78,mil:38,gov:"Parliamentary democracy",leader:"Prime Minister Daniel Mercer",goal:"Protect trade and sovereignty",region:"North America"},
-  {id:"mx",name:"Mexico",x:220,y:180,pop:129,econ:48,mil:28,gov:"Federal republic",leader:"President Sofia Reyes",goal:"Expand manufacturing",region:"North America"},
-  {id:"br",name:"Brazil",x:300,y:300,pop:216,econ:55,mil:42,gov:"Federal republic",leader:"President Rafael Costa",goal:"Lead South America",region:"South America"},
-  {id:"gb",name:"United Kingdom",x:470,y:94,pop:68,econ:76,mil:65,gov:"Constitutional monarchy",leader:"Prime Minister Amelia Clarke",goal:"Preserve influence abroad",region:"Europe"},
-  {id:"fr",name:"France",x:485,y:125,pop:68,econ:77,mil:68,gov:"Semi-presidential republic",leader:"President Luc Moreau",goal:"European strategic autonomy",region:"Europe"},
-  {id:"de",name:"Germany",x:515,y:105,pop:84,econ:85,mil:54,gov:"Federal parliamentary republic",leader:"Chancellor Greta Vogel",goal:"Keep markets stable",region:"Europe"},
-  {id:"ru",name:"Russia",x:620,y:85,pop:144,econ:61,mil:88,gov:"Presidential federation",leader:"President Viktor Sokolov",goal:"Expand regional leverage",region:"Europe / Asia"},
-  {id:"ng",name:"Nigeria",x:500,y:245,pop:224,econ:35,mil:31,gov:"Federal republic",leader:"President Amara Okafor",goal:"Grow regional influence",region:"Africa"},
-  {id:"za",name:"South Africa",x:540,y:350,pop:62,econ:47,mil:28,gov:"Parliamentary republic",leader:"President Lindiwe Nkosi",goal:"Attract investment",region:"Africa"},
-  {id:"in",name:"India",x:690,y:205,pop:1430,econ:69,mil:75,gov:"Federal parliamentary republic",leader:"Prime Minister Anika Sharma",goal:"Become a leading power",region:"Asia"},
-  {id:"cn",name:"China",x:770,y:135,pop:1410,econ:88,mil:93,gov:"One-party state",leader:"President Li Wei",goal:"Increase global influence",region:"Asia"},
-  {id:"jp",name:"Japan",x:865,y:150,pop:124,econ:82,mil:51,gov:"Parliamentary democracy",leader:"Prime Minister Haruto Sato",goal:"Secure regional stability",region:"Asia"},
-  {id:"au",name:"Australia",x:855,y:340,pop:27,econ:79,mil:46,gov:"Federal parliamentary democracy",leader:"Prime Minister Olivia Ward",goal:"Strengthen Pacific ties",region:"Oceania"},
-  {id:"sa",name:"Saudi Arabia",x:620,y:215,pop:37,econ:73,mil:57,gov:"Absolute monarchy",leader:"King Faisal bin Nasser",goal:"Protect energy markets",region:"Middle East"},
-  {id:"tr",name:"Türkiye",x:560,y:155,pop:85,econ:53,mil:72,gov:"Presidential republic",leader:"President Cem Yilmaz",goal:"Become a regional broker",region:"Europe / Asia"}
+const SAVE_KEY="president_world_order_standalone_v1";
+
+const COLOURS=["#173b70","#9d2b2f","#2f6b4f","#1c1916","#c6a15b","#ffffff","#6b3b8f","#c46a2b","#1f7a86","#d9d0c4"];
+const PATTERNS=["cross","stripes","tricolor","nordic","saltire","chevron","quarters","diagonal","solid"];
+const SYMBOLS=["star","sun","diamond","crescent","none"];
+
+const COUNTRIES=[
+{id:"us",name:"United States",x:190,y:115,pop:335,econ:92,mil:95,gov:"Federal republic",leader:"President Eleanor Hayes",goal:"Maintain global influence",region:"North America"},
+{id:"ca",name:"Canada",x:205,y:65,pop:40,econ:78,mil:38,gov:"Parliamentary democracy",leader:"Prime Minister Daniel Mercer",goal:"Protect trade and sovereignty",region:"North America"},
+{id:"mx",name:"Mexico",x:220,y:180,pop:129,econ:48,mil:28,gov:"Federal republic",leader:"President Sofia Reyes",goal:"Expand manufacturing",region:"North America"},
+{id:"br",name:"Brazil",x:300,y:300,pop:216,econ:55,mil:42,gov:"Federal republic",leader:"President Rafael Costa",goal:"Lead South America",region:"South America"},
+{id:"gb",name:"United Kingdom",x:470,y:94,pop:68,econ:76,mil:65,gov:"Constitutional monarchy",leader:"Prime Minister Amelia Clarke",goal:"Preserve influence abroad",region:"Europe"},
+{id:"fr",name:"France",x:485,y:125,pop:68,econ:77,mil:68,gov:"Semi-presidential republic",leader:"President Luc Moreau",goal:"European strategic autonomy",region:"Europe"},
+{id:"de",name:"Germany",x:515,y:105,pop:84,econ:85,mil:54,gov:"Federal parliamentary republic",leader:"Chancellor Greta Vogel",goal:"Keep markets stable",region:"Europe"},
+{id:"ru",name:"Russia",x:620,y:85,pop:144,econ:61,mil:88,gov:"Presidential federation",leader:"President Viktor Sokolov",goal:"Expand regional leverage",region:"Europe / Asia"},
+{id:"ng",name:"Nigeria",x:500,y:245,pop:224,econ:35,mil:31,gov:"Federal republic",leader:"President Amara Okafor",goal:"Grow regional influence",region:"Africa"},
+{id:"za",name:"South Africa",x:540,y:350,pop:62,econ:47,mil:28,gov:"Parliamentary republic",leader:"President Lindiwe Nkosi",goal:"Attract investment",region:"Africa"},
+{id:"in",name:"India",x:690,y:205,pop:1430,econ:69,mil:75,gov:"Federal parliamentary republic",leader:"Prime Minister Anika Sharma",goal:"Become a leading power",region:"Asia"},
+{id:"cn",name:"China",x:770,y:135,pop:1410,econ:88,mil:93,gov:"One-party state",leader:"President Li Wei",goal:"Increase global influence",region:"Asia"},
+{id:"jp",name:"Japan",x:865,y:150,pop:124,econ:82,mil:51,gov:"Parliamentary democracy",leader:"Prime Minister Haruto Sato",goal:"Secure regional stability",region:"Asia"},
+{id:"au",name:"Australia",x:855,y:340,pop:27,econ:79,mil:46,gov:"Federal parliamentary democracy",leader:"Prime Minister Olivia Ward",goal:"Strengthen Pacific ties",region:"Oceania"},
+{id:"sa",name:"Saudi Arabia",x:620,y:215,pop:37,econ:73,mil:57,gov:"Absolute monarchy",leader:"King Faisal bin Nasser",goal:"Protect energy markets",region:"Middle East"},
+{id:"tr",name:"Türkiye",x:560,y:155,pop:85,econ:53,mil:72,gov:"Presidential republic",leader:"President Cem Yilmaz",goal:"Become a regional broker",region:"Europe / Asia"}
 ];
-const POLICIES = [
-  {id:"wealthtax",group:"Economy",label:"Raise taxes on high earners",policy:"Progressive taxation",effects:{money:8,inequality:-5,services:2},groups:{business:-10,workers:5,youth:3},ideology:{market:-2,social:2},delay:{months:2,title:"Investor warning",body:"Some wealthy investors are moving money abroad after the tax rise.",effects:{economy:-3}}},
-  {id:"salestax",group:"Economy",label:"Increase sales tax",policy:"Higher consumption taxes",effects:{money:12,inflation:1.4},groups:{workers:-10,business:-4,elderly:-9},ideology:{market:2},delay:{months:1,title:"Household spending falls",body:"Higher prices are squeezing household budgets.",effects:{sentiment:-5,economy:-3}}},
-  {id:"corp",group:"Economy",label:"Cut corporation tax",policy:"Low corporation tax",effects:{money:-8,economy:3,employment:2},groups:{business:12,workers:2},ideology:{market:3},delay:{months:3,title:"Investment response",body:"Businesses announce new investment, although the treasury is collecting less.",effects:{economy:5,employment:3}}},
-  {id:"nationalise",group:"Economy",label:"Nationalise key industries",policy:"Public ownership of strategic industries",effects:{money:-7,services:4,inequality:-2},groups:{workers:9,business:-12,opposition:-3},ideology:{market:-4,social:2},delay:{months:3,title:"Public ownership transition",body:"The state takes control of strategic assets. It costs more than the speech suggested.",effects:{services:4,corruption:1}}},
-  {id:"healthfund",group:"Services",label:"Increase hospital funding",policy:"Expanded public healthcare",effects:{money:-9,services:10},groups:{workers:4,elderly:14,youth:4},ideology:{market:-2,social:2},delay:{months:2,title:"Waiting lists begin to fall",body:"Additional staff start reducing waiting times.",effects:{sentiment:5}}},
-  {id:"privatehealth",group:"Services",label:"Invite private providers",policy:"Private healthcare contracts",effects:{money:-2,services:3},groups:{business:7,workers:-8,elderly:-2},ideology:{market:2},delay:{months:2,title:"Private contracts questioned",body:"The opposition raises unequal access to care.",effects:{sentiment:-3,corruption:2}}},
-  {id:"education",group:"Services",label:"Launch a national education programme",policy:"Expanded education investment",effects:{money:-7,services:6,inequality:-3},groups:{workers:4,youth:12,elderly:2},ideology:{social:3},delay:{months:3,title:"Education programme delivers",body:"New training begins to reach communities.",effects:{employment:3,sentiment:4}}},
-  {id:"welfarecuts",group:"Services",label:"Reduce welfare spending",policy:"Welfare spending reductions",effects:{money:7,services:-5,inequality:5},groups:{workers:-7,elderly:-10,youth:-8,business:3},ideology:{market:2},delay:{months:2,title:"Welfare protests",body:"Campaigners organise demonstrations over the cuts.",effects:{stability:-5,sentiment:-5}}},
-  {id:"freepress",group:"Power",label:"Protect independent journalism",policy:"Independent media protections",effects:{freedom:9,stability:1,corruption:-2},groups:{youth:7,opposition:8},ideology:{authority:-3},delay:{months:2,title:"Investigative reporting expands",body:"Journalists expose waste. Scrutiny gets louder.",effects:{corruption:-4,sentiment:2}}},
-  {id:"censor",group:"Power",label:"Restrict critical broadcasters",policy:"Government pressure on media",effects:{freedom:-12,stability:-2},groups:{youth:-12,opposition:-15,military:2},ideology:{authority:5},delay:{months:1,title:"Press freedom dispute",body:"Journalists and foreign capitals criticise the pressure.",effects:{sentiment:-5,stability:-3}}},
-  {id:"communitypolice",group:"Power",label:"Invest in community policing",policy:"Community policing",effects:{money:-5,stability:5},groups:{workers:5,youth:4,elderly:5},ideology:{social:1},delay:{months:3,title:"Neighbourhood crime falls",body:"Community officers report better local intelligence.",effects:{stability:4,sentiment:3}}},
-  {id:"crackdown",group:"Power",label:"Expand police powers",policy:"Expanded police powers",effects:{stability:7,freedom:-7},groups:{workers:2,elderly:6,youth:-12,opposition:-10},ideology:{authority:4},delay:{months:2,title:"Civil liberties demonstrations",body:"Rights groups organise protests over the new powers.",effects:{stability:-5,sentiment:-4}}},
-  {id:"aid",group:"Foreign",label:"Offer development aid",policy:"International development programme",effects:{money:-5},foreign:7,groups:{youth:2,business:2},ideology:{nationalism:-2},delay:{months:2,title:"Diplomatic goodwill",body:"Partner countries propose closer cooperation.",effects:{relations:5}}},
-  {id:"sanctions",group:"Foreign",label:"Impose trade sanctions",policy:"Trade sanctions",effects:{economy:-3,stability:1},foreign:-9,groups:{business:-8},ideology:{nationalism:2},delay:{months:2,title:"Trade retaliation",body:"Targeted governments answer with restrictions on your exporters.",effects:{economy:-5,relations:-5}}},
-  {id:"tradedeal",group:"Foreign",label:"Sign a major trade agreement",policy:"Major trade agreement",effects:{money:3,economy:4},foreign:8,groups:{business:8,workers:4},ideology:{market:2},delay:{months:3,title:"Exports begin to grow",body:"New market access turns into orders.",effects:{economy:5,employment:2}}},
-  {id:"militarybuild",group:"Foreign",label:"Increase military spending",policy:"Military expansion programme",effects:{money:-8,military:10,stability:2},foreign:-2,groups:{military:12,business:3},ideology:{authority:2,nationalism:2},delay:{months:2,title:"Military expansion completed",body:"Readiness is up. Neighbouring governments are watching.",effects:{stability:2}}}
+
+const POLICIES=[
+{id:"wealthtax",group:"Economy",label:"Raise taxes on high earners",policy:"Progressive taxation",effects:{money:8,inequality:-5,services:2},groups:{business:-10,workers:5,youth:3},ideology:{market:-2,social:2},delay:{months:2,title:"Investor warning",body:"Some wealthy investors are moving money abroad after the tax rise.",effects:{economy:-3}}},
+{id:"salestax",group:"Economy",label:"Increase sales tax",policy:"Higher consumption taxes",effects:{money:12,inflation:1.4},groups:{workers:-10,business:-4,elderly:-9},ideology:{market:2},delay:{months:1,title:"Household spending falls",body:"Higher prices are squeezing household budgets.",effects:{sentiment:-5,economy:-3}}},
+{id:"corp",group:"Economy",label:"Cut corporation tax",policy:"Low corporation tax",effects:{money:-8,economy:3,employment:2},groups:{business:12,workers:2},ideology:{market:3},delay:{months:3,title:"Investment response",body:"Businesses announce new investment, although the treasury is collecting less.",effects:{economy:5,employment:3}}},
+{id:"nationalise",group:"Economy",label:"Nationalise key industries",policy:"Public ownership of strategic industries",effects:{money:-7,services:4,inequality:-2},groups:{workers:9,business:-12,opposition:-3},ideology:{market:-4,social:2},delay:{months:3,title:"Public ownership transition",body:"The state takes control of strategic assets. It costs more than the speech suggested.",effects:{services:4,corruption:1}}},
+{id:"healthfund",group:"Services",label:"Increase hospital funding",policy:"Expanded public healthcare",effects:{money:-9,services:10},groups:{workers:4,elderly:14,youth:4},ideology:{market:-2,social:2},delay:{months:2,title:"Waiting lists begin to fall",body:"Additional staff start reducing waiting times.",effects:{sentiment:5}}},
+{id:"privatehealth",group:"Services",label:"Invite private providers",policy:"Private healthcare contracts",effects:{money:-2,services:3},groups:{business:7,workers:-8,elderly:-2},ideology:{market:2},delay:{months:2,title:"Private contracts questioned",body:"The opposition raises unequal access to care.",effects:{sentiment:-3,corruption:2}}},
+{id:"education",group:"Services",label:"Launch a national education programme",policy:"Expanded education investment",effects:{money:-7,services:6,inequality:-3},groups:{workers:4,youth:12,elderly:2},ideology:{social:3},delay:{months:3,title:"Education programme delivers",body:"New training begins to reach communities.",effects:{employment:3,sentiment:4}}},
+{id:"welfarecuts",group:"Services",label:"Reduce welfare spending",policy:"Welfare spending reductions",effects:{money:7,services:-5,inequality:5},groups:{workers:-7,elderly:-10,youth:-8,business:3},ideology:{market:2},delay:{months:2,title:"Welfare protests",body:"Campaigners organise demonstrations over the cuts.",effects:{stability:-5,sentiment:-5}}},
+{id:"freepress",group:"Power",label:"Protect independent journalism",policy:"Independent media protections",effects:{freedom:9,stability:1,corruption:-2},groups:{youth:7,opposition:8},ideology:{authority:-3},delay:{months:2,title:"Investigative reporting expands",body:"Journalists expose waste. Scrutiny gets louder.",effects:{corruption:-4,sentiment:2}}},
+{id:"censor",group:"Power",label:"Restrict critical broadcasters",policy:"Government pressure on media",effects:{freedom:-12,stability:-2},groups:{youth:-12,opposition:-15,military:2},ideology:{authority:5},delay:{months:1,title:"Press freedom dispute",body:"Journalists and foreign capitals criticise the pressure.",effects:{sentiment:-5,stability:-3}}},
+{id:"communitypolice",group:"Power",label:"Invest in community policing",policy:"Community policing",effects:{money:-5,stability:5},groups:{workers:5,youth:4,elderly:5},ideology:{social:1},delay:{months:3,title:"Neighbourhood crime falls",body:"Community officers report better local intelligence.",effects:{stability:4,sentiment:3}}},
+{id:"crackdown",group:"Power",label:"Expand police powers",policy:"Expanded police powers",effects:{stability:7,freedom:-7},groups:{workers:2,elderly:6,youth:-12,opposition:-10},ideology:{authority:4},delay:{months:2,title:"Civil liberties demonstrations",body:"Rights groups organise protests over the new powers.",effects:{stability:-5,sentiment:-4}}},
+{id:"aid",group:"Foreign",label:"Offer development aid",policy:"International development programme",effects:{money:-5},foreign:7,groups:{youth:2,business:2},ideology:{nationalism:-2},delay:{months:2,title:"Diplomatic goodwill",body:"Partner countries propose closer cooperation.",effects:{relations:5}}},
+{id:"sanctions",group:"Foreign",label:"Impose trade sanctions",policy:"Trade sanctions",effects:{economy:-3,stability:1},foreign:-9,groups:{business:-8},ideology:{nationalism:2},delay:{months:2,title:"Trade retaliation",body:"Targeted governments answer with restrictions on your exporters.",effects:{economy:-5,relations:-5}}},
+{id:"tradedeal",group:"Foreign",label:"Sign a major trade agreement",policy:"Major trade agreement",effects:{money:3,economy:4},foreign:8,groups:{business:8,workers:4},ideology:{market:2},delay:{months:3,title:"Exports begin to grow",body:"New market access turns into orders.",effects:{economy:5,employment:2}}},
+{id:"militarybuild",group:"Foreign",label:"Increase military spending",policy:"Military expansion programme",effects:{money:-8,military:10,stability:2},foreign:-2,groups:{military:12,business:3},ideology:{authority:2,nationalism:2},delay:{months:2,title:"Military expansion completed",body:"Readiness is up. Neighbouring governments are watching.",effects:{stability:2}}}
 ];
-const LAND = ["M80 65L160 35 255 55 290 100 260 145 230 170 220 220 180 215 150 170 110 150 70 110Z","M245 230L300 245 335 295 315 370 285 400 260 350 250 300Z","M430 65L500 45 550 65 570 100 540 130 510 150 475 130 450 105Z","M470 160L540 150 580 200 560 290 520 350 480 285 455 220Z","M555 55L700 35 830 65 920 120 880 170 810 180 760 150 700 165 640 130 580 120Z","M650 180L720 175 755 225 720 280 675 255 640 215Z","M790 285L880 280 925 330 890 380 820 370 780 330Z"];
 
-function clamp(n, min=0, max=100) { return Math.max(min, Math.min(max, Number(n) || 0)); }
-function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-function country(id) { return COUNTRIES.find((c) => c.id === id); }
-function policyById(id) { return POLICIES.find((p) => p.id === id); }
-function monthName(s) { return new Date(s.date.year, s.date.month - 1, 1).toLocaleString("en-GB", { month: "long", year: "numeric" }); }
-function rel(s, id) { return Number(s.relations[id] || 0); }
-function relLabel(n) { if (n > 45) return "Close ally"; if (n > 20) return "Friendly"; if (n < -45) return "Hostile"; if (n < -20) return "Strained"; return "Neutral"; }
-function esc(v) {
-  return String(v).replace(/[&<>"']/g, function (ch) {
-    if (ch === "\u0026") return "\u0026amp;";
-    if (ch === "<") return "\u0026lt;";
-    if (ch === ">") return "\u0026gt;";
-    if (ch === '"') return "\u0026quot;";
-    return "\u0026#39;";
-  });
-}
+const LAND=[
+"M80 65L160 35 255 55 290 100 260 145 230 170 220 220 180 215 150 170 110 150 70 110Z",
+"M245 230L300 245 335 295 315 370 285 400 260 350 250 300Z",
+"M430 65L500 45 550 65 570 100 540 130 510 150 475 130 450 105Z",
+"M470 160L540 150 580 200 560 290 520 350 480 285 455 220Z",
+"M555 55L700 35 830 65 920 120 880 170 810 180 760 150 700 165 640 130 580 120Z",
+"M650 180L720 175 755 225 720 280 675 255 640 215Z",
+"M790 285L880 280 925 330 890 380 820 370 780 330Z"
+];
 
-function fresh(name, capital) {
-  const s = {
-    phase: "flag", tab: "overview", name, capital,
-    date: { year: 2030, month: 1 }, turn: 0,
-    money: 58, approval: 55, sentiment: 55, stability: 66, economy: 60, employment: 94,
-    inflation: 4.2, services: 58, inequality: 48, freedom: 65, corruption: 22, military: 50,
-    flag: { base: "#173b70", secondary: "#fffaf3", accent: "#9d2b2f", pattern: "cross", symbol: "star" },
-    relations: {}, reactions: {}, alliances: [], influence: [],
-    groups: { workers: 55, business: 55, youth: 55, elderly: 55, opposition: 45, military: 55 },
-    ideology: { market: 0, authority: 0, nationalism: 0, social: 0 },
-    policies: [], enacted: [], history: [], news: [], pending: [], selected: "gb", notice: "", armed: false
-  };
-  COUNTRIES.forEach((c) => { s.relations[c.id] = rand(-8, 8); });
-  return s;
+function clamp(n,min=0,max=100){return Math.max(min,Math.min(max,Number(n)||0))}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function country(id){return COUNTRIES.find(c=>c.id===id)}
+function policyById(id){return POLICIES.find(p=>p.id===id)}
+function monthName(s){return new Date(s.date.year,s.date.month-1,1).toLocaleString("en-GB",{month:"long",year:"numeric"})}
+function rel(s,id){return Number(s.relations[id]||0)}
+function relLabel(n){if(n>45)return "Close ally";if(n>20)return "Friendly";if(n<-45)return "Hostile";if(n<-20)return "Strained";return "Neutral"}
+
+function esc(v){
+ return String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 
-function log(s, title, body) { s.news.unshift({ date: monthName(s), title, body }); s.news = s.news.slice(0, 40); }
-function addStat(s, key, value) { if (s[key] === undefined) return; s[key] += value; }
-function applyEffects(s, effects) { Object.entries(effects || {}).forEach(([k, v]) => { if (k === "relations") return; addStat(s, k, v); }); }
-function applyGroups(s, groups) {
-  Object.entries(groups || {}).forEach(([k, v]) => {
-    if (s.groups[k] === undefined) return;
-    s.groups[k] = clamp(s.groups[k] + v);
-    s.sentiment = clamp(s.sentiment + v * 0.12);
-  });
+function fresh(name,capital){
+ const s={
+  phase:"flag",tab:"overview",name,capital,
+  date:{year:2030,month:1},turn:0,
+  money:58,approval:55,sentiment:55,stability:66,economy:60,employment:94,
+  inflation:4.2,services:58,inequality:48,freedom:65,corruption:22,military:50,
+  flag:{base:"#173b70",secondary:"#ffffff",accent:"#9d2b2f",pattern:"cross",symbol:"star"},
+  relations:{},reactions:{},alliances:[],influence:[],
+  groups:{workers:55,business:55,youth:55,elderly:55,opposition:45,military:55},
+  ideology:{market:0,authority:0,nationalism:0,social:0},
+  policies:[],enacted:[],history:[],news:[],pending:[],
+  selected:"gb",notice:"",armed:false
+ };
+ COUNTRIES.forEach(c=>s.relations[c.id]=rand(-8,8));
+ recordHistory(s);
+ return s;
 }
-function applyIdeology(s, ideology) { Object.entries(ideology || {}).forEach(([k, v]) => { s.ideology[k] += v; }); }
-function clampAll(s) {
-  ["money","approval","sentiment","stability","economy","employment","services","freedom","corruption","military","inequality"].forEach((k) => { s[k] = clamp(s[k]); });
-  s.inflation = clamp(s.inflation, 0, 30);
-  Object.keys(s.groups).forEach((k) => { s.groups[k] = clamp(s.groups[k]); });
-}
-function updateApproval(s) {
-  const g = s.groups;
-  const weighted = g.workers * 0.22 + g.business * 0.16 + g.youth * 0.15 + g.elderly * 0.15 + g.military * 0.12 + (100 - g.opposition) * 0.2;
-  s.approval = clamp(Math.round(weighted * 0.55 + s.sentiment * 0.25 + s.stability * 0.2));
-}
-function react(s, text, foreign) {
-  COUNTRIES.forEach((c) => {
-    let change = (foreign || 0) + rand(-2, 2);
-    const low = text.toLowerCase();
-    if (/military|police|weapon|sanction/.test(low)) change += c.mil > 70 ? 1 : -2;
-    if (/tax|trade|investment/.test(low)) change += c.econ > 70 ? 2 : -1;
-    if (/aid|development/.test(low)) change += 3;
-    if (/annex|territor/.test(low)) change -= 10;
-    s.relations[c.id] = clamp(rel(s, c.id) + change, -100, 100);
-    s.reactions[c.id] = change;
-  });
-}
-function leaderType(s) {
-  const traits = [];
-  if (s.freedom < 35) traits.push("an authoritarian ruler");
-  else if (s.freedom > 75) traits.push("a defender of open government");
-  if (s.corruption > 55) traits.push("a leader over entrenched corruption");
-  if (s.ideology.nationalism > 5) traits.push("an assertive nationalist");
-  if (s.approval > 72) traits.push("a popular president");
-  if (s.approval < 35) traits.push("a president in a legitimacy crisis");
-  return traits.length ? traits.join("; ") : "a pragmatic leader whose identity is still forming";
-}
-function ideologyLine(s) {
-  const i = s.ideology;
-  const market = i.market > 4 ? "Free-market" : i.market < -4 ? "State-interventionist" : "Mixed economy";
-  const authority = i.authority > 4 ? "Authoritarian" : i.authority < -4 ? "Civil-libertarian" : "Balanced authority";
-  const nation = i.nationalism > 4 ? "Nationalist" : i.nationalism < -4 ? "Internationalist" : "Pragmatic abroad";
-  return market + " · " + authority + " · " + nation;
-}
-function finish(s, notice) { updateApproval(s); clampAll(s); s.notice = notice; }
 
-function enact(s, id) {
-  const p = policyById(id);
-  if (!p) return;
-  if (s.enacted.includes(id)) { s.notice = p.policy + " is already law."; return; }
-  applyEffects(s, p.effects); applyGroups(s, p.groups); applyIdeology(s, p.ideology);
-  s.policies.push(p.policy); s.enacted.push(id);
-  react(s, p.policy, p.foreign || 0);
-  if (p.delay) s.pending.push({ due: s.turn + p.delay.months, title: p.delay.title, body: p.delay.body, effects: p.delay.effects });
-  log(s, "Government decision", "You made " + p.policy + " law.");
-  finish(s, p.policy + " is law.");
+function recordHistory(s){
+ s.history.push({
+  date:monthName(s),
+  approval:Math.round(s.approval),
+  economy:Math.round(s.economy),
+  stability:Math.round(s.stability),
+  freedom:Math.round(s.freedom),
+  employment:Math.round(s.employment),
+  money:Math.round(s.money)
+ });
+ if(s.history.length>120)s.history.shift();
 }
-function diplomacy(s, id, kind) {
-  const c = country(id); if (!c) return;
-  const score = rel(s, id);
-  if (kind === "talk") { s.relations[id] = clamp(score + 7, -100, 100); s.money -= 1; log(s, "Diplomatic talks", "You opened a channel with " + c.name + "."); finish(s, c.name + ": relations improved."); return; }
-  if (kind === "trade") {
-    s.relations[id] = clamp(score + 9, -100, 100); s.economy += 2; s.money += 2;
-    s.pending.push({ due: s.turn + 2, title: "Trade negotiations conclude", body: c.name + " finishes reviewing your trade proposal.", effects: { economy: 3, money: 2 } });
-    log(s, "Trade proposal", c.name + " has the papers."); finish(s, "Trade talks opened with " + c.name + "."); return;
+
+function log(s,title,body){
+ s.news.unshift({date:monthName(s),title,body});
+ s.news=s.news.slice(0,40);
+}
+function addStat(s,key,value){if(s[key]===undefined)return;s[key]+=value}
+function applyEffects(s,effects){
+ Object.entries(effects||{}).forEach(([k,v])=>{if(k!=="relations")addStat(s,k,v)});
+}
+function applyGroups(s,groups){
+ Object.entries(groups||{}).forEach(([k,v])=>{
+  if(s.groups[k]===undefined)return;
+  s.groups[k]=clamp(s.groups[k]+v);
+  s.sentiment=clamp(s.sentiment+v*.12);
+ });
+}
+function applyIdeology(s,ideology){
+ Object.entries(ideology||{}).forEach(([k,v])=>s.ideology[k]+=v);
+}
+function clampAll(s){
+ ["money","approval","sentiment","stability","economy","employment","services","freedom","corruption","military","inequality"].forEach(k=>s[k]=clamp(s[k]));
+ s.inflation=clamp(s.inflation,0,30);
+ Object.keys(s.groups).forEach(k=>s.groups[k]=clamp(s.groups[k]));
+}
+function updateApproval(s){
+ const g=s.groups;
+ const weighted=g.workers*.22+g.business*.16+g.youth*.15+g.elderly*.15+g.military*.12+(100-g.opposition)*.2;
+ s.approval=clamp(Math.round(weighted*.55+s.sentiment*.25+s.stability*.2));
+}
+function react(s,text,foreign){
+ COUNTRIES.forEach(c=>{
+  let change=(foreign||0)+rand(-2,2);
+  const low=text.toLowerCase();
+  if(/military|police|weapon|sanction/.test(low))change+=c.mil>70?1:-2;
+  if(/tax|trade|investment/.test(low))change+=c.econ>70?2:-1;
+  if(/aid|development/.test(low))change+=3;
+  if(/annex|territor/.test(low))change-=10;
+  s.relations[c.id]=clamp(rel(s,c.id)+change,-100,100);
+  s.reactions[c.id]=change;
+ });
+}
+function leaderType(s){
+ const traits=[];
+ if(s.freedom<35)traits.push("an authoritarian ruler");
+ else if(s.freedom>75)traits.push("a defender of open government");
+ if(s.corruption>55)traits.push("a leader over entrenched corruption");
+ if(s.ideology.nationalism>5)traits.push("an assertive nationalist");
+ if(s.approval>72)traits.push("a popular president");
+ if(s.approval<35)traits.push("a president in a legitimacy crisis");
+ return traits.length?traits.join("; "):"a pragmatic leader whose identity is still forming";
+}
+function ideologyLine(s){
+ const i=s.ideology;
+ const market=i.market>4?"Free-market":i.market<-4?"State-interventionist":"Mixed economy";
+ const authority=i.authority>4?"Authoritarian":i.authority<-4?"Civil-libertarian":"Balanced authority";
+ const nation=i.nationalism>4?"Nationalist":i.nationalism<-4?"Internationalist":"Pragmatic abroad";
+ return market+" · "+authority+" · "+nation;
+}
+function finish(s,notice){
+ updateApproval(s);clampAll(s);s.notice=notice;
+}
+
+function enact(s,id){
+ const p=policyById(id);if(!p)return;
+ if(s.enacted.includes(id)){s.notice=p.policy+" is already law.";return}
+ applyEffects(s,p.effects);applyGroups(s,p.groups);applyIdeology(s,p.ideology);
+ s.policies.push(p.policy);s.enacted.push(id);
+ react(s,p.policy,p.foreign||0);
+ if(p.delay)s.pending.push({due:s.turn+p.delay.months,title:p.delay.title,body:p.delay.body,effects:p.delay.effects});
+ log(s,"Government decision","You made "+p.policy+" law.");
+ finish(s,p.policy+" is law.");
+}
+
+function diplomacy(s,id,kind){
+ const c=country(id);if(!c)return;
+ const score=rel(s,id);
+ if(kind==="talk"){
+  s.relations[id]=clamp(score+7,-100,100);s.money-=1;
+  log(s,"Diplomatic talks","You opened a channel with "+c.name+".");
+  finish(s,c.name+": relations improved.");return;
+ }
+ if(kind==="trade"){
+  s.relations[id]=clamp(score+9,-100,100);s.economy+=2;s.money+=2;
+  s.pending.push({due:s.turn+2,title:"Trade negotiations conclude",body:c.name+" finishes reviewing your trade proposal.",effects:{economy:3,money:2}});
+  log(s,"Trade proposal",c.name+" has the papers.");
+  finish(s,"Trade talks opened with "+c.name+".");return;
+ }
+ if(kind==="pressure"){
+  s.relations[id]=clamp(score-12,-100,100);s.stability+=1;
+  s.pending.push({due:s.turn+1,title:"Diplomatic retaliation",body:c.name+" summons your ambassador.",effects:{economy:-2,relations:-3}});
+  log(s,"Diplomatic pressure",c.name+" reacts angrily.");
+  finish(s,c.name+" will answer next month.");return;
+ }
+ if(s.alliances.includes(id)){s.notice="You already have an alliance with "+c.name+".";return}
+ if(score<15){s.notice=c.name+" is not friendly enough for an alliance.";return}
+ s.relations[id]=clamp(score+5,-100,100);
+ s.pending.push({due:s.turn+1,title:"Alliance proposal",body:c.name+" is considering your alliance.",alliance:id});
+ log(s,"Alliance proposal","You asked "+c.name+" for an alliance.");
+ finish(s,c.name+" will answer next month.");
+}
+
+function influence(s,id,method){
+ const c=country(id);if(!c)return;
+ if(s.influence.includes(id)){s.notice="Your network in "+c.name+" is already in place.";return}
+ const score=rel(s,id);
+ if(method==="investment"){
+  if(s.money<8){s.notice="You need at least 8 treasury points to invest.";return}
+  s.money-=8;s.relations[id]=clamp(score+12,-100,100);s.influence.push(id);
+  log(s,"Economic influence","Investment buys a network in "+c.name+".");
+  finish(s,"Influence established in "+c.name+".");return;
+ }
+ if(method==="diplomatic"){
+  if(score<5){s.notice="Improve relations before building a diplomatic network.";return}
+  s.relations[id]=clamp(score+8,-100,100);s.influence.push(id);
+  log(s,"Diplomatic influence",c.name+" is more receptive.");
+  finish(s,"Diplomatic network opened in "+c.name+".");return;
+ }
+ if(s.military<65||score<35){s.notice="Annexation needs military 65+ and relations above +35.";return}
+ s.relations[id]=clamp(score-35,-100,100);s.stability-=8;s.freedom-=3;s.influence.push(id);
+ log(s,"Territorial expansion","You declared a sphere of control over "+c.name+".");
+ react(s,"Territorial annexation",-12);
+ finish(s,c.name+" is in your sphere. The world noticed.");
+}
+
+function nextMonth(s){
+ s.turn++;s.date.month++;
+ if(s.date.month>12){s.date.month=1;s.date.year++}
+ const resolved=[];
+ s.pending=s.pending.filter(item=>{
+  if(item.due>s.turn)return true;
+  applyEffects(s,item.effects);
+  if(item.effects&&typeof item.effects.relations==="number"){
+   COUNTRIES.forEach(c=>s.relations[c.id]=clamp(rel(s,c.id)+item.effects.relations,-100,100));
   }
-  if (kind === "pressure") {
-    s.relations[id] = clamp(score - 12, -100, 100); s.stability += 1;
-    s.pending.push({ due: s.turn + 1, title: "Diplomatic retaliation", body: c.name + " summons your ambassador.", effects: { economy: -2, relations: -3 } });
-    log(s, "Diplomatic pressure", c.name + " reacts angrily."); finish(s, c.name + " will answer next month."); return;
+  if(item.alliance){
+   const c=country(item.alliance);
+   if(rel(s,item.alliance)>15&&!s.alliances.includes(item.alliance)){
+    s.alliances.push(item.alliance);
+    log(s,"Alliance established",(c?c.name:"A government")+" accepted your alliance.");
+   }else log(s,"Alliance rejected","The other government was not convinced.");
   }
-  if (s.alliances.includes(id)) { s.notice = "You already have an alliance with " + c.name + "."; return; }
-  if (score < 15) { s.notice = c.name + " is not friendly enough for an alliance."; return; }
-  s.relations[id] = clamp(score + 5, -100, 100);
-  s.pending.push({ due: s.turn + 1, title: "Alliance proposal", body: c.name + " is considering your alliance.", alliance: id });
-  log(s, "Alliance proposal", "You asked " + c.name + " for an alliance."); finish(s, c.name + " will answer next month.");
+  log(s,item.title,item.body);resolved.push(item.title);return false;
+ });
+ s.money+=rand(-2,3)+s.money*.008;
+ s.economy+=(s.services-55)*.025+(s.stability-55)*.02-(s.corruption-20)*.03+rand(-4,4)*.1;
+ s.employment+=(s.economy-60)*.025+rand(-2,2)*.15;
+ s.inflation=clamp(s.inflation+(s.money>70?.12:-.05)+rand(-2,2)*.08,0,30);
+ s.stability+=(s.approval-50)*.025-(s.corruption-25)*.025+rand(-5,5)*.1;
+ s.sentiment+=(s.services-55)*.025+(s.employment-90)*.025-(s.inflation-3)*.12+rand(-5,5)*.12;
+ Object.keys(s.groups).forEach(k=>s.groups[k]+=(s.sentiment-s.groups[k])*.035+rand(-4,4)*.1);
+ finish(s,resolved.length?"Consequences: "+resolved.join(", "):monthName(s)+". The country moves.");
+ recordHistory(s);
+ log(s,"Monthly report","Approval "+Math.round(s.approval)+"%. Economy "+Math.round(s.economy)+". Stability "+Math.round(s.stability)+".");
 }
-function influence(s, id, method) {
-  const c = country(id); if (!c) return;
-  if (s.influence.includes(id)) { s.notice = "Your network in " + c.name + " is already in place."; return; }
-  const score = rel(s, id);
-  if (method === "investment") {
-    if (s.money < 8) { s.notice = "You need at least 8 treasury points to invest."; return; }
-    s.money -= 8; s.relations[id] = clamp(score + 12, -100, 100); s.influence.push(id);
-    log(s, "Economic influence", "Investment buys a network in " + c.name + "."); finish(s, "Influence established in " + c.name + "."); return;
+
+function starPoints(cx,cy,r){
+ const pts=[];
+ for(let i=0;i<10;i++){
+  const ang=-Math.PI/2+i*Math.PI/5;
+  const rad=i%2===0?r:r*.42;
+  pts.push((cx+Math.cos(ang)*rad).toFixed(1)+","+(cy+Math.sin(ang)*rad).toFixed(1));
+ }
+ return pts.join(" ");
+}
+
+function flagSvg(f,large){
+ const b=f.base,s=f.secondary,a=f.accent,p=f.pattern;
+ let body="";
+ if(p==="cross")body=`<rect y="36" width="150" height="22" fill="${s}"/><rect x="64" width="22" height="94" fill="${s}"/><rect y="42" width="150" height="10" fill="${a}"/><rect x="70" width="10" height="94" fill="${a}"/>`;
+ else if(p==="stripes")body=`<rect width="150" height="18.8" fill="${s}"/><rect y="37.6" width="150" height="18.8" fill="${s}"/><rect y="75.2" width="150" height="18.8" fill="${a}"/>`;
+ else if(p==="tricolor")body=`<rect width="50" height="94" fill="${s}"/><rect x="100" width="50" height="94" fill="${a}"/>`;
+ else if(p==="nordic")body=`<rect y="34" width="150" height="26" fill="${s}"/><rect x="46" width="28" height="94" fill="${s}"/><rect y="42" width="150" height="10" fill="${a}"/><rect x="54" width="12" height="94" fill="${a}"/>`;
+ else if(p==="saltire")body=`<path d="M0 0L150 94M150 0L0 94" stroke="${s}" stroke-width="22"/><path d="M0 0L150 94M150 0L0 94" stroke="${a}" stroke-width="8"/>`;
+ else if(p==="chevron")body=`<path d="M0 0H60L112 47 60 94H0L50 47Z" fill="${s}"/><path d="M0 0H30L82 47 30 94H0L50 47Z" fill="${a}"/>`;
+ else if(p==="quarters")body=`<path d="M0 0H75V47H0Z" fill="${s}"/><path d="M75 47H150V94H75Z" fill="${a}"/>`;
+ else if(p==="diagonal")body=`<path d="M0 0H150L0 94Z" fill="${s}"/><path d="M150 0V94H0Z" fill="${a}"/>`;
+ let mark="";
+ if(f.symbol==="star")mark=`<polygon points="${starPoints(75,47,16)}" fill="${a}" stroke="${s}" stroke-width="1"/>`;
+ else if(f.symbol==="sun")mark=`<circle cx="75" cy="47" r="8" fill="${a}"/><circle cx="75" cy="47" r="16" fill="none" stroke="${a}" stroke-width="3"/>`;
+ else if(f.symbol==="diamond")mark=`<polygon points="75,28 92,47 75,66 58,47" fill="${a}"/>`;
+ else if(f.symbol==="crescent")mark=`<circle cx="78" cy="47" r="14" fill="${a}"/><circle cx="84" cy="44" r="11" fill="${b}"/>`;
+ return `<svg class="flag${large?" lg":""}" viewBox="0 0 150 94" aria-hidden="true"><rect width="150" height="94" fill="${b}"/>${body}${mark}</svg>`;
+}
+
+let S=null;
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function load(){
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  if(!parsed||!parsed.name||!parsed.flag)return null;
+  // Upgrade older saved games with the six-stat history structure.
+  if(!Array.isArray(parsed.history))parsed.history=[];
+  if(parsed.history.length&&!Object.prototype.hasOwnProperty.call(parsed.history[0],"freedom")){
+   parsed.history=parsed.history.map(h=>({...h,freedom:parsed.freedom||65,employment:parsed.employment||94,money:parsed.money||58}));
   }
-  if (method === "diplomatic") {
-    if (score < 5) { s.notice = "Improve relations before building a diplomatic network."; return; }
-    s.relations[id] = clamp(score + 8, -100, 100); s.influence.push(id);
-    log(s, "Diplomatic influence", c.name + " is more receptive."); finish(s, "Diplomatic network opened in " + c.name + "."); return;
-  }
-  if (s.military < 65 || score < 35) { s.notice = "Annexation needs military 65+ and relations above +35."; return; }
-  s.relations[id] = clamp(score - 35, -100, 100); s.stability -= 8; s.freedom -= 3; s.influence.push(id);
-  log(s, "Territorial expansion", "You declared a sphere of control over " + c.name + ".");
-  react(s, "Territorial annexation", -12);
-  finish(s, c.name + " is in your sphere. The world noticed.");
-}
-function nextMonth(s) {
-  s.turn += 1; s.date.month += 1;
-  if (s.date.month > 12) { s.date.month = 1; s.date.year += 1; }
-  const resolved = [];
-  s.pending = s.pending.filter((item) => {
-    if (item.due > s.turn) return true;
-    applyEffects(s, item.effects);
-    if (item.effects && typeof item.effects.relations === "number") {
-      COUNTRIES.forEach((c) => { s.relations[c.id] = clamp(rel(s, c.id) + item.effects.relations, -100, 100); });
-    }
-    if (item.alliance) {
-      const c = country(item.alliance);
-      if (rel(s, item.alliance) > 15 && !s.alliances.includes(item.alliance)) {
-        s.alliances.push(item.alliance);
-        log(s, "Alliance established", (c ? c.name : "A government") + " accepted your alliance.");
-      } else log(s, "Alliance rejected", "The other government was not convinced.");
-    }
-    log(s, item.title, item.body); resolved.push(item.title); return false;
-  });
-  s.money += rand(-2, 3) + s.money * 0.008;
-  s.economy += (s.services - 55) * 0.025 + (s.stability - 55) * 0.02 - (s.corruption - 20) * 0.03 + rand(-4, 4) * 0.1;
-  s.employment += (s.economy - 60) * 0.025 + rand(-2, 2) * 0.15;
-  s.inflation = clamp(s.inflation + (s.money > 70 ? 0.12 : -0.05) + rand(-2, 2) * 0.08, 0, 30);
-  s.stability += (s.approval - 50) * 0.025 - (s.corruption - 25) * 0.025 + rand(-5, 5) * 0.1;
-  s.sentiment += (s.services - 55) * 0.025 + (s.employment - 90) * 0.025 - (s.inflation - 3) * 0.12 + rand(-5, 5) * 0.12;
-  Object.keys(s.groups).forEach((k) => { s.groups[k] += (s.sentiment - s.groups[k]) * 0.035 + rand(-4, 4) * 0.1; });
-  s.history.push({ date: monthName(s), approval: Math.round(s.approval), economy: Math.round(s.economy), stability: Math.round(s.stability) });
-  if (s.history.length > 48) s.history.shift();
-  log(s, "Monthly report", "Approval " + Math.round(s.approval) + "%. Economy " + Math.round(s.economy) + ". Stability " + Math.round(s.stability) + ".");
-  finish(s, resolved.length ? "Consequences: " + resolved.join(", ") : monthName(s) + ". The country moves.");
+  if(!parsed.history.length)recordHistory(parsed);
+  return parsed;
+ }catch(e){return null}
 }
 
-function starPoints(cx, cy, r) {
-  const pts = [];
-  for (let i = 0; i < 10; i++) {
-    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
-    const rad = i % 2 === 0 ? r : r * 0.42;
-    pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
-  }
-  return pts.join(" ");
-}
-function flagSvg(f, large) {
-  const b = f.base, s = f.secondary, a = f.accent, p = f.pattern;
-  let body = "";
-  if (p === "cross") body = `<rect y="36" width="150" height="22" fill="${s}"/><rect x="64" width="22" height="94" fill="${s}"/><rect y="42" width="150" height="10" fill="${a}"/><rect x="70" width="10" height="94" fill="${a}"/>`;
-  else if (p === "stripes") body = `<rect width="150" height="18.8" fill="${s}"/><rect y="37.6" width="150" height="18.8" fill="${s}"/><rect y="75.2" width="150" height="18.8" fill="${a}"/>`;
-  else if (p === "tricolor") body = `<rect width="50" height="94" fill="${s}"/><rect x="100" width="50" height="94" fill="${a}"/>`;
-  else if (p === "nordic") body = `<rect y="34" width="150" height="26" fill="${s}"/><rect x="46" width="28" height="94" fill="${s}"/><rect y="42" width="150" height="10" fill="${a}"/><rect x="54" width="12" height="94" fill="${a}"/>`;
-  else if (p === "saltire") body = `<path d="M0 0L150 94M150 0L0 94" stroke="${s}" stroke-width="22"/><path d="M0 0L150 94M150 0L0 94" stroke="${a}" stroke-width="8"/>`;
-  else if (p === "chevron") body = `<path d="M0 0H60L112 47 60 94H0L50 47Z" fill="${s}"/><path d="M0 0H30L82 47 30 94H0L50 47Z" fill="${a}"/>`;
-  else if (p === "quarters") body = `<path d="M0 0H75V47H0Z" fill="${s}"/><path d="M75 47H150V94H75Z" fill="${a}"/>`;
-  else if (p === "diagonal") body = `<path d="M0 0H150L0 94Z" fill="${s}"/><path d="M150 0V94H0Z" fill="${a}"/>`;
-  let mark = "";
-  if (f.symbol === "star") mark = `<polygon points="${starPoints(75, 47, 16)}" fill="${a}" stroke="${s}" stroke-width="1"/>`;
-  else if (f.symbol === "sun") mark = `<circle cx="75" cy="47" r="8" fill="${a}"/><circle cx="75" cy="47" r="16" fill="none" stroke="${a}" stroke-width="3"/>`;
-  else if (f.symbol === "diamond") mark = `<polygon points="75,28 92,47 75,66 58,47" fill="${a}"/>`;
-  else if (f.symbol === "crescent") mark = `<circle cx="78" cy="47" r="14" fill="${a}"/><circle cx="84" cy="44" r="11" fill="${b}"/>`;
-  return `<svg class="flag${large ? " lg" : ""}" viewBox="0 0 150 94" aria-hidden="true"><rect width="150" height="94" fill="${b}"/>${body}${mark}</svg>`;
+function stat(label,value,suffix){
+ const shown=suffix==="%"?Math.round(value):Math.round(value*10)/10;
+ const width=Math.max(0,Math.min(100,value));
+ return `<div class="card stat"><small class="muted">${esc(label)}</small><b>${shown}${suffix||""}</b><div class="bar"><i style="width:${width}%"></i></div></div>`;
 }
 
-let S = null;
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
-function load() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || !parsed.name || !parsed.flag) return null;
-    return parsed;
-  } catch (e) { return null; }
+function renderStart(){
+ return `<p class="eyebrow">A political sandbox</p>
+ <h1>President<span>World Order</span></h1>
+ <p class="muted">Name the country and its capital. Then design the flag. One file, no install — save this page and open it in any browser.</p>
+ <form id="start" class="panel stack" style="margin-top:16px;max-width:520px">
+ <h2>Begin your presidency</h2>
+ <label class="field">Country name<input id="country" name="country" type="text" maxlength="36" placeholder="The Republic of Albion" required></label>
+ <label class="field">Capital<input id="capital" name="capital" type="text" maxlength="36" placeholder="Highgate" required></label>
+ <button class="btn" type="submit">Continue to the flag</button>
+ <p id="form-error" class="err" hidden></p>
+ </form>`;
 }
 
-function stat(label, value, suffix) {
-  const shown = suffix === "%" ? Math.round(value) : Math.round(value * 10) / 10;
-  const width = suffix === "%" ? Math.max(0, Math.min(100, value)) : Math.max(0, Math.min(100, value));
-  return `<div class="card stat"><small class="muted">${esc(label)}</small><b>${shown}${suffix || ""}</b><div class="bar"><i style="width:${width}%"></i></div></div>`;
+function renderFlag(){
+ return `<p class="eyebrow">National standard</p>
+ <h1>Design the flag of<span>${esc(S.name)}</span></h1>
+ <p class="muted">${esc(S.capital)} will fly it from the first day in office.</p>
+ <div class="panel" style="margin-top:16px">${flagSvg(S.flag,true)}</div>
+ ${["base","secondary","accent"].map(key=>`<p style="margin:14px 0 6px;font-weight:700">${key==="base"?"Field":key==="secondary"?"Band":"Charge"}</p><div class="row">${COLOURS.map(c=>`<button type="button" class="swatch${S.flag[key]===c?" on":""}" style="background:${c}" data-act="colour" data-key="${key}" data-value="${c}" aria-label="${c}"></button>`).join("")}</div>`).join("")}
+ <p style="margin:14px 0 6px;font-weight:700">Style</p>
+ <div class="row">${PATTERNS.map(p=>`<button class="btn ${S.flag.pattern===p?"":"quiet"}" data-act="pattern" data-value="${p}">${p}</button>`).join("")}</div>
+ <p style="margin:14px 0 6px;font-weight:700">Charge</p>
+ <div class="row">${SYMBOLS.map(p=>`<button class="btn ${S.flag.symbol===p?"":"quiet"}" data-act="symbol" data-value="${p}">${p}</button>`).join("")}</div>
+ <div class="row" style="margin-top:16px"><button class="btn" type="button" data-act="raise">Raise this flag</button><button class="btn quiet" type="button" data-act="rename">Edit name</button></div>`;
 }
 
-function renderStart() {
-  return `<p class="eyebrow">A political sandbox</p>
-    <h1>President<span>World Order</span></h1>
-    <p class="muted">Name the country and its capital. Then design the flag. One file, no install — save this page and open it in any browser.</p>
-    <form id="start" class="panel stack" style="margin-top:16px;max-width:520px">
-      <h2>Begin your presidency</h2>
-      <label class="field">Country name<input id="country" name="country" type="text" maxlength="36" placeholder="The Republic of Albion" required></label>
-      <label class="field">Capital<input id="capital" name="capital" type="text" maxlength="36" placeholder="Highgate" required></label>
-      <button class="btn" type="submit">Continue to the flag</button>
-      <p id="form-error" class="err" hidden></p>
-    </form>`;
+// Builds a real SVG graph from the monthly history.
+function renderGraph(label,key,unit){
+ const history=S.history||[];
+ const values=history.map(h=>Number(h[key])).filter(v=>Number.isFinite(v));
+ const latest=values.length?values[values.length-1]:0;
+ const format=v=>unit==="%"?Math.round(v)+"%":Math.round(v*10)/10;
+ if(!values.length)return `<article class="graph-card"><h3>${label}</h3><div class="graph-empty">Your statistics will appear here.</div></article>`;
+ const W=640,H=205,L=42,R=14,T=18,B=32;
+ const min=0,max=100;
+ const x=i=>L+(values.length===1?(W-L-R)/2:i*(W-L-R)/(values.length-1));
+ const y=v=>T+(max-v)/(max-min)*(H-T-B);
+ const pts=values.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+ const area=`${x(0)},${H-B} ${pts} ${x(values.length-1)},${H-B}`;
+ const grid=[0,25,50,75,100].map(v=>`<g><line class="graph-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="graph-label" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text></g>`).join("");
+ const dots=values.map((v,i)=>`<circle class="graph-dot" cx="${x(i)}" cy="${y(v)}" r="${i===values.length-1?5:2.5}"><title>${esc(history[i].date)}: ${format(v)}</title></circle>`).join("");
+ return `<article class="graph-card">
+ <div class="graph-heading"><h3>${label}</h3><span class="graph-value">${format(latest)}</span></div>
+ <svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} history graph">
+ ${grid}
+ <polygon class="graph-area" points="${area}"/>
+ <polyline class="graph-line" points="${pts}"/>
+ ${dots}
+ <text class="graph-label" x="${L}" y="${H-7}">${esc(history[0].date)}</text>
+ <text class="graph-label" x="${W-R}" y="${H-7}" text-anchor="end">${esc(history[history.length-1].date)}</text>
+ </svg>
+ <p class="muted" style="margin:0;font-size:12px">${values.length} monthly data point${values.length===1?"":"s"} recorded</p>
+ </article>`;
 }
 
-function renderFlag() {
-  return `<p class="eyebrow">National standard</p>
-    <h1>Design the flag of<span>${esc(S.name)}</span></h1>
-    <p class="muted">${esc(S.capital)} will fly it from the first day in office.</p>
-    <div class="panel" style="margin-top:16px">${flagSvg(S.flag, true)}</div>
-    ${["base","secondary","accent"].map((key) => `<p style="margin:14px 0 6px;font-weight:700">${key === "base" ? "Field" : key === "secondary" ? "Band" : "Charge"}</p><div class="row">${COLOURS.map((c) => `<button type="button" class="swatch${S.flag[key] === c ? " on" : ""}" style="background:${c}" data-act="colour" data-key="${key}" data-value="${c}" aria-label="${c}"></button>`).join("")}</div>`).join("")}
-    <p style="margin:14px 0 6px;font-weight:700">Style</p>
-    <div class="row">${PATTERNS.map((p) => `<button type="button" class="btn ${S.flag.pattern === p ? "" : "quiet"}" data-act="pattern" data-value="${p}">${p}</button>`).join("")}</div>
-    <p style="margin:14px 0 6px;font-weight:700">Charge</p>
-    <div class="row">${SYMBOLS.map((p) => `<button type="button" class="btn ${S.flag.symbol === p ? "" : "quiet"}" data-act="symbol" data-value="${p}">${p}</button>`).join("")}</div>
-    <div class="row" style="margin-top:16px"><button class="btn" type="button" data-act="raise">Raise this flag</button><button class="btn quiet" type="button" data-act="rename">Edit name</button></div>`;
+function renderStatistics(){
+ return `<div class="stack">
+ <div class="statistics-intro">
+ <p class="eyebrow">National performance</p>
+ <h2>Statistics</h2>
+ <p class="muted">Track how your country changes over time. Each graph updates when you advance to the next month.</p>
+ <p><b>${S.turn}</b> months in office · <b>${S.history.length}</b> recorded data points</p>
+ </div>
+ <div class="grid">
+ ${stat("Current approval",S.approval,"%")}
+ ${stat("Economic performance",S.economy,"%")}
+ ${stat("Political stability",S.stability,"%")}
+ ${stat("Civil liberties",S.freedom,"%")}
+ ${stat("Employment",S.employment,"%")}
+ ${stat("Treasury",S.money,"")}
+ </div>
+ <div class="stack">
+ ${renderGraph("Public approval","approval","%")}
+ ${renderGraph("Economic performance","economy","%")}
+ ${renderGraph("Political stability","stability","%")}
+ ${renderGraph("Civil liberties","freedom","%")}
+ ${renderGraph("Employment","employment","%")}
+ ${renderGraph("Treasury","money","")}
+ </div>
+ </div>`;
 }
 
-function renderOffice() {
-  const c = country(S.selected) || COUNTRIES[4];
-  const score = rel(S, c.id);
-  const tabs = [["overview","Overview"],["government","Government"],["world","World"],["record","Record"],["flag","Flag"]];
-  let body = "";
-  if (S.tab === "overview") {
-    body = `<div class="grid">
-      ${stat("Approval", S.approval, "%")}${stat("Mood", S.sentiment, "%")}${stat("Stability", S.stability, "%")}
-      ${stat("Economy", S.economy, "%")}${stat("Jobs", S.employment, "%")}${stat("Services", S.services, "%")}
-      ${stat("Freedom", S.freedom, "%")}${stat("Corruption", S.corruption, "%")}${stat("Military", S.military, "%")}
-      ${stat("Inequality", S.inequality, "%")}${stat("Inflation", S.inflation, "")}${stat("Treasury", S.money, "")}
-    </div>
-    <article class="panel"><p class="eyebrow">The leader you are becoming</p><h2>${esc(leaderType(S))}</h2><p class="muted">${esc(ideologyLine(S))}</p>
-    ${Object.keys(S.groups).map((k) => `<div class="feed"><b>${esc(k)}</b><div class="bar"><i style="width:${S.groups[k]}%"></i></div></div>`).join("")}
-    </article>
-    <article class="panel"><h2>Latest</h2>${S.news.slice(0, 5).map((n) => `<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("") || "<p class='muted'>Nothing filed yet.</p>"}</article>`;
-  } else if (S.tab === "government") {
-    const groups = ["Economy","Services","Power","Foreign"];
-    body = groups.map((g) => `<h2>${g}</h2><div class="stack">${POLICIES.filter((p) => p.group === g).map((p) => {
-      const passed = S.enacted.includes(p.id);
-      return `<article class="card stack"><h3>${esc(p.label)}</h3><p>${esc(p.policy)}</p><button class="btn quiet" type="button" data-act="law" data-id="${p.id}" ${passed ? "disabled" : ""}>${passed ? "Already law" : "Make this law"}</button></article>`;
-    }).join("")}</div>`).join("");
-  } else if (S.tab === "world") {
-    const dots = COUNTRIES.map((item) => {
-      const r = rel(S, item.id);
-      const fill = r > 25 ? "#6e9a78" : r < -25 ? "#c47c7c" : "#d7bd79";
-      const on = item.id === c.id;
-      return `<g data-act="select" data-id="${item.id}" style="cursor:pointer"><circle cx="${item.x}" cy="${item.y}" r="${on ? 13 : 9}" fill="${fill}" stroke="${on ? "#9d2b2f" : "#fffaf3"}" stroke-width="${on ? 4 : 2}"></circle><text x="${item.x}" y="${item.y + 22}" text-anchor="middle" font-size="11" fill="#1c1916">${esc(item.id.toUpperCase())}</text></g>`;
-    }).join("");
-    body = `<div class="map"><svg viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#e7dfd2"></rect><g fill="#cbbba8" stroke="#f8f2e9" stroke-width="2">${LAND.map((d) => `<path d="${d}"></path>`).join("")}</g>${dots}</svg></div>
-      <article class="panel stack"><div class="mast"><h2>${esc(c.name)}</h2><b>${relLabel(score)} ${score > 0 ? "+" : ""}${score}</b></div>
-      <p class="muted">${esc(c.gov)} · ${esc(c.leader)} · ${esc(c.region)}</p>
-      <p><b>They want: </b>${esc(c.goal)}</p>
-      <p>Economy ${c.econ} · Military ${c.mil} · People ${c.pop}m</p>
-      <p>Influence: ${S.influence.includes(c.id) ? "Established" : "Limited"} · Alliance: ${S.alliances.includes(c.id) ? "Member" : "None"}</p>
-      <div class="row">
-        <button class="btn quiet" type="button" data-act="dip" data-kind="talk">Open talks</button>
-        <button class="btn quiet" type="button" data-act="dip" data-kind="trade">Propose trade</button>
-        <button class="btn quiet" type="button" data-act="dip" data-kind="alliance">Propose alliance</button>
-        <button class="btn quiet" type="button" data-act="dip" data-kind="pressure">Apply pressure</button>
-        <button class="btn quiet" type="button" data-act="inf" data-method="investment">Invest · treasury 8</button>
-        <button class="btn quiet" type="button" data-act="inf" data-method="diplomatic">Diplomatic network</button>
-      </div>
-      ${S.armed ? `<button class="btn" type="button" data-act="inf" data-method="annex">Confirm: absorb ${esc(c.name)}</button>` : `<button class="btn" type="button" data-act="arm">Attempt territorial expansion</button>`}
-      <p class="muted">Expansion needs military 65 and relations above +35.</p></article>`;
-  } else if (S.tab === "record") {
-    body = `<article class="panel"><h2>The record</h2><p>${esc(ideologyLine(S))}</p><p>${S.policies.length ? esc(S.policies.join(" · ")) : "No laws yet."}</p><p class="muted">${S.turn} months in office.</p>
-      ${S.history.slice(-8).map((h) => `<div class="feed"><b>${esc(h.date)}</b><p>Approval ${h.approval}% · Economy ${h.economy} · Stability ${h.stability}</p></div>`).join("")}
-      </article><article class="panel">${S.news.map((n) => `<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("")}</article>`;
-  } else body = renderFlag().replace("Raise this flag", "").replace("Edit name", "");
+function renderOffice(){
+ const c=country(S.selected)||COUNTRIES[4];
+ const score=rel(S,c.id);
+ const tabs=[["overview","Overview"],["government","Government"],["world","World"],["statistics","Statistics"],["record","Record"],["flag","Flag"]];
+ let body="";
 
-  return `<header class="mast"><div style="display:flex;gap:12px;align-items:center">${flagSvg(S.flag, false)}<div><p class="eyebrow">President: World Order</p><h2>${esc(S.name)}</h2><p class="muted">${esc(S.capital)} · ${esc(monthName(S))}</p></div></div>
-    <div class="row"><div class="card stat"><small class="muted">Treasury</small><b>${Math.round(S.money)}</b></div><div class="card stat"><small class="muted">Approval</small><b>${Math.round(S.approval)}%</b></div><button class="btn" type="button" data-act="month">Next month</button></div></header>
-    ${S.notice ? `<p class="notice">${esc(S.notice)}</p>` : ""}
-    <nav class="tabs">${tabs.map(([id, label]) => `<button type="button" class="tab${S.tab === id ? " on" : ""}" data-act="tab" data-tab="${id}">${label}</button>`).join("")}</nav>
-    <div class="stack">${body}</div>
-    <p><button class="btn quiet" type="button" data-act="abandon">Abandon this presidency</button></p>`;
+ if(S.tab==="overview"){
+  body=`<div class="grid">
+  ${stat("Approval",S.approval,"%")}${stat("Mood",S.sentiment,"%")}${stat("Stability",S.stability,"%")}
+  ${stat("Economy",S.economy,"%")}${stat("Jobs",S.employment,"%")}${stat("Services",S.services,"%")}
+  ${stat("Freedom",S.freedom,"%")}${stat("Corruption",S.corruption,"%")}${stat("Military",S.military,"%")}
+  ${stat("Inequality",S.inequality,"%")}${stat("Inflation",S.inflation,"")}${stat("Treasury",S.money,"")}
+  </div>
+  <article class="panel"><p class="eyebrow">The leader you are becoming</p><h2>${esc(leaderType(S))}</h2><p class="muted">${esc(ideologyLine(S))}</p>
+  ${Object.keys(S.groups).map(k=>`<div class="feed"><b>${esc(k)}</b><div class="bar"><i style="width:${S.groups[k]}%"></i></div></div>`).join("")}
+  </article>
+  <article class="panel"><h2>Latest</h2>${S.news.slice(0,5).map(n=>`<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("")||"<p class='muted'>Nothing filed yet.</p>"}</article>`;
+ }
+ else if(S.tab==="government"){
+  body=["Economy","Services","Power","Foreign"].map(g=>`<h2>${g}</h2><div class="stack">${POLICIES.filter(p=>p.group===g).map(p=>{
+   const passed=S.enacted.includes(p.id);
+   return `<article class="card stack"><h3>${esc(p.label)}</h3><p>${esc(p.policy)}</p><button class="btn quiet" type="button" data-act="law" data-id="${p.id}" ${passed?"disabled":""}>${passed?"Already law":"Make this law"}</button></article>`;
+  }).join("")}</div>`).join("");
+ }
+ else if(S.tab==="world"){
+  const dots=COUNTRIES.map(item=>{
+   const r=rel(S,item.id);
+   const fill=r>25?"#6e9a78":r<-25?"#c47c7c":"#d7bd79";
+   const on=item.id===c.id;
+   return `<g data-act="select" data-id="${item.id}" style="cursor:pointer"><circle cx="${item.x}" cy="${item.y}" r="${on?13:9}" fill="${fill}" stroke="${on?"#c82032":"#fff"}" stroke-width="${on?4:2}"></circle><text x="${item.x}" y="${item.y+22}" text-anchor="middle" font-size="11" fill="#222">${esc(item.id.toUpperCase())}</text></g>`;
+  }).join("");
+  body=`<div class="map"><svg viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#f5f5f5"></rect><g fill="#dedede" stroke="#fff" stroke-width="2">${LAND.map(d=>`<path d="${d}"></path>`).join("")}</g>${dots}</svg></div>
+  <article class="panel stack"><div class="mast"><h2>${esc(c.name)}</h2><b>${relLabel(score)} ${score>0?"+":""}${score}</b></div>
+  <p class="muted">${esc(c.gov)} · ${esc(c.leader)} · ${esc(c.region)}</p>
+  <p><b>They want: </b>${esc(c.goal)}</p>
+  <p>Economy ${c.econ} · Military ${c.mil} · People ${c.pop}m</p>
+  <p>Influence: ${S.influence.includes(c.id)?"Established":"Limited"} · Alliance: ${S.alliances.includes(c.id)?"Member":"None"}</p>
+  <div class="row">
+  <button class="btn quiet" type="button" data-act="dip" data-kind="talk">Open talks</button>
+  <button class="btn quiet" type="button" data-act="dip" data-kind="trade">Propose trade</button>
+  <button class="btn quiet" type="button" data-act="dip" data-kind="alliance">Propose alliance</button>
+  <button class="btn quiet" type="button" data-act="dip" data-kind="pressure">Apply pressure</button>
+  <button class="btn quiet" type="button" data-act="inf" data-method="investment">Invest · treasury 8</button>
+  <button class="btn quiet" type="button" data-act="inf" data-method="diplomatic">Diplomatic network</button>
+  </div>
+  ${S.armed?`<button class="btn" type="button" data-act="inf" data-method="annex">Confirm: absorb ${esc(c.name)}</button>`:`<button class="btn" type="button" data-act="arm">Attempt territorial expansion</button>`}
+  <p class="muted">Expansion needs military 65 and relations above +35.</p></article>`;
+ }
+ else if(S.tab==="statistics")body=renderStatistics();
+ else if(S.tab==="record"){
+  body=`<article class="panel"><h2>The record</h2><p>${esc(ideologyLine(S))}</p><p>${S.policies.length?esc(S.policies.join(" · ")):"No laws yet."}</p><p class="muted">${S.turn} months in office.</p>
+  ${S.history.slice(-8).map(h=>`<div class="feed"><b>${esc(h.date)}</b><p>Approval ${h.approval}% · Economy ${h.economy} · Stability ${h.stability}%</p></div>`).join("")}
+  </article><article class="panel">${S.news.map(n=>`<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("")}</article>`;
+ }
+ else body=renderFlag().replace("Raise this flag","").replace("Edit name","");
+
+ return `<header class="mast"><div style="display:flex;gap:12px;align-items:center">${flagSvg(S.flag,false)}<div><p class="eyebrow">President: World Order</p><h2>${esc(S.name)}</h2><p class="muted">${esc(S.capital)} · ${esc(monthName(S))}</p></div></div>
+ <div class="row"><div class="card stat"><small class="muted">Treasury</small><b>${Math.round(S.money)}</b></div><div class="card stat"><small class="muted">Approval</small><b>${Math.round(S.approval)}%</b></div><button class="btn" type="button" data-act="month">Next month</button></div></header>
+ ${S.notice?`<p class="notice">${esc(S.notice)}</p>`:""}
+ <nav class="tabs">${tabs.map(([id,label])=>`<button type="button" class="tab${S.tab===id?" on":""}" data-act="tab" data-tab="${id}">${label}</button>`).join("")}</nav>
+ <div class="stack">${body}</div>
+ <p><button class="btn quiet" type="button" data-act="abandon">Abandon this presidency</button></p>`;
 }
 
-function draw() {
-  const root = document.getElementById("app");
-  if (!S) root.innerHTML = renderStart();
-  else if (S.phase === "flag" && S.tab !== "flag") root.innerHTML = renderFlag();
-  else root.innerHTML = renderOffice();
+function draw(){
+ const root=document.getElementById("app");
+ if(!S)root.innerHTML=renderStart();
+ else if(S.phase==="flag"&&S.tab!=="flag")root.innerHTML=renderFlag();
+ else root.innerHTML=renderOffice();
 }
-function commit() { save(); draw(); }
+function commit(){save();draw()}
 
-document.getElementById("app").addEventListener("submit", (event) => {
-  if (event.target.id !== "start") return;
-  event.preventDefault();
-  const data = new FormData(event.target);
-  const name = String(data.get("country") || "").trim();
-  const capital = String(data.get("capital") || "").trim();
-  const err = document.getElementById("form-error");
-  if (!name || !capital) { err.hidden = false; err.textContent = "Name the country and its capital."; return; }
-  S = fresh(name, capital);
-  log(S, "A new government takes office", name + " begins in " + capital + ".");
-  commit();
+document.getElementById("app").addEventListener("submit",event=>{
+ if(event.target.id!=="start")return;
+ event.preventDefault();
+ const data=new FormData(event.target);
+ const name=String(data.get("country")||"").trim();
+ const capital=String(data.get("capital")||"").trim();
+ const err=document.getElementById("form-error");
+ if(!name||!capital){err.hidden=false;err.textContent="Name the country and its capital.";return}
+ S=fresh(name,capital);
+ log(S,"A new government takes office",name+" begins in "+capital+".");
+ commit();
 });
 
-document.getElementById("app").addEventListener("click", (event) => {
-  const node = event.target.closest("[data-act]");
-  if (!node) return;
-  const act = node.dataset.act;
-  if (act === "rename") { S = null; localStorage.removeItem(SAVE_KEY); draw(); return; }
-  if (!S && act !== "rename") return;
-  if (act === "colour") S.flag[node.dataset.key] = node.dataset.value;
-  else if (act === "pattern") S.flag.pattern = node.dataset.value;
-  else if (act === "symbol") S.flag.symbol = node.dataset.value;
-  else if (act === "raise") { S.phase = "office"; S.tab = "overview"; S.notice = "The flag is raised. The world is watching."; }
-  else if (act === "tab") { S.tab = node.dataset.tab; S.armed = false; }
-  else if (act === "month") nextMonth(S);
-  else if (act === "law") enact(S, node.dataset.id);
-  else if (act === "select") { S.selected = node.dataset.id; S.armed = false; }
-  else if (act === "dip") diplomacy(S, S.selected, node.dataset.kind);
-  else if (act === "arm") S.armed = true;
-  else if (act === "inf") { influence(S, S.selected, node.dataset.method); S.armed = false; }
-  else if (act === "abandon") { S = null; localStorage.removeItem(SAVE_KEY); draw(); return; }
-  commit();
+document.getElementById("app").addEventListener("click",event=>{
+ const node=event.target.closest("[data-act]");
+ if(!node)return;
+ const act=node.dataset.act;
+ if(act==="rename"){S=null;localStorage.removeItem(SAVE_KEY);draw();return}
+ if(!S&&act!=="rename")return;
+ if(act==="colour")S.flag[node.dataset.key]=node.dataset.value;
+ else if(act==="pattern")S.flag.pattern=node.dataset.value;
+ else if(act==="symbol")S.flag.symbol=node.dataset.value;
+ else if(act==="raise"){S.phase="office";S.tab="overview";S.notice="The flag is raised. The world is watching."}
+ else if(act==="tab"){S.tab=node.dataset.tab;S.armed=false}
+ else if(act==="month")nextMonth(S);
+ else if(act==="law")enact(S,node.dataset.id);
+ else if(act==="select"){S.selected=node.dataset.id;S.armed=false}
+ else if(act==="dip")diplomacy(S,S.selected,node.dataset.kind);
+ else if(act==="arm")S.armed=true;
+ else if(act==="inf"){influence(S,S.selected,node.dataset.method);S.armed=false}
+ else if(act==="abandon"){S=null;localStorage.removeItem(SAVE_KEY);draw();return}
+ commit();
 });
 
-S = load();
+S=load();
 draw();
 </script>
 </body>
