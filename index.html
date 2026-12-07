@@ -116,10 +116,10 @@ function esc(v) {
   });
 }
 
-function fresh(name, capital) {
+function fresh(name, capital, year) {
   const s = {
     phase: "flag", tab: "overview", name, capital,
-    date: { year: 2030, month: 1 }, turn: 0,
+    date: { year: year, month: 1 }, turn: 0,
     money: 58, approval: 55, sentiment: 55, stability: 66, economy: 60, employment: 94,
     inflation: 4.2, services: 58, inequality: 48, freedom: 65, corruption: 22, military: 50,
     flag: { base: "#173b70", secondary: "#fffaf3", accent: "#9d2b2f", pattern: "cross", symbol: "star" },
@@ -358,6 +358,7 @@ function renderStart() {
       <h2>Begin your presidency</h2>
       <label class="field">Country name<input id="country" name="country" type="text" maxlength="36" placeholder="The Republic of Albion" required></label>
       <label class="field">Capital<input id="capital" name="capital" type="text" maxlength="36" placeholder="Highgate" required></label>
+      <label class="field">Starting year (2027–2200)<input id="year" name="year" type="number" min="2027" max="2200" step="1" value="2027" inputmode="numeric" required style="min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:white"></label>
       <button class="btn" type="submit">Continue to the flag</button>
       <p id="form-error" class="err" hidden></p>
     </form>`;
@@ -455,9 +456,11 @@ document.getElementById("app").addEventListener("submit", (event) => {
   const data = new FormData(event.target);
   const name = String(data.get("country") || "").trim();
   const capital = String(data.get("capital") || "").trim();
+  const year = parseInt(data.get("year"), 10);
   const err = document.getElementById("form-error");
   if (!name || !capital) { err.hidden = false; err.textContent = "Name the country and its capital."; return; }
-  S = fresh(name, capital);
+  if (!Number.isInteger(year) || year < 2027 || year > 2200) { err.hidden = false; err.textContent = "Choose a starting year between 2027 and 2200."; return; }
+  S = fresh(name, capital, year);
   log(S, "A new government takes office", name + " begins in " + capital + ".");
   commit();
 });
