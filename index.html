@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,54 +15,185 @@
   --good:#26734d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif}
+body{
+ margin:0;
+ background:#fff;
+ color:var(--ink);
+ font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+ font-size:15px;
+ line-height:1.5;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 #app{max-width:1100px;margin:0 auto;padding:24px 16px 72px}
-h1,h2,h3{font-family:Georgia,serif;font-weight:600;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(40px,7vw,64px);line-height:.95}
+h1,h2,h3{
+ font-family:"Arial Black","Trebuchet MS",sans-serif;
+ font-weight:800;
+ letter-spacing:-.045em;
+ margin:0;
+}
+h1{font-size:clamp(38px,7vw,62px);line-height:.98}
 h1 span{display:block;color:var(--seal)}
-h2{font-size:26px;margin-bottom:8px}
-h3{font-size:19px}
-.eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
+h2{font-size:25px;margin-bottom:8px}
+h3{font-size:18px;letter-spacing:-.025em}
+p{margin:8px 0}
+.eyebrow{
+ margin:0 0 8px;
+ font-family:"Trebuchet MS",sans-serif;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:.17em;
+ text-transform:uppercase;
+ color:var(--seal);
+}
 .muted{color:var(--muted)}
-.panel,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel,.card{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:16px;
+}
 .stack{display:grid;gap:12px}
-label.field{display:grid;gap:6px;font-weight:650}
-input[type=text]{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
-.btn{min-height:44px;border:0;border-radius:8px;padding:10px 14px;background:var(--seal);color:white;font-weight:700}
-.btn.quiet{background:#f1f1f1;color:#222;border:1px solid #e4e4e4}
+label.field{display:grid;gap:6px;font-weight:800}
+input[type=text],input[type=number]{
+ min-height:46px;
+ padding:9px 12px;
+ border-radius:8px;
+ border:1px solid #dcdcdc;
+ background:#fff;
+ color:#171717;
+ font-family:"Trebuchet MS",sans-serif;
+ font-weight:600;
+}
+input:focus{
+ outline:2px solid #c82032;
+ outline-offset:2px;
+}
+.btn{
+ min-height:44px;
+ border:0;
+ border-radius:8px;
+ padding:10px 14px;
+ background:var(--seal);
+ color:white;
+ font-weight:900;
+ letter-spacing:.015em;
+}
+.btn.quiet{
+ background:#f1f1f1;
+ color:#222;
+ border:1px solid #e4e4e4;
+}
 .btn.block{width:100%}
 .err{color:var(--seal);font-weight:700;margin:0}
-.mast{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.mast{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:flex-end;
+ flex-wrap:wrap;
+}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
-.tab{min-height:42px;border:1px solid #e5e5e5;border-radius:8px;padding:8px 14px;background:#f5f5f5;font-weight:700;white-space:nowrap}
+.tab{
+ min-height:42px;
+ border:1px solid #e5e5e5;
+ border-radius:8px;
+ padding:8px 14px;
+ background:#f5f5f5;
+ font-weight:900;
+ white-space:nowrap;
+}
 .tab.on{background:var(--seal);color:white;border-color:var(--seal)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.stat b{display:block;font-family:Georgia,serif;font-size:26px}
+.stat b{
+ display:block;
+ font-family:"Arial Black","Trebuchet MS",sans-serif;
+ font-size:25px;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:-.04em;
+}
+.stat small{
+ font-weight:800;
+ text-transform:uppercase;
+ letter-spacing:.07em;
+ font-size:10px;
+}
 .bar{height:8px;border-radius:99px;background:#ededed;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--seal)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.swatch{width:44px;height:44px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--line);padding:0}
+.swatch{
+ width:44px;height:44px;border-radius:50%;
+ border:2px solid white;
+ box-shadow:0 0 0 1px var(--line);
+ padding:0;
+}
 .swatch.on{box-shadow:0 0 0 2px var(--seal)}
 .map{background:#f5f5f5;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .map svg{width:100%;height:auto;display:block}
-.notice{border-left:3px solid var(--seal);background:#fff1f2;padding:10px 12px;border-radius:0 8px 8px 0}
+.notice{
+ border-left:3px solid var(--seal);
+ background:#fff1f2;
+ padding:10px 12px;
+ border-radius:0 8px 8px 0;
+}
 .feed{border-left:3px solid var(--seal);padding-left:12px;margin:12px 0}
 .flag{width:120px;height:auto;border-radius:4px;border:1px solid #bbb;display:block}
 .flag.lg{width:min(100%,320px)}
-.graph-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;min-width:0}
-.graph-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.graph-value{font-family:Georgia,serif;font-size:27px;font-weight:700;color:var(--seal)}
+.graph-card{
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:#fff;
+ padding:15px;
+ min-width:0;
+}
+.graph-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.graph-value{
+ font-family:"Arial Black","Trebuchet MS",sans-serif;
+ font-size:27px;
+ font-weight:900;
+ color:var(--seal);
+ font-variant-numeric:tabular-nums;
+}
 .graph{width:100%;height:auto;display:block;overflow:visible;margin-top:10px}
 .graph-label{font-size:11px;fill:#777}
 .graph-grid{stroke:#ededed;stroke-width:1}
-.graph-line{fill:none;stroke:var(--seal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.graph-line{
+ fill:none;
+ stroke:var(--seal);
+ stroke-width:3;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
 .graph-area{fill:#c82032;opacity:.07}
 .graph-dot{fill:var(--seal);stroke:white;stroke-width:2}
-.graph-empty{height:130px;display:grid;place-items:center;color:#888;text-align:center}
-.statistics-intro{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.graph-empty{
+ height:130px;
+ display:grid;
+ place-items:center;
+ color:#888;
+ text-align:center;
+}
+.statistics-intro{
+ padding:16px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:#fff;
+}
+.game-number{
+ font-family:monospace;
+ font-weight:700;
+ font-variant-numeric:tabular-nums;
+}
+.year-field{
+ max-width:220px;
+}
 @media(max-width:550px){
  #app{padding:18px 12px 55px}
  .mast{align-items:flex-start}
@@ -120,16 +250,6 @@ const POLICIES=[
 {id:"militarybuild",group:"Foreign",label:"Increase military spending",policy:"Military expansion programme",effects:{money:-8,military:10,stability:2},foreign:-2,groups:{military:12,business:3},ideology:{authority:2,nationalism:2},delay:{months:2,title:"Military expansion completed",body:"Readiness is up. Neighbouring governments are watching.",effects:{stability:2}}}
 ];
 
-const LAND=[
-"M80 65L160 35 255 55 290 100 260 145 230 170 220 220 180 215 150 170 110 150 70 110Z",
-"M245 230L300 245 335 295 315 370 285 400 260 350 250 300Z",
-"M430 65L500 45 550 65 570 100 540 130 510 150 475 130 450 105Z",
-"M470 160L540 150 580 200 560 290 520 350 480 285 455 220Z",
-"M555 55L700 35 830 65 920 120 880 170 810 180 760 150 700 165 640 130 580 120Z",
-"M650 180L720 175 755 225 720 280 675 255 640 215Z",
-"M790 285L880 280 925 330 890 380 820 370 780 330Z"
-];
-
 function clamp(n,min=0,max=100){return Math.max(min,Math.min(max,Number(n)||0))}
 function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
 function country(id){return COUNTRIES.find(c=>c.id===id)}
@@ -142,10 +262,10 @@ function esc(v){
  return String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 
-function fresh(name,capital){
+function fresh(name,capital,startYear){
  const s={
   phase:"flag",tab:"overview",name,capital,
-  date:{year:2030,month:1},turn:0,
+  date:{year:startYear,month:1},turn:0,
   money:58,approval:55,sentiment:55,stability:66,economy:60,employment:94,
   inflation:4.2,services:58,inequality:48,freedom:65,corruption:22,military:50,
   flag:{base:"#173b70",secondary:"#ffffff",accent:"#9d2b2f",pattern:"cross",symbol:"star"},
@@ -364,7 +484,6 @@ function load(){
   if(!raw)return null;
   const parsed=JSON.parse(raw);
   if(!parsed||!parsed.name||!parsed.flag)return null;
-  // Upgrade older saved games with the six-stat history structure.
   if(!Array.isArray(parsed.history))parsed.history=[];
   if(parsed.history.length&&!Object.prototype.hasOwnProperty.call(parsed.history[0],"freedom")){
    parsed.history=parsed.history.map(h=>({...h,freedom:parsed.freedom||65,employment:parsed.employment||94,money:parsed.money||58}));
@@ -383,11 +502,19 @@ function stat(label,value,suffix){
 function renderStart(){
  return `<p class="eyebrow">A political sandbox</p>
  <h1>President<span>World Order</span></h1>
- <p class="muted">Name the country and its capital. Then design the flag. One file, no install — save this page and open it in any browser.</p>
+ <p class="muted">Build a country, lead its government and shape the world around you.</p>
  <form id="start" class="panel stack" style="margin-top:16px;max-width:520px">
  <h2>Begin your presidency</h2>
- <label class="field">Country name<input id="country" name="country" type="text" maxlength="36" placeholder="The Republic of Albion" required></label>
- <label class="field">Capital<input id="capital" name="capital" type="text" maxlength="36" placeholder="Highgate" required></label>
+ <label class="field">Country name
+ <input id="country" name="country" type="text" maxlength="36" placeholder="The Republic of Albion" required>
+ </label>
+ <label class="field">Capital
+ <input id="capital" name="capital" type="text" maxlength="36" placeholder="Highgate" required>
+ </label>
+ <label class="field year-field">Starting year
+ <input id="startYear" name="startYear" type="number" min="2027" max="2200" step="1" value="2027" required>
+ <small class="muted">Choose a year from 2027 to 2200.</small>
+ </label>
  <button class="btn" type="submit">Continue to the flag</button>
  <p id="form-error" class="err" hidden></p>
  </form>`;
@@ -398,15 +525,14 @@ function renderFlag(){
  <h1>Design the flag of<span>${esc(S.name)}</span></h1>
  <p class="muted">${esc(S.capital)} will fly it from the first day in office.</p>
  <div class="panel" style="margin-top:16px">${flagSvg(S.flag,true)}</div>
- ${["base","secondary","accent"].map(key=>`<p style="margin:14px 0 6px;font-weight:700">${key==="base"?"Field":key==="secondary"?"Band":"Charge"}</p><div class="row">${COLOURS.map(c=>`<button type="button" class="swatch${S.flag[key]===c?" on":""}" style="background:${c}" data-act="colour" data-key="${key}" data-value="${c}" aria-label="${c}"></button>`).join("")}</div>`).join("")}
- <p style="margin:14px 0 6px;font-weight:700">Style</p>
+ ${["base","secondary","accent"].map(key=>`<p style="margin:14px 0 6px;font-weight:800">${key==="base"?"Field":key==="secondary"?"Band":"Charge"}</p><div class="row">${COLOURS.map(c=>`<button type="button" class="swatch${S.flag[key]===c?" on":""}" style="background:${c}" data-act="colour" data-key="${key}" data-value="${c}" aria-label="${c}"></button>`).join("")}</div>`).join("")}
+ <p style="margin:14px 0 6px;font-weight:800">Style</p>
  <div class="row">${PATTERNS.map(p=>`<button class="btn ${S.flag.pattern===p?"":"quiet"}" data-act="pattern" data-value="${p}">${p}</button>`).join("")}</div>
- <p style="margin:14px 0 6px;font-weight:700">Charge</p>
+ <p style="margin:14px 0 6px;font-weight:800">Charge</p>
  <div class="row">${SYMBOLS.map(p=>`<button class="btn ${S.flag.symbol===p?"":"quiet"}" data-act="symbol" data-value="${p}">${p}</button>`).join("")}</div>
  <div class="row" style="margin-top:16px"><button class="btn" type="button" data-act="raise">Raise this flag</button><button class="btn quiet" type="button" data-act="rename">Edit name</button></div>`;
 }
 
-// Builds a real SVG graph from the monthly history.
 function renderGraph(label,key,unit){
  const history=S.history||[];
  const values=history.map(h=>Number(h[key])).filter(v=>Number.isFinite(v));
@@ -441,7 +567,7 @@ function renderStatistics(){
  <p class="eyebrow">National performance</p>
  <h2>Statistics</h2>
  <p class="muted">Track how your country changes over time. Each graph updates when you advance to the next month.</p>
- <p><b>${S.turn}</b> months in office · <b>${S.history.length}</b> recorded data points</p>
+ <p><b class="game-number">${S.turn}</b> months in office · <b class="game-number">${S.history.length}</b> recorded data points</p>
  </div>
  <div class="grid">
  ${stat("Current approval",S.approval,"%")}
@@ -540,10 +666,16 @@ document.getElementById("app").addEventListener("submit",event=>{
  const data=new FormData(event.target);
  const name=String(data.get("country")||"").trim();
  const capital=String(data.get("capital")||"").trim();
+ const startYear=Number(data.get("startYear"));
  const err=document.getElementById("form-error");
  if(!name||!capital){err.hidden=false;err.textContent="Name the country and its capital.";return}
- S=fresh(name,capital);
- log(S,"A new government takes office",name+" begins in "+capital+".");
+ if(!Number.isInteger(startYear)||startYear<2027||startYear>2200){
+  err.hidden=false;
+  err.textContent="Choose a whole starting year between 2027 and 2200.";
+  return;
+ }
+ S=fresh(name,capital,startYear);
+ log(S,"A new government takes office",name+" begins in "+capital+" in "+startYear+".");
  commit();
 });
 
