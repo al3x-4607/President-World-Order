@@ -85,6 +85,11 @@
   .feed { border-left: 3px solid var(--seal); padding-left: 12px; margin: 12px 0; }
   .flag { width: 120px; height: auto; border-radius: 4px; border: 1px solid #b9aa99; display: block; }
   .flag.lg { width: min(100%, 320px); }
+  .chart-card { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow: hidden; }
+  .chart-card h3 { margin-bottom: 8px; }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart-grid { stroke: #dedede; stroke-width: 1; }
+  .chart-label { fill: #6f645c; font: 11px sans-serif; }
 </style>
 </head>
 <body>
@@ -243,7 +248,7 @@ function diplomacy(s, id, kind) {
     log(s, "Diplomatic pressure", c.name + " reacts angrily."); finish(s, c.name + " will answer next month."); return;
   }
   if (s.alliances.includes(id)) { s.notice = "You already have an alliance with " + c.name + "."; return; }
-  if (score < 15) { s.notice = c.name + " is not friendly enough for an alliance."; return; }
+    if (score < 15) { s.notice = c.name + " is not friendly enough for an alliance."; return; }
   s.relations[id] = clamp(score + 5, -100, 100);
   s.pending.push({ due: s.turn + 1, title: "Alliance proposal", body: c.name + " is considering your alliance.", alliance: id });
   log(s, "Alliance proposal", "You asked " + c.name + " for an alliance."); finish(s, c.name + " will answer next month.");
@@ -346,9 +351,29 @@ function stat(label, value, suffix) {
   return `<div class="card stat"><small class="muted">${esc(label)}</small><b>${shown}${suffix || ""}</b><div class="bar"><i style="width:${width}%"></i></div></div>`;
 }
 
+function historyGraph(title, key, stroke) {
+  const values = S.history.map((item) => Number(item[key])).filter((value) => Number.isFinite(value));
+  if (!values.length) {
+    return `<article class="chart-card"><h3>${esc(title)}</h3><p class="muted">Your graph will appear after you advance the first month.</p></article>`;
+  }
+  const left = 42, right = 612, top = 14, bottom = 150;
+  const x = (index) => values.length === 1 ? (left + right) / 2 : left + index * (right - left) / (values.length - 1);
+  const y = (value) => bottom - clamp(value, 0, 100) * (bottom - top) / 100;
+  const grid = [0, 25, 50, 75, 100].map((value) => {
+    const yy = y(value);
+    return `<line class="chart-grid" x1="${left}" y1="${yy}" x2="${right}" y2="${yy}"/><text class="chart-label" x="${left - 8}" y="${yy + 4}" text-anchor="end">${value}</text>`;
+  }).join("");
+  const points = values.map((value, index) => `${x(index)},${y(value)}`).join(" ");
+  const dots = values.map((value, index) => `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="${stroke}"/>`).join("");
+  const latest = Math.round(values[values.length - 1]);
+  const firstDate = S.history[0] ? S.history[0].date : "";
+  const lastDate = S.history[S.history.length - 1] ? S.history[S.history.length - 1].date : "";
+  return `<article class="chart-card"><div class="mast"><h3>${esc(title)}</h3><b>${latest}%</b></div><svg class="chart" viewBox="0 0 640 180" role="img" aria-label="${esc(title)} over time">${grid}<polyline points="${points}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg><div class="mast"><small class="muted">${esc(firstDate)}</small><small class="muted">${esc(lastDate)}</small></div></article>`;
+}
+
 function renderStart() {
   return `<p class="eyebrow">A political sandbox</p>
-    <h1>President<span>World Order</span></h1>
+      <h1>President<span>World Order</span></h1>
     <p class="muted">Name the country and its capital. Then design the flag. One file, no install — save this page and open it in any browser.</p>
     <form id="start" class="panel stack" style="margin-top:16px;max-width:520px">
       <h2>Begin your presidency</h2>
@@ -418,9 +443,13 @@ function renderOffice() {
       ${S.armed ? `<button class="btn" type="button" data-act="inf" data-method="annex">Confirm: absorb ${esc(c.name)}</button>` : `<button class="btn" type="button" data-act="arm">Attempt territorial expansion</button>`}
       <p class="muted">Expansion needs military 65 and relations above +35.</p></article>`;
   } else if (S.tab === "record") {
-    body = `<article class="panel"><h2>The record</h2><p>${esc(ideologyLine(S))}</p><p>${S.policies.length ? esc(S.policies.join(" · ")) : "No laws yet."}</p><p class="muted">${S.turn} months in office.</p>
-      ${S.history.slice(-8).map((h) => `<div class="feed"><b>${esc(h.date)}</b><p>Approval ${h.approval}% · Economy ${h.economy} · Stability ${h.stability}</p></div>`).join("")}
-      </article><article class="panel">${S.news.map((n) => `<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("")}</article>`;
+    body = `<article class="panel"><h2>The record</h2><p>${esc(ideologyLine(S))}</p><p>${S.policies.length ? esc(S.policies.join(" · ")) : "No laws yet."}</p><p class="muted">${S.turn} months in office.</p></article>
+      <h2>National performance</h2>
+      ${historyGraph("Public approval", "approval", "#9d2b2f")}
+      ${historyGraph("Economic performance", "economy", "#2f6b4f")}
+      ${historyGraph("National stability", "stability", "#173b70")}
+      <article class="panel"><h3>Recent monthly figures</h3>${S.history.slice(-8).reverse().map((h) => `<div class="feed"><b>${esc(h.date)}</b><p>Approval ${h.approval}% · Economy ${h.economy} · Stability ${h.stability}</p></div>`).join("") || "<p class='muted'>Monthly figures will appear here after your first month in office.</p>"}</article>
+      <article class="panel">${S.news.map((n) => `<div class="feed"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><p class="muted">${esc(n.date)}</p></div>`).join("")}</article>`;
   } else body = renderFlag().replace("Raise this flag", "").replace("Edit name", "");
 
   return `<header class="mast"><div style="display:flex;gap:12px;align-items:center">${flagSvg(S.flag, false)}<div><p class="eyebrow">President: World Order</p><h2>${esc(S.name)}</h2><p class="muted">${esc(S.capital)} · ${esc(monthName(S))}</p></div></div>
