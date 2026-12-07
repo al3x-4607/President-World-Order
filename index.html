@@ -99,6 +99,54 @@ const POLICIES = [
 const LAND = ["M80 65L160 35 255 55 290 100 260 145 230 170 220 220 180 215 150 170 110 150 70 110Z","M245 230L300 245 335 295 315 370 285 400 260 350 250 300Z","M430 65L500 45 550 65 570 100 540 130 510 150 475 130 450 105Z","M470 160L540 150 580 200 560 290 520 350 480 285 455 220Z","M555 55L700 35 830 65 920 120 880 170 810 180 760 150 700 165 640 130 580 120Z","M650 180L720 175 755 225 720 280 675 255 640 215Z","M790 285L880 280 925 330 890 380 820 370 780 330Z"];
 
 const MIN_MONEY = -50;
+const TERM_MONTHS = 60;
+const TRAITS = {
+  dove:{label:"Dove",desc:"Prefers dialogue and quiet deals. Hates threats.",talk:3,trade:1,pressure:-6,ally:6,drift:1},
+  hawk:{label:"Hawk",desc:"Respects strength and distrusts concessions.",talk:-2,trade:0,pressure:4,ally:-6,drift:-1},
+  dealmaker:{label:"Dealmaker",desc:"Treats everything as a trade negotiation.",talk:1,trade:5,pressure:-2,ally:2,drift:1},
+  nationalist:{label:"Nationalist",desc:"Guards sovereignty and resents outside influence.",talk:-1,trade:-2,pressure:-4,ally:-8,drift:-1},
+  reformer:{label:"Reformer",desc:"Open to partnerships with free, stable governments.",talk:2,trade:2,pressure:-3,ally:4,drift:1},
+  autocrat:{label:"Autocrat",desc:"Distrusts open societies and rewards strongmen.",talk:0,trade:-1,pressure:1,ally:-4,drift:-1},
+  pragmatist:{label:"Pragmatist",desc:"Weighs each offer on its merits.",talk:0,trade:0,pressure:0,ally:0,drift:0}
+};
+const FIRST_NAMES = ["Elena","Marcus","Aisha","Tomas","Ingrid","Rahul","Mei","Omar","Sofia","Viktor","Chidi","Hana","Lucas","Priya","Dmitri","Amara","Jonas","Yuki","Carlos","Leila","Henrik","Zainab","Mateo","Anya","Kofi","Nadia","Felix","Sunita","Ravi","Clara"];
+const LAST_NAMES = ["Hartmann","Okonkwo","Ivanova","Tanaka","Delgado","Rahman","Lindqvist","Mbeki","Castillo","Petrov","Nakamura","Haddad","Moreau","Kapoor","Eriksen","Adeyemi","Fischer","Yilmaz","Santos","Chen","Rossi","Abbasi","Novak","Mensah","Ward","Kowalski","Silva","Bianchi","Okafor","Larsen"];
+function pick(list) { return list[rand(0, list.length - 1)]; }
+function leaderTitle(c) { const w = c.leader.split(" "); return w.slice(0, c.leader.indexOf("Prime Minister") === 0 ? 2 : 1).join(" "); }
+function newLeader(c) { return { name: leaderTitle(c) + " " + pick(FIRST_NAMES) + " " + pick(LAST_NAMES), trait: pick(Object.keys(TRAITS)) }; }
+function ensureLeaders(s) {
+  if (!s.leaders) s.leaders = {};
+  COUNTRIES.forEach((c) => { if (!s.leaders[c.id]) s.leaders[c.id] = { name: c.leader, trait: pick(Object.keys(TRAITS)) }; });
+}
+function traitOf(s, id) { return TRAITS[(s.leaders[id] || {}).trait] || TRAITS.pragmatist; }
+function compat(s, trait) {
+  let x = 0;
+  if (trait === "reformer") x = (s.freedom - 50) * 0.2 + (s.stability - 50) * 0.1;
+  else if (trait === "autocrat") x = (50 - s.freedom) * 0.2;
+  else if (trait === "hawk") x = (s.military - 50) * 0.25;
+  else if (trait === "dove") x = -s.ideology.nationalism + (s.freedom - 50) * 0.05;
+  else if (trait === "nationalist") x = s.ideology.nationalism * 1.5;
+  else if (trait === "dealmaker") x = (s.economy - 50) * 0.2;
+  return Math.max(-12, Math.min(12, Math.round(x)));
+}
+function changeLeaders(s) {
+  const moves = [];
+  COUNTRIES.forEach((c) => {
+    const next = newLeader(c);
+    s.leaders[c.id] = next;
+    const shift = compat(s, next.trait) + rand(-6, 6);
+    s.relations[c.id] = clamp(rel(s, c.id) + shift, -100, 100);
+    moves.push({ c, next, shift });
+  });
+  moves.sort((a, b) => Math.abs(b.shift) - Math.abs(a.shift));
+  const top = moves.slice(0, 3).map((m) => m.c.name + ": " + m.next.name + " (" + TRAITS[m.next.trait].label + ", " + (m.shift > 0 ? "+" : "") + m.shift + ")").join("; ");
+  log(s, "New world leaders", "Every government has a new leader. Biggest shifts: " + top + ".");
+  s.alliances = s.alliances.filter((id) => {
+    if (rel(s, id) >= 0) return true;
+    log(s, "Alliance lapsed", country(id).name + "'s new leader let the alliance lapse.");
+    return false;
+  });
+}
 function clamp(n, min=0, max=100) { return Math.max(min, Math.min(max, Number(n) || 0)); }
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function country(id) { return COUNTRIES.find((c) => c.id === id); }
@@ -129,6 +177,7 @@ function fresh(name, capital, year) {
     policies: [], enacted: [], history: [], news: [], pending: [], selected: "gb", notice: "", armed: false
   };
   COUNTRIES.forEach((c) => { s.relations[c.id] = rand(-8, 8); });
+  ensureLeaders(s);
   return s;
 }
 
@@ -204,14 +253,14 @@ function enact(s, id) {
 function diplomacy(s, id, kind) {
   const c = country(id); if (!c) return;
   const score = rel(s, id);
-  if (kind === "talk") { s.relations[id] = clamp(score + 7, -100, 100); s.money -= 1; log(s, "Diplomatic talks", "You opened a channel with " + c.name + "."); finish(s, c.name + ": relations improved."); return; }
+  if (kind === "talk") { s.relations[id] = clamp(score + 7 + traitOf(s, id).talk, -100, 100); s.money -= 1; log(s, "Diplomatic talks", "You opened a channel with " + c.name + "."); finish(s, c.name + ": relations improved."); return; }
   if (kind === "trade") {
-    s.relations[id] = clamp(score + 9, -100, 100); s.economy += 2; s.money += 2;
+    s.relations[id] = clamp(score + 9 + traitOf(s, id).trade, -100, 100); s.economy += 2; s.money += 2;
     s.pending.push({ due: s.turn + 2, title: "Trade negotiations conclude", body: c.name + " finishes reviewing your trade proposal.", effects: { economy: 3, money: 2 } });
     log(s, "Trade proposal", c.name + " has the papers."); finish(s, "Trade talks opened with " + c.name + "."); return;
   }
   if (kind === "pressure") {
-    s.relations[id] = clamp(score - 12, -100, 100); s.stability += 1;
+    s.relations[id] = clamp(score - 12 + traitOf(s, id).pressure, -100, 100); s.stability += 1;
     s.pending.push({ due: s.turn + 1, title: "Diplomatic retaliation", body: c.name + " summons your ambassador.", effects: { economy: -2, relations: -3 } });
     log(s, "Diplomatic pressure", c.name + " reacts angrily."); finish(s, c.name + " will answer next month."); return;
   }
@@ -253,13 +302,15 @@ function nextMonth(s) {
     }
     if (item.alliance) {
       const c = country(item.alliance);
-      if (rel(s, item.alliance) > 15 && !s.alliances.includes(item.alliance)) {
+      if (rel(s, item.alliance) + traitOf(s, item.alliance).ally > 15 && !s.alliances.includes(item.alliance)) {
         s.alliances.push(item.alliance);
         log(s, "Alliance established", (c ? c.name : "A government") + " accepted your alliance.");
       } else log(s, "Alliance rejected", "The other government was not convinced.");
     }
     log(s, item.title, item.body); resolved.push(item.title); return false;
   });
+  if (s.turn % TERM_MONTHS === 0) { changeLeaders(s); resolved.push("New world leaders"); }
+  COUNTRIES.forEach((c) => { const tr = traitOf(s, c.id); if (tr.drift && rand(1, 4) === 1) s.relations[c.id] = clamp(rel(s, c.id) + tr.drift, -100, 100); });
   s.money += rand(-2, 3) + Math.max(0, s.money) * 0.008;
   if (s.money < 0) {
     const debt = -s.money;
@@ -319,6 +370,7 @@ function load() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.name || !parsed.flag) return null;
+    ensureLeaders(parsed);
     return parsed;
   } catch (e) { return null; }
 }
@@ -381,7 +433,8 @@ function renderFlag(inOffice) {
 
 function renderOffice() {
   const c = country(S.selected) || COUNTRIES[4];
-  const score = rel(S, c.id);
+  const score = Math.round(rel(S, c.id));
+  const L = S.leaders[c.id], T = traitOf(S, c.id);
   const tabs = [["overview","Overview"],["government","Government"],["world","World"],["record","Record"],["flag","Flag"]];
   let body = "";
   if (S.tab === "overview") {
@@ -410,7 +463,8 @@ function renderOffice() {
     }).join("");
     body = `<div class="map"><svg viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#e7dfd2"></rect><g fill="#cbbba8" stroke="#f8f2e9" stroke-width="2">${LAND.map((d) => `<path d="${d}"></path>`).join("")}</g>${dots}</svg></div>
       <article class="panel stack"><div class="mast"><h2>${esc(c.name)}</h2><b>${relLabel(score)} ${score > 0 ? "+" : ""}${score}</b></div>
-      <p class="muted">${esc(c.gov)} · ${esc(c.leader)} · ${esc(c.region)}</p>
+      <p class="muted">${esc(c.gov)} · ${esc(c.region)}</p>
+      <p><b>Leader: </b>${esc(L.name)} · ${esc(T.label)}</p><p class="muted">${esc(T.desc)} Next leadership change in ${TERM_MONTHS - (S.turn % TERM_MONTHS)} months.</p>
       <p><b>They want: </b>${esc(c.goal)}</p>
       <p>Economy ${c.econ} · Military ${c.mil} · People ${c.pop}m</p>
       <p>Influence: ${S.influence.includes(c.id) ? "Established" : "Limited"} · Alliance: ${S.alliances.includes(c.id) ? "Member" : "None"}</p>
