@@ -6,14 +6,17 @@
 <title>President: World Order</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
   :root { --paper:#ffffff; --card:#bfbfbf; --ink:#1c1916; --muted:#6f645c; --line:#5c5c5c; --seal:#9d2b2f; --good:#2f6b4f; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 "Orbitron", sans-serif; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
   button, input, select { font: inherit; }
   button { cursor: pointer; }
   button:disabled { opacity:0.45; cursor:default; }
   #app { max-width:980px; margin:0 auto; padding:28px 16px 72px; }
-  h1, h2, h3 { font-family:'Orbitron', sans-serif; font-weight:600; letter-spacing:-0.02em; margin:0; }
+  h2, h3 { font-family:'Atkinson Hyperlegible', system-ui, sans-serif; }
+  h1, .eyebrow { font-family:'Orbitron', sans-serif; }
+  h1, h2, h3 { font-weight:600; letter-spacing:-0.02em; margin:0; }
   h1 { font-size:clamp(40px,7vw,64px); line-height:0.95; }
   h1 span { display:block; color:var(--seal); }
   h2 { font-size:28px; margin-bottom:8px; }
