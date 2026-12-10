@@ -435,7 +435,7 @@ function renderOffice() {
   const c = country(S.selected) || COUNTRIES[4];
   const score = Math.round(rel(S, c.id));
   const L = S.leaders[c.id], T = traitOf(S, c.id);
-  const tabs = [["overview","Overview"],["government","Government"],["world","World"],["record","Record"],["flag","Flag"]];
+  const tabs = [["overview","Overview"],["government","Government"],["world","World"],["countries","Countries"],["record","Record"],["flag","Flag"]];
   let body = "";
   if (S.tab === "overview") {
     body = `<div class="grid">
@@ -478,6 +478,8 @@ function renderOffice() {
       </div>
       ${S.armed ? `<button class="btn" type="button" data-act="inf" data-method="annex">Confirm: absorb ${esc(c.name)}</button>` : `<button class="btn" type="button" data-act="arm">Attempt territorial expansion</button>`}
       <p class="muted">Expansion needs military 65 and relations above +35.</p></article>`;
+  } else if (S.tab === "countries") {
+    body = renderCountries();
   } else if (S.tab === "record") {
     body = `<article class="panel"><h2>The record</h2><p>${esc(ideologyLine(S))}</p><p>${S.policies.length ? esc(S.policies.join(" · ")) : "No laws yet."}</p><p class="muted">${S.turn} months in office.</p></article>
       <h2>National performance</h2>
@@ -648,6 +650,117 @@ document.getElementById("app").addEventListener("click", event => {
 }, true);
 
 draw();
+// Add-on 3: Countries intelligence tab
+function ensureWorld(s) {
+  if (!s.power) s.power = Object.fromEntries(COUNTRIES.map(c => [c.id, { econ: c.econ, mil: c.mil }]));
+  if (!s.past) s.past = [];
+  if (!s.ties) s.ties = {};
+  if (!s.events) s.events = [];
+}
+function snapshot(s) {
+  return { rel: { ...s.relations }, power: JSON.parse(JSON.stringify(s.power)) };
+}
+const EVENTS = [
+  ["{a} and {b} sign a trade pact", 15, "econ", 2],
+  ["{a} and {b} hold joint military drills", 12, "mil", 2],
+  ["{a} and {b} clash over a border dispute", -20, "mil", 1],
+  ["{a} puts tariffs on {b}", -15, "econ", -2],
+  ["{a} and {b} agree to restart talks", 10, "econ", 1],
+  ["Protests in {a} strain its dealings with {b}", -8, "econ", -3]
+];
+const monthBefore = nextMonth;
+nextMonth = function (s) {
+  ensureWorld(s);
+  s.past.push(snapshot(s));
+  if (s.past.length > 6) s.past.shift();
+  monthBefore(s);
+  const a = pick(COUNTRIES), b = pick(COUNTRIES.filter(c => c !== a));
+  const [text, tie, stat, change] = pick(EVENTS);
+  const key = [a.id, b.id].sort().join("-");
+  s.ties[key] = clamp((s.ties[key] || 0) + tie, -100, 100);
+  s.power[a.id][stat] = clamp(s.power[a.id][stat] + change);
+  s.events.unshift({ date: monthName(s), text: text.replace("{a}", a.name).replace("{b}", b.name) });
+  s.events = s.events.slice(0, 12);
+};
+function opinion(s, id) {
+  const r = rel(s, id), trait = (s.leaders[id] || {}).trait;
+  if (r > 45) return "“A partner we can count on.”";
+  if (r > 20) return "“We like where this is going.”";
+  if (r < -45) return "“This president is a danger to us.”";
+  if (r < -20) return "“We don’t trust this government.”";
+  const unsure = { dove: "“Let’s keep talking.”", hawk: "“Show us your strength.”", dealmaker: "“What’s in it for us?”", nationalist: "“Stay out of our affairs.”", reformer: "“We’re watching how you govern.”", autocrat: "“Your open ways worry us.”" };
+  return unsure[trait] || "“We’ll judge you by your actions.”";
+}
+function renderCountries() {
+  ensureWorld(S);
+  const old = S.past[0] || snapshot(S);
+  const rows = COUNTRIES.map(c => {
+    const now = Math.round(rel(S, c.id));
+    const move = now - Math.round(old.rel[c.id] || 0);
+    const growth = S.power[c.id].econ + S.power[c.id].mil - old.power[c.id].econ - old.power[c.id].mil;
+    return { c, now, move, growth };
+  });
+  const list = (title, items, empty) => `<article class="panel"><h3>${title}</h3>${items.map(t => `<p>${t}</p>`).join("") || `<p class="muted">${empty}</p>`}</article>`;
+  const signed = n => (n > 0 ? "+" : "") + Math.round(n);
+  const hostile = rows.filter(x => x.now < -20 || x.move <= -8).sort((a, b) => a.now - b.now)
+    .map(x => `<b>${esc(x.c.name)}</b>: ${x.now} (${signed(x.move)})`);
+  const rising = rows.filter(x => x.growth > 0).sort((a, b) => b.growth - a.growth).slice(0, 5)
+    .map(x => `<b>${esc(x.c.name)}</b>: strength ${signed(x.growth)}`);
+  const threats = rows.filter(x => x.now < -20 && S.power[x.c.id].mil >= 65)
+    .map(x => `⚠️ ${esc(x.c.name)} is unfriendly and militarily strong`);
+  const chances = rows.filter(x => x.now >= 15 && !S.alliances.includes(x.c.id))
+    .map(x => `🤝 ${esc(x.c.name)} may accept an alliance`);
+  const ties = Object.entries(S.ties).filter(([, v]) => v !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6)
+    .map(([k, v]) => `${k.split("-").map(id => esc(country(id).name)).join(" & ")}: ${relLabel(v)}`);
+  const cards = rows.map(x => `<article class="card"><h3>${esc(x.c.name)}</h3><p>${esc(S.leaders[x.c.id].name)}<br>${opinion(S, x.c.id)}</p><p>${relLabel(x.now)} ${signed(x.now)} ${x.move > 0 ? "▲" : x.move < 0 ? "▼" : "•"} ${signed(x.move)}<br>Economy ${S.power[x.c.id].econ} · Military ${S.power[x.c.id].mil}</p></article>`).join("");
+  return `<p class="muted">Changes cover up to the last 6 months.</p>
+    ${list("Threats", threats, "No major threats right now.")}
+    ${list("Opportunities", chances, "Build relations to open opportunities.")}
+    ${list("Turning hostile", hostile, "No one is turning against you.")}
+    ${list("Getting stronger", rising, "Advance a few months to see trends.")}
+    ${list("Around the world", S.events.slice(0, 6).map(e => `${esc(e.text)} <small class="muted">${esc(e.date)}</small>`), "Advance a month for news.")}
+    ${list("Relationships between countries", ties, "Nothing has shifted yet.")}
+    <h2>World leaders</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${cards}</div>`;
+}
+
+// Add-on 4: messages from world leaders
+const MESSAGES = {
+  great: ["I love our countries being such good partners!", "Come and visit soon. Dinner is on us.", "Whatever you need, just call.", "Our people adore you right now.", "Same time next year? That summit was brilliant.", "You have a true friend in us."],
+  good: ["Things are looking up between us.", "My ministers speak highly of you.", "Shall we talk trade?", "Nice work lately. Keep it up.", "I think we could do great things together.", "Your last letter made my week."],
+  neutral: ["We’re keeping an eye on you.", "Congratulations on… whatever it is you’re doing.", "My door is open. For now.", "What exactly are your plans?", "Let’s not rush into anything.", "I’ve heard mixed things about you."],
+  bad: ["What in the world are you doing!?", "This is not how friends behave.", "Please explain yourself.", "My patience is wearing thin.", "Your ambassador and I need a word.", "We did not appreciate that."],
+  awful: ["Back off. Now.", "You will regret this.", "Do not test us.", "History will not be kind to you.", "Our armies are on alert.", "Delete this number."]
+};
+const NEAR = {
+  good: ["I love our countries being neighbours!", "Best neighbours we’ve ever had.", "Our border has never been so calm."],
+  neutral: ["So, you’ve moved in next door.", "Good fences make good neighbours.", "Keep the noise down over there, please."],
+  bad: ["Stay on your side of the border.", "We can see your troops from here.", "Of all the places, you had to settle next to us?"]
+};
+const TRAIT_LINES = {
+  dove: "Surely we can talk this through.", hawk: "I respect strength. Do you have any?", dealmaker: "Make me an offer.",
+  nationalist: "Our country comes first. Always.", reformer: "Freedom at home earns trust abroad.", autocrat: "You let your people complain far too much.", pragmatist: "Show me the numbers."
+};
+function makeMessages(s) {
+  const speakers = [...COUNTRIES].sort(() => Math.random() - 0.5).slice(0, 5);
+  s.messages = speakers.map(c => {
+    const r = rel(s, c.id);
+    const mood = r > 45 ? "great" : r > 20 ? "good" : r < -45 ? "awful" : r < -20 ? "bad" : "neutral";
+    const near = s.home && Math.hypot(c.x - s.home.x, c.y - s.home.y) < 130;
+    let lines = MESSAGES[mood];
+    if (near) lines = NEAR[r > 20 ? "good" : r < -20 ? "bad" : "neutral"];
+    else if (mood === "neutral") lines = [...lines, TRAIT_LINES[s.leaders[c.id].trait]];
+    return { id: c.id, text: pick(lines) };
+  });
+}
+const monthEarlier = nextMonth;
+nextMonth = function (s) { monthEarlier(s); makeMessages(s); };
+const countriesBefore = renderCountries;
+renderCountries = function () {
+  if (!S.messages) makeMessages(S);
+  const inbox = S.messages.map(m => `<div class="feed"><b>${esc(S.leaders[m.id].name)}, ${esc(country(m.id).name)}</b><p>“${esc(m.text)}”</p></div>`).join("");
+  return `<article class="panel"><h3>Messages this month</h3>${inbox}</article>` + countriesBefore();
+};
+
 </script>
 </body>
 </html>
