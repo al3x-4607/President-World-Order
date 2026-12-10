@@ -542,6 +542,56 @@ document.getElementById("app").addEventListener("click", (event) => {
 
 S = load();
 draw();
+  // Add-on: start location + abandon confirmation
+function homeMarker() {
+  if (!S.home) return "";
+  return `<g style="pointer-events:none"><circle cx="${S.home.x}" cy="${S.home.y}" r="12" fill="#9d2b2f" stroke="#fff" stroke-width="3"/><text x="${S.home.x}" y="${S.home.y + 28}" text-anchor="middle" font-size="12" font-weight="700">${esc(S.name)}</text></g>`;
+}
+
+function renderLocation() {
+  const land = LAND.map(d => `<path d="${d}" data-act="place"/>`).join("");
+  const taken = COUNTRIES.map(c => `<g><circle cx="${c.x}" cy="${c.y}" r="24" fill="#000"/><text x="${c.x}" y="${c.y + 4}" text-anchor="middle" font-size="11" fill="#fff">${c.id.toUpperCase()}</text></g>`).join("");
+  return `<h2>Choose where ${esc(S.name)} begins</h2>
+    <p class="muted">Tap open land. Black areas are taken.</p>
+    <div class="map"><svg viewBox="0 0 1000 430"><g fill="#a8957f">${land}</g>${taken}${homeMarker()}</svg></div>
+    <p class="row"><button class="btn" data-act="settle" ${S.home ? "" : "disabled"}>Start here</button><button class="btn quiet" data-act="back">Back to flag</button></p>`;
+}
+
+const oldOffice = renderOffice;
+renderOffice = function () {
+  let html = oldOffice().replace(/<\/svg><\/div>\s*<article class="panel stack">/, m => homeMarker() + m);
+  if (S.confirmAbandon) html = html.replace('data-act="abandon">Abandon this presidency</button>',
+    'data-act="abandonYes">Yes, delete my presidency</button> <button class="btn" data-act="keep">No, keep playing</button><br><b>Are you sure? This can’t be undone.</b>');
+  return html;
+};
+
+const oldDraw = draw;
+draw = function () {
+  if (S && S.phase === "location") document.getElementById("app").innerHTML = renderLocation();
+  else oldDraw();
+};
+
+document.getElementById("app").addEventListener("click", event => {
+  const node = event.target.closest("[data-act]");
+  if (!node || !S) return;
+  const act = node.dataset.act;
+  if (act === "raise") S.phase = "location";
+  else if (act === "back") S.phase = "flag";
+  else if (act === "place") {
+    const matrix = node.ownerSVGElement.getScreenCTM().inverse();
+    const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix);
+    S.home = { x: Math.round(p.x), y: Math.round(p.y) };
+  }
+  else if (act === "settle") { S.phase = "office"; S.tab = "overview"; S.notice = "The flag is raised. The world is watching."; }
+  else if (act === "abandon") S.confirmAbandon = true;
+  else if (act === "keep") S.confirmAbandon = false;
+  else if (act === "abandonYes") { event.stopPropagation(); S = null; wipeSave(); draw(); return; }
+  else { S.confirmAbandon = false; return; }
+  event.stopPropagation();
+  commit();
+}, true);
+
+draw();
 </script>
 </body>
 </html>
