@@ -592,6 +592,62 @@ document.getElementById("app").addEventListener("click", event => {
 }, true);
 
 draw();
+ // Add-on 2: territories on the map
+const RADIUS = {us:75,ca:85,mx:40,br:75,gb:20,fr:24,de:22,ru:130,ng:30,za:36,in:52,cn:85,jp:24,au:80,sa:40,tr:30};
+const TINTS = ["#4e6e8e","#8e5a4e","#5d7d55","#7a5c85"];
+
+function inside(x, y, d) {
+  const n = d.match(/\d+/g).map(Number);
+  let hit = false;
+  for (let i = 0, j = n.length - 2; i < n.length; j = i, i += 2) {
+    if ((n[i+1] > y) !== (n[j+1] > y) && x < (n[j]-n[i]) * (y-n[i+1]) / (n[j+1]-n[i+1]) + n[i]) hit = !hit;
+  }
+  return hit;
+}
+
+const CELLS = [];
+for (let x = 0; x < 1000; x += 8) for (let y = 0; y < 430; y += 8) {
+  if (!LAND.some(d => inside(x+4, y+4, d))) continue;
+  let owner = null, best = 1;
+  COUNTRIES.forEach(c => {
+    const score = Math.hypot(x+4-c.x, y+4-c.y) / RADIUS[c.id];
+    if (score < best) { best = score; owner = c.id; }
+  });
+  CELLS.push({x, y, owner});
+}
+
+const squares = list => list.map(t => `M${t.x} ${t.y}h8v8h-8z`).join("");
+const myCells = () => !S.home ? [] : CELLS.filter(t => !t.owner && Math.hypot(t.x+4-S.home.x, t.y+4-S.home.y) < (S.size || 35));
+const territories = () => COUNTRIES.map((c, i) => `<path d="${squares(CELLS.filter(t => t.owner === c.id))}" fill="${TINTS[i % 4]}"/>`).join("");
+
+homeMarker = function () {
+  if (!S.home) return "";
+  return `<g style="pointer-events:none"><path d="${squares(myCells())}" fill="#d62828"/><text x="${S.home.x}" y="${S.home.y}" text-anchor="middle" font-size="14" font-weight="800" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(S.name)}</text></g>`;
+};
+
+renderLocation = function () {
+  const land = LAND.map(d => `<path d="${d}" data-act="place"/>`).join("");
+  const names = COUNTRIES.map(c => `<text x="${c.x}" y="${c.y}" text-anchor="middle" font-size="11" fill="#fff">${c.id.toUpperCase()}</text>`).join("");
+  const percent = Math.round(myCells().length / CELLS.filter(t => t.owner === "us").length * 100);
+  return `<h2>Choose where ${esc(S.name)} begins</h2>
+    <p class="muted">Pick a size, then tap open land.</p>
+    <p class="row">${[["Small",22],["Medium",35],["Large",55]].map(([label, r]) => `<button class="btn ${(S.size || 35) === r ? "" : "quiet"}" data-act="size" data-value="${r}">${label}</button>`).join("")}</p>
+    <div class="map"><svg viewBox="0 0 1000 430"><g fill="#d8cbb8">${land}</g><g style="pointer-events:none">${territories()}${names}</g>${homeMarker()}</svg></div>
+    <p>${S.home ? `Your country is about ${percent}% the size of the United States.` : "No spot chosen yet."}</p>
+    <p class="row"><button class="btn" data-act="settle" ${S.home ? "" : "disabled"}>Start here</button><button class="btn quiet" data-act="back">Back to flag</button></p>`;
+};
+
+const officeBefore = renderOffice;
+renderOffice = function () {
+  return officeBefore().replace('<g data-act="select"', m => `<g style="pointer-events:none">${territories()}</g>` + m);
+};
+
+document.getElementById("app").addEventListener("click", event => {
+  const node = event.target.closest('[data-act="size"]');
+  if (node && S) S.size = Number(node.dataset.value);
+}, true);
+
+draw();
 </script>
 </body>
 </html>
