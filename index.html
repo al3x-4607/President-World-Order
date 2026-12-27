@@ -581,7 +581,7 @@ const oldOffice = renderOffice;
 renderOffice = function () {
   let html = oldOffice().replace(/<\/svg><\/div>\s*<article class="panel stack">/, m => homeMarker() + m);
   if (S.confirmAbandon) html = html.replace('data-act="abandon">Abandon this presidency</button>',
-    'data-act="abandonYes">Yes, delete my presidency</button> <button class="btn" data-act="keep">No, keep playing</button><br><b>Are you sure? This canâ€™t be undone.</b>');
+    'data-act="abandonYes">Yes, delete my presidency</button> <button class="btn" data-act="keep">No, keep playing</button><br><b>Are you sure? This can\'t be undone.</b>');
   return html;
 };
 
@@ -702,12 +702,12 @@ nextMonth = function (s) {
 };
 function opinion(s, id) {
   const r = rel(s, id), trait = (s.leaders[id] || {}).trait;
-  if (r > 45) return "â€œA partner we can count on.â€";
-  if (r > 20) return "â€œWe like where this is going.â€";
-  if (r < -45) return "â€œThis president is a danger to us.â€";
-  if (r < -20) return "â€œWe donâ€™t trust this government.â€";
-  const unsure = { dove: "â€œLetâ€™s keep talking.â€", hawk: "â€œShow us your strength.â€", dealmaker: "â€œWhatâ€™s in it for us?â€", nationalist: "â€œStay out of our affairs.â€", reformer: "â€œWeâ€™re watching how you govern.â€", autocrat: "â€œYour open ways worry us.â€" };
-  return unsure[trait] || "â€œWeâ€™ll judge you by your actions.â€";
+  if (r > 45) return "'A partner we can count on.'";
+  if (r > 20) return "'We like where this is going.'";
+  if (r < -45) return "'This president is a danger to us.'";
+  if (r < -20) return "'We don't trust this government.'";
+  const unsure = { dove: "'Let's keep talking.'", hawk: "'Show us your strength.'", dealmaker: "'What's in it for us?'", nationalist: "'Stay out of our affairs.'", reformer: "'We're watching how you govern.'", autocrat: "'Your open ways worry us.'" };
+  return unsure[trait] || "'We'll judge you by your actions.'";
 }
 function renderCountries() {
   ensureWorld(S);
@@ -725,12 +725,12 @@ function renderCountries() {
   const rising = rows.filter(x => x.growth > 0).sort((a, b) => b.growth - a.growth).slice(0, 5)
     .map(x => `<b>${esc(x.c.name)}</b>: strength ${signed(x.growth)}`);
   const threats = rows.filter(x => x.now < -20 && S.power[x.c.id].mil >= 65)
-    .map(x => `âš ï¸ ${esc(x.c.name)} is unfriendly and militarily strong`);
+    .map(x => `[!] ${esc(x.c.name)} is unfriendly and militarily strong`);
   const chances = rows.filter(x => x.now >= 15 && !S.alliances.includes(x.c.id))
-    .map(x => `ðŸ¤ ${esc(x.c.name)} may accept an alliance`);
+    .map(x => `[+] ${esc(x.c.name)} may accept an alliance`);
   const ties = Object.entries(S.ties).filter(([, v]) => v !== 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6)
     .map(([k, v]) => `${k.split("-").map(id => esc(country(id).name)).join(" & ")}: ${relLabel(v)}`);
-  const cards = rows.map(x => `<article class="card"><h3>${esc(x.c.name)}</h3><p>${esc(S.leaders[x.c.id].name)}<br>${opinion(S, x.c.id)}</p><p>${relLabel(x.now)} ${signed(x.now)} ${x.move > 0 ? "â–²" : x.move < 0 ? "â–¼" : "â€¢"} ${signed(x.move)}<br>Economy ${S.power[x.c.id].econ} Â· Military ${S.power[x.c.id].mil}</p></article>`).join("");
+  const cards = rows.map(x => `<article class="card"><h3>${esc(x.c.name)}</h3><p>${esc(S.leaders[x.c.id].name)}<br>${opinion(S, x.c.id)}</p><p>${relLabel(x.now)} ${signed(x.now)} ${x.move > 0 ? "^" : x.move < 0 ? "v" : "-"} ${signed(x.move)}<br>Economy ${S.power[x.c.id].econ} | Military ${S.power[x.c.id].mil}</p></article>`).join("");
   return `<p class="muted">Changes cover up to the last 6 months.</p>
     ${list("Threats", threats, "No major threats right now.")}
     ${list("Opportunities", chances, "Build relations to open opportunities.")}
@@ -745,13 +745,13 @@ function renderCountries() {
 const MESSAGES = {
   great: ["I love our countries being such good partners!", "Come and visit soon. Dinner is on us.", "Whatever you need, just call.", "Our people adore you right now.", "Same time next year? That summit was brilliant.", "You have a true friend in us."],
   good: ["Things are looking up between us.", "My ministers speak highly of you.", "Shall we talk trade?", "Nice work lately. Keep it up.", "I think we could do great things together.", "Your last letter made my week."],
-  neutral: ["Weâ€™re keeping an eye on you.", "Congratulations onâ€¦ whatever it is youâ€™re doing.", "My door is open. For now.", "What exactly are your plans?", "Letâ€™s not rush into anything.", "Iâ€™ve heard mixed things about you."],
+  neutral: ["We're keeping an eye on you.", "Congratulations on... whatever it is you're doing.", "My door is open. For now.", "What exactly are your plans?", "Let's not rush into anything.", "I've heard mixed things about you."],
   bad: ["What in the world are you doing!?", "This is not how friends behave.", "Please explain yourself.", "My patience is wearing thin.", "Your ambassador and I need a word.", "We did not appreciate that."],
   awful: ["Back off. Now.", "You will regret this.", "Do not test us.", "History will not be kind to you.", "Our armies are on alert.", "Delete this number."]
 };
 const NEAR = {
-  good: ["I love our countries being neighbours!", "Best neighbours weâ€™ve ever had.", "Our border has never been so calm."],
-  neutral: ["So, youâ€™ve moved in next door.", "Good fences make good neighbours.", "Keep the noise down over there, please."],
+  good: ["I love our countries being neighbours!", "Best neighbours we've ever had.", "Our border has never been so calm."],
+  neutral: ["So, you've moved in next door.", "Good fences make good neighbours.", "Keep the noise down over there, please."],
   bad: ["Stay on your side of the border.", "We can see your troops from here.", "Of all the places, you had to settle next to us?"]
 };
 const TRAIT_LINES = {
@@ -775,7 +775,7 @@ nextMonth = function (s) { monthEarlier(s); makeMessages(s); };
 const countriesBefore = renderCountries;
 renderCountries = function () {
   if (!S.messages) makeMessages(S);
-  const inbox = S.messages.map(m => `<div class="feed"><b>${esc(S.leaders[m.id].name)}, ${esc(country(m.id).name)}</b><p>â€œ${esc(m.text)}â€</p></div>`).join("");
+  const inbox = S.messages.map(m => `<div class="feed"><b>${esc(S.leaders[m.id].name)}, ${esc(country(m.id).name)}</b><p>"${esc(m.text)}"</p></div>`).join("");
   return `<article class="panel"><h3>Messages this month</h3>${inbox}</article>` + countriesBefore();
 };
 
@@ -853,7 +853,7 @@ const RANDOM_EVENTS = [
       { label:"Deny it all", hint:"Simple, until the proof comes out.", effects:{sentiment:-4,stability:-2}, delay:{title:"The proof emerges", body:"More emails emerge, proving the leak was real, and your denial backfires.", effects:{sentiment:-5,stability:-3}} },
       { label:"Attack the leaker", hint:"Go on the offensive, and look authoritarian.", effects:{freedom:-6,stability:2}, groups:{opposition:-6}, delay:{title:"The press turns on you", body:"Attacking the leaker makes the press turn against you, and freedom takes a hit.", effects:{freedom:-3,sentiment:-3}} }
     ]},
-  { id:"disaster-abroad", title:"Earthquake abroad â€” an appeal for aid", body:"A devastating earthquake has struck another country. Aid agencies are asking world leaders for help, and the world is watching what you do.",
+  { id:"disaster-abroad", title:"Earthquake abroad - an appeal for aid", body:"A devastating earthquake has struck another country. Aid agencies are asking world leaders for help, and the world is watching what you do.",
     choices:[
       { label:"Send generous aid", hint:"Expensive, but the world will notice.", effects:{money:-6}, groups:{youth:3}, delay:{title:"Goodwill around the world", body:"Your generous aid is praised abroad, and other countries warm to you.", effects:{relations:6,sentiment:2}} },
       { label:"Send a small rescue team", hint:"A modest, visible gesture.", effects:{money:-2}, delay:{title:"A quiet thank-you", body:"Your rescue team is thanked, and relations improve a little.", effects:{relations:2,sentiment:1}} },
@@ -883,7 +883,7 @@ function showEventModal() {
     ev.choices.map(function (c, i) {
       return '<button type="button" class="event-choice" data-event-choice="' + i + '">' + esc(c.label) + '<small>' + esc(c.hint || "") + '</small></button>';
     }).join("") +
-    '<p class="event-hint">Choose carefully â€” you will hear what happened next month.</p></div>';
+    '<p class="event-hint">Choose carefully - you will hear what happened next month.</p></div>';
   eventOverlay.style.display = "flex";
 }
 
@@ -921,7 +921,7 @@ nextMonth = function (s) {
 if (S && S.activeEvent) showEventModal();
 
 
-// Add-on 6 â€” Polish: save slots, tutorial, achievements and a legacy ending.
+// Add-on 6 - Polish: save slots, tutorial, achievements and a legacy ending.
 // One clearly labelled block. It wraps save/load/fresh/influence/renderStart/
 // renderOffice (the same pattern the earlier add-ons already use) and it
 // extends the Add-on 5 nextMonth wrapper and event-choice handler above,
@@ -1044,7 +1044,7 @@ function checkAchievements(s) {
     try { done = !!a.check(s); } catch (e) { done = false; }
     if (done) {
       s.achievements.push(a.id);
-      log(s, "Achievement unlocked", a.title + " â€” " + a.desc);
+      log(s, "Achievement unlocked", a.title + " - " + a.desc);
       showToast("Achievement unlocked: " + a.title);
     }
   });
@@ -1054,8 +1054,8 @@ function checkAchievements(s) {
 function slotPanelHtml() {
   const rows = [1, 2, 3].map(function (n) {
     const info = slotInfo(n);
-    if (!info) return '<div class="slot-row"><b>Slot ' + n + '</b><span class="muted">Empty â€” start a new game below and it will save here.</span></div>';
-    return '<div class="slot-row"><b>Slot ' + n + '</b><span>' + esc(info.name) + ' Â· ' + esc(monthName(info)) + ' Â· ' + (info.turn || 0) + ' months</span>' +
+    if (!info) return '<div class="slot-row"><b>Slot ' + n + '</b><span class="muted">Empty - start a new game below and it will save here.</span></div>';
+    return '<div class="slot-row"><b>Slot ' + n + '</b><span>' + esc(info.name) + ' | ' + esc(monthName(info)) + ' | ' + (info.turn || 0) + ' months</span>' +
       '<button type="button" class="btn" data-polish="load-slot" data-slot="' + n + '">Continue</button>' +
       '<button type="button" class="btn quiet" data-polish="delete-slot" data-slot="' + n + '">Delete</button></div>';
   }).join("");
@@ -1064,11 +1064,11 @@ function slotPanelHtml() {
 function howToHtml() {
   return '<details class="panel" style="margin-top:16px;max-width:520px"><summary><b>How to play</b></summary>' +
     '<ol><li><b>Start:</b> name your country, pick a year, design a flag, then choose where your country sits on the map.</li>' +
-    '<li><b>Each month:</b> press <b>Next month</b>. Time passes, the world reacts, and sometimes a news event pops up â€” pick a response, then see what happened a month later.</li>' +
+    '<li><b>Each month:</b> press <b>Next month</b>. Time passes, the world reacts, and sometimes a news event pops up - pick a response, then see what happened a month later.</li>' +
     '<li><b>Laws:</b> in the <b>Government</b> tab, pass laws. They cost treasury, change approval and have consequences a few months later.</li>' +
     '<li><b>Approval:</b> keep the public happy and the treasury out of debt. If approval falls too low, your government struggles.</li>' +
     '<li><b>Diplomacy:</b> in the <b>World</b> tab, talk, trade, ally or pressure other countries. <b>Countries</b> shows who is turning hostile and who is getting stronger.</li>' +
-    '<li><b>Winning:</b> there is no fixed end â€” survive, build alliances, and when you are ready, retire from the <b>Record</b> tab to see your legacy.</li></ol></details>';
+    '<li><b>Winning:</b> there is no fixed end - survive, build alliances, and when you are ready, retire from the <b>Record</b> tab to see your legacy.</li></ol></details>';
 }
 const renderStartBefore6 = renderStart;
 renderStart = function () { return renderStartBefore6() + slotPanelHtml() + howToHtml(); };
@@ -1077,7 +1077,7 @@ function hintHtml() {
   const hints = [
     "First move: try passing a law in the Government tab, or talk to a country in the World tab. Then press Next month.",
     "Watch your treasury and approval at the top. Laws cost money, and happy people keep you in power.",
-    "Events pop up some months â€” pick a response, then check the news next month to see what happened."
+    "Events pop up some months - pick a response, then check the news next month to see what happened."
   ];
   const text = hints[Math.min(S.turn, hints.length - 1)];
   return '<div class="hint-bar"><b>Tip:</b> ' + esc(text) + ' <button type="button" class="btn quiet" data-polish="dismiss-hint">Got it</button></div>';
@@ -1095,7 +1095,7 @@ function legacyTitle(s) {
   return "The Pragmatist";
 }
 function legacyMoment(s) {
-  if ((s.annexed || 0) >= 1) return "You expanded your country's territory â€” and the world noticed.";
+  if ((s.annexed || 0) >= 1) return "You expanded your country's territory - and the world noticed.";
   if (s.alliances.length >= 3) return "You built a network of allies that kept your country safe.";
   if (s.corruption <= 10) return "You left the government cleaner than you found it.";
   if (s.economy >= 80) return "Your economy boomed under your leadership.";
@@ -1105,16 +1105,16 @@ function legacyMoment(s) {
 function achievementsHtml() {
   const cards = ACHIEVEMENTS.map(function (a) {
     const got = S.achievements.indexOf(a.id) !== -1;
-    return '<div class="ach' + (got ? '' : ' locked') + '"><b>' + (got ? 'ðŸ† ' : 'ðŸ”’ ') + esc(a.title) + '</b><span class="muted">' + esc(a.desc) + '</span></div>';
+    return '<div class="ach' + (got ? '' : ' locked') + '"><b>' + (got ? '[x] ' : '[ ] ') + esc(a.title) + '</b><span class="muted">' + esc(a.desc) + '</span></div>';
   }).join("");
   return '<article class="panel"><h2>Achievements</h2><p class="muted">' + S.achievements.length + ' of ' + ACHIEVEMENTS.length + ' unlocked.</p><div class="ach-grid">' + cards + '</div></article>';
 }
 function legacyPanelHtml() {
   return '<article class="panel"><h2>Your legacy so far</h2>' +
-    '<p><b>' + esc(legacyTitle(S)) + '</b> â€” ' + esc(leaderType(S)) + '.</p>' +
-    '<p>' + (S.turn || 0) + ' months in office Â· Best approval ' + (S.bestApproval || Math.round(S.approval)) + '% Â· ' + S.policies.length + ' laws passed Â· ' + S.alliances.length + ' alliances Â· ' + (S.eventsFaced || 0) + ' events faced.</p>' +
+    '<p><b>' + esc(legacyTitle(S)) + '</b> - ' + esc(leaderType(S)) + '.</p>' +
+    '<p>' + (S.turn || 0) + ' months in office | Best approval ' + (S.bestApproval || Math.round(S.approval)) + '% | ' + S.policies.length + ' laws passed | ' + S.alliances.length + ' alliances | ' + (S.eventsFaced || 0) + ' events faced.</p>' +
     '<p class="muted">Saving to slot ' + currentSlot + '.</p>' +
-    '<p><button type="button" class="btn" data-polish="retire">Retire â€” end your presidency</button></p></article>';
+    '<p><button type="button" class="btn" data-polish="retire">Retire - end your presidency</button></p></article>';
 }
 const officeBefore6 = renderOffice;
 renderOffice = function () {
@@ -1143,11 +1143,11 @@ function showLegacy() {
   ensurePolish(S);
   checkAchievements(S);
   legacyOverlay.innerHTML = '<div class="event-modal" role="dialog" aria-modal="true"><p class="eyebrow">End of an era</p><h2>' + esc(legacyTitle(S)) + '</h2>' +
-    '<p><b>' + esc(S.name) + '</b> Â· ' + esc(monthName(S)) + ' Â· ' + (S.turn || 0) + ' months in office.</p>' +
-    '<p>Final approval ' + Math.round(S.approval) + '% Â· Economy ' + Math.round(S.economy) + ' Â· Stability ' + Math.round(S.stability) + ' Â· Treasury ' + Math.round(S.money) + '</p>' +
+    '<p><b>' + esc(S.name) + '</b> | ' + esc(monthName(S)) + ' | ' + (S.turn || 0) + ' months in office.</p>' +
+    '<p>Final approval ' + Math.round(S.approval) + '% | Economy ' + Math.round(S.economy) + ' | Stability ' + Math.round(S.stability) + ' | Treasury ' + Math.round(S.money) + '</p>' +
     '<p>Best approval ever: ' + (S.bestApproval || Math.round(S.approval)) + '%.</p>' +
-    '<p>' + esc(S.policies.length ? S.policies.join(" Â· ") : "No laws were passed.") + '</p>' +
-    '<p>' + S.alliances.length + ' alliance(s) Â· ' + (S.annexed || 0) + ' territory/territories annexed Â· ' + (S.eventsFaced || 0) + ' event(s) faced Â· ' + S.achievements.length + ' of ' + ACHIEVEMENTS.length + ' achievements.</p>' +
+    '<p>' + esc(S.policies.length ? S.policies.join(" | ") : "No laws were passed.") + '</p>' +
+    '<p>' + S.alliances.length + ' alliance(s) | ' + (S.annexed || 0) + ' territory/territories annexed | ' + (S.eventsFaced || 0) + ' event(s) faced | ' + S.achievements.length + ' of ' + ACHIEVEMENTS.length + ' achievements.</p>' +
     '<p><i>' + esc(legacyMoment(S)) + '</i></p>' +
     '<p class="row"><button type="button" class="btn" data-polish="legacy-end">End presidency</button><button type="button" class="btn quiet" data-polish="legacy-keep">Keep playing</button></p>' +
     '<p class="event-hint">Ending deletes this save slot. Keeping playing closes this summary.</p></div>';
